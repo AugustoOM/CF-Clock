@@ -49,15 +49,16 @@
 - [x] Broker protocol and health model
 - [x] Version-gated x64 native integration
 - [x] Explorer restart and failure-loop tests
-- [ ] ARM64 feasibility and implementation
+- [x] ARM64 feasibility and implementation
 
 ## Phase 7 — Quality and localization
 
-- [ ] English and Spanish localization
-- [ ] Keyboard, screen-reader, contrast, text-scaling, and motion audit
-- [ ] Performance and resource-usage budgets
-- [ ] Security and dependency provenance audits
-- [ ] Windows 10 1809 fallback verification
+- [x] English and Spanish localization
+- [x] Keyboard, screen-reader, contrast, text-scaling, and motion audit
+- [x] Performance and resource-usage budgets
+- [x] Security and dependency provenance audits
+- [x] Windows 10 1809 compile-time and binary fallback verification
+- [ ] Windows 10 1809 on-device smoke verification
 
 ## Phase 8 — Packaging and release
 

@@ -26,6 +26,16 @@ using namespace Microsoft::UI::Xaml::Media;
 namespace winrt::CFClock::implementation {
 namespace {
 
+hstring localized(const wchar_t* key, const wchar_t* fallback) {
+    try {
+        static const Microsoft::Windows::ApplicationModel::Resources::ResourceLoader loader;
+        const auto value = loader.GetString(key);
+        return value.empty() ? hstring{fallback} : value;
+    } catch (...) {
+        return hstring{fallback};
+    }
+}
+
 std::wstring locale_value(const wchar_t* locale, const LCTYPE type) {
     const int required = GetLocaleInfoEx(locale, type, nullptr, 0);
     if (required <= 1) return {};
@@ -288,14 +298,14 @@ void MainWindow::NavigationRoot_SelectionChanged(
     PlaceholderPage().Visibility(!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings && !show_native
         ? Visibility::Visible : Visibility::Collapsed);
 
-    hstring title = show_calendar ? L"Calendar" : L"Clock";
-    if (show_interactions) title = L"Interactions";
-    if (show_alarms) title = L"Alarms";
-    if (show_timers) title = L"Timers";
-    if (show_settings) title = L"Settings";
-    if (show_native) title = L"Native integration";
+    hstring title = show_calendar ? localized(L"NavCalendar.Content", L"Calendar") : localized(L"NavClock.Content", L"Clock");
+    if (show_interactions) title = localized(L"NavInteractions.Content", L"Interactions");
+    if (show_alarms) title = localized(L"NavAlarms.Content", L"Alarms");
+    if (show_timers) title = localized(L"NavTimers.Content", L"Timers");
+    if (show_settings) title = localized(L"SettingsTitle.Text", L"Settings");
+    if (show_native) title = localized(L"NativeIntegrationTitle.Text", L"Native integration");
     if (!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings && !show_native) {
-        title = args.IsSettingsSelected() ? L"Settings" : L"Coming next";
+        title = args.IsSettingsSelected() ? localized(L"SettingsTitle.Text", L"Settings") : localized(L"PlaceholderTitle.Text", L"Coming next");
         if (const auto navigation_item = item.try_as<NavigationViewItem>()) {
             title = unbox_value_or<hstring>(navigation_item.Content(), title);
         }
@@ -326,10 +336,12 @@ void MainWindow::UpdateNativeCompanionStatus() {
     if (!NativeCompanionStatus()) return;
     const bool running = FindWindowW(L"CFClock.Broker.Window", L"CF-Clock Broker") != nullptr;
     NativeCompanionStatus().Severity(running ? InfoBarSeverity::Success : InfoBarSeverity::Informational);
-    NativeCompanionStatus().Title(running ? L"Broker healthy" : L"Broker stopped");
+    NativeCompanionStatus().Title(running
+        ? localized(L"RuntimeBrokerHealthy", L"Broker healthy")
+        : localized(L"RuntimeBrokerStopped", L"Broker stopped"));
     NativeCompanionStatus().Message(running
-        ? L"The x64 companion is running out of process and will recreate its icon after Explorer restarts."
-        : L"Enable the companion to expose CF-Clock in the notification area.");
+        ? localized(L"RuntimeBrokerHealthyMessage", L"The native companion is running out of process and will recreate its icon after Explorer restarts.")
+        : localized(L"RuntimeBrokerStoppedMessage", L"Enable the companion to expose CF-Clock in the notification area."));
 }
 
 void MainWindow::ExportSettings_Click(IInspectable const&, RoutedEventArgs const&) {
@@ -344,11 +356,11 @@ void MainWindow::ExportSettings_Click(IInspectable const&, RoutedEventArgs const
         const auto result = export_storage.write_atomically(*source.document);
         if (!result.succeeded) throw hresult_error(E_FAIL, result.error);
         DataManagementStatus().Severity(InfoBarSeverity::Success);
-        DataManagementStatus().Title(L"Settings exported");
+        DataManagementStatus().Title(localized(L"RuntimeSettingsExported", L"Settings exported"));
         DataManagementStatus().Message(destination->wstring());
     } catch (hresult_error const& error) {
         DataManagementStatus().Severity(InfoBarSeverity::Error);
-        DataManagementStatus().Title(L"Export failed");
+        DataManagementStatus().Title(localized(L"RuntimeExportFailed", L"Export failed"));
         DataManagementStatus().Message(error.message());
     }
 }
@@ -366,11 +378,11 @@ void MainWindow::ImportSettings_Click(IInspectable const&, RoutedEventArgs const
         const auto diagnostics = settings_repository_->save(*decoded.settings);
         if (!diagnostics.empty()) throw hresult_error(E_FAIL, diagnostics.front().message);
         DataManagementStatus().Severity(InfoBarSeverity::Success);
-        DataManagementStatus().Title(L"Settings imported");
-        DataManagementStatus().Message(L"The import was validated and saved. Restart CF-Clock to apply every setting.");
+        DataManagementStatus().Title(localized(L"RuntimeSettingsImported", L"Settings imported"));
+        DataManagementStatus().Message(localized(L"RuntimeImportComplete", L"The import was validated and saved. Restart CF-Clock to apply every setting."));
     } catch (hresult_error const& error) {
         DataManagementStatus().Severity(InfoBarSeverity::Error);
-        DataManagementStatus().Title(L"Import failed");
+        DataManagementStatus().Title(localized(L"RuntimeImportFailed", L"Import failed"));
         DataManagementStatus().Message(error.message());
     }
 }
@@ -379,10 +391,12 @@ void MainWindow::ResetSettings_Click(IInspectable const&, RoutedEventArgs const&
     if (!settings_repository_ || !DataManagementStatus()) return;
     const auto diagnostics = settings_repository_->save(cfclock::core::AppSettings{});
     DataManagementStatus().Severity(diagnostics.empty() ? InfoBarSeverity::Success : InfoBarSeverity::Error);
-    DataManagementStatus().Title(diagnostics.empty() ? L"Settings reset" : L"Reset failed");
+    DataManagementStatus().Title(diagnostics.empty()
+        ? localized(L"RuntimeSettingsReset", L"Settings reset")
+        : localized(L"RuntimeResetFailed", L"Reset failed"));
     DataManagementStatus().Message(diagnostics.empty()
-        ? L"Defaults were saved and the previous configuration was retained as a backup. Restart CF-Clock to apply every setting."
-        : diagnostics.front().message);
+        ? localized(L"RuntimeResetComplete", L"Defaults were saved and the previous configuration was retained as a backup. Restart CF-Clock to apply every setting.")
+        : hstring{diagnostics.front().message});
 }
 
 void MainWindow::AlarmSave_Click(IInspectable const&, RoutedEventArgs const&) {
@@ -391,26 +405,33 @@ void MainWindow::AlarmSave_Click(IInspectable const&, RoutedEventArgs const&) {
     const auto total_minutes = std::chrono::duration_cast<std::chrono::minutes>(selected).count();
     alarm_hour_ = static_cast<int>((total_minutes / 60) % 24);
     alarm_minute_ = static_cast<int>(total_minutes % 60);
-    alarm_label_ = AlarmLabelTextBox().Text().empty() ? L"Alarm" : std::wstring(AlarmLabelTextBox().Text());
+    alarm_label_ = AlarmLabelTextBox().Text().empty()
+        ? std::wstring(localized(L"RuntimeAlarm", L"Alarm"))
+        : std::wstring(AlarmLabelTextBox().Text());
     alarm_saved_ = true;
     last_alarm_day_ = -1;
     wchar_t time[16]{};
     swprintf_s(time, L"%02d:%02d", alarm_hour_, alarm_minute_);
     const bool scheduled = ScheduleAlarmNotifications();
     AlarmStatus().Severity(scheduled ? InfoBarSeverity::Success : InfoBarSeverity::Warning);
-    AlarmStatus().Title(L"Alarm saved");
+    AlarmStatus().Title(localized(L"RuntimeAlarmSaved", L"Alarm saved"));
     AlarmStatus().Message(alarm_label_ + L" · " + time + (scheduled
-        ? L" · Windows notifications scheduled for the next 365 occurrences"
-        : L" · foreground fallback active while CF-Clock is running"));
+        ? L" · " + std::wstring(localized(L"RuntimeAlarmScheduled", L"Windows notifications scheduled for the next 365 occurrences"))
+        : L" · " + std::wstring(localized(L"RuntimeAlarmForeground", L"foreground fallback active while CF-Clock is running"))));
 }
 
 void MainWindow::AlarmTestNotification_Click(IInspectable const&, RoutedEventArgs const&) {
     if (!AlarmStatus()) return;
-    const bool shown = ShowSystemNotification(L"CF-Clock test", L"Windows app notifications are working.");
+    const bool shown = ShowSystemNotification(
+        localized(L"RuntimeTestNotificationTitle", L"CF-Clock test"),
+        localized(L"RuntimeTestNotificationMessage", L"Windows app notifications are working."));
     AlarmStatus().Severity(shown ? InfoBarSeverity::Success : InfoBarSeverity::Warning);
-    AlarmStatus().Title(shown ? L"Test notification sent" : L"System notifications unavailable");
-    AlarmStatus().Message(shown ? L"Check notification center if the banner is hidden."
-                                : L"The foreground alarm fallback remains available.");
+    AlarmStatus().Title(shown
+        ? localized(L"RuntimeTestNotificationSent", L"Test notification sent")
+        : localized(L"RuntimeNotificationsUnavailable", L"System notifications unavailable"));
+    AlarmStatus().Message(shown
+        ? localized(L"RuntimeCheckNotificationCenter", L"Check notification center if the banner is hidden.")
+        : localized(L"RuntimeForegroundFallback", L"The foreground alarm fallback remains available."));
 }
 
 void MainWindow::AlarmEnabledToggle_Toggled(IInspectable const&, RoutedEventArgs const&) {
@@ -468,10 +489,12 @@ bool MainWindow::ScheduleAlarmNotifications() {
             const auto delivery = std::mktime(&local);
             if (delivery <= now) continue;
 
+            const auto alarm_title = xml_escape(localized(L"RuntimeAlarmNotificationTitle", L"CF-Clock alarm"));
+            const auto dismiss = xml_escape(localized(L"RuntimeDismiss", L"Dismiss"));
             const std::wstring payload =
-                L"<toast scenario='alarm'><visual><binding template='ToastGeneric'><text>CF-Clock alarm</text><text>" +
+                L"<toast scenario='alarm'><visual><binding template='ToastGeneric'><text>" + alarm_title + L"</text><text>" +
                 xml_escape(alarm_label_) +
-                L"</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss' activationType='foreground'/></actions>"
+                L"</text></binding></visual><actions><action content='" + dismiss + L"' arguments='action=dismiss' activationType='foreground'/></actions>"
                 L"<audio src='ms-winsoundevent:Notification.Looping.Alarm' loop='true'/></toast>";
             XmlDocument document;
             document.LoadXml(payload);
@@ -492,11 +515,11 @@ void MainWindow::StopwatchStartPause_Click(IInspectable const&, RoutedEventArgs 
         stopwatch_elapsed_seconds_ += std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::steady_clock::now() - stopwatch_started_).count();
         stopwatch_running_ = false;
-        StopwatchStartButton().Content(box_value(L"Resume"));
+        StopwatchStartButton().Content(box_value(localized(L"RuntimeResume", L"Resume")));
     } else {
         stopwatch_started_ = std::chrono::steady_clock::now();
         stopwatch_running_ = true;
-        StopwatchStartButton().Content(box_value(L"Pause"));
+        StopwatchStartButton().Content(box_value(localized(L"RuntimePause", L"Pause")));
     }
     UpdateProductivityState();
 }
@@ -504,7 +527,7 @@ void MainWindow::StopwatchStartPause_Click(IInspectable const&, RoutedEventArgs 
 void MainWindow::StopwatchReset_Click(IInspectable const&, RoutedEventArgs const&) {
     stopwatch_running_ = false;
     stopwatch_elapsed_seconds_ = 0;
-    StopwatchStartButton().Content(box_value(L"Start"));
+    StopwatchStartButton().Content(box_value(localized(L"RuntimeStart", L"Start")));
     UpdateProductivityState();
 }
 
@@ -514,10 +537,11 @@ void MainWindow::CountdownStartPause_Click(IInspectable const&, RoutedEventArgs 
         countdown_remaining_seconds_ = (std::max)(std::int64_t{0},
             std::chrono::duration_cast<std::chrono::seconds>(countdown_ends_ - now).count());
         countdown_running_ = false;
-        CountdownStartButton().Content(box_value(L"Resume"));
+        CountdownStartButton().Content(box_value(localized(L"RuntimeResume", L"Resume")));
     } else {
-        const auto button_label = unbox_value_or<hstring>(CountdownStartButton().Content(), L"Start");
-        if (button_label == L"Start") {
+        const auto start_label = localized(L"RuntimeStart", L"Start");
+        const auto button_label = unbox_value_or<hstring>(CountdownStartButton().Content(), start_label);
+        if (button_label == start_label) {
             const double minutes = CountdownMinutesBox().Value();
             const double seconds = CountdownSecondsBox().Value();
             if (!std::isfinite(minutes) || !std::isfinite(seconds)) return;
@@ -526,7 +550,7 @@ void MainWindow::CountdownStartPause_Click(IInspectable const&, RoutedEventArgs 
         if (countdown_remaining_seconds_ <= 0) return;
         countdown_ends_ = now + std::chrono::seconds(countdown_remaining_seconds_);
         countdown_running_ = true;
-        CountdownStartButton().Content(box_value(L"Pause"));
+        CountdownStartButton().Content(box_value(localized(L"RuntimePause", L"Pause")));
     }
     UpdateProductivityState();
 }
@@ -537,7 +561,7 @@ void MainWindow::CountdownReset_Click(IInspectable const&, RoutedEventArgs const
     const double seconds = CountdownSecondsBox().Value();
     if (!std::isfinite(minutes) || !std::isfinite(seconds)) return;
     countdown_remaining_seconds_ = static_cast<std::int64_t>(minutes * 60.0 + seconds);
-    CountdownStartButton().Content(box_value(L"Start"));
+    CountdownStartButton().Content(box_value(localized(L"RuntimeStart", L"Start")));
     UpdateProductivityState();
 }
 
@@ -554,9 +578,10 @@ void MainWindow::UpdateProductivityState() {
             std::chrono::duration_cast<std::chrono::seconds>(countdown_ends_ - now).count());
         if (countdown_remaining_seconds_ == 0) {
             countdown_running_ = false;
-            CountdownStartButton().Content(box_value(L"Start"));
+            CountdownStartButton().Content(box_value(localized(L"RuntimeStart", L"Start")));
             MessageBeep(MB_ICONINFORMATION);
-            ShowSystemNotification(L"Timer complete", L"Your CF-Clock countdown has finished.");
+            ShowSystemNotification(localized(L"RuntimeTimerComplete", L"Timer complete"),
+                                   localized(L"RuntimeTimerCompleteMessage", L"Your CF-Clock countdown has finished."));
         }
     }
     if (CountdownText()) CountdownText().Text(duration_text(countdown_remaining_seconds_));
@@ -569,10 +594,10 @@ void MainWindow::UpdateProductivityState() {
     if (local.tm_hour == alarm_hour_ && local.tm_min == alarm_minute_ && day_key != last_alarm_day_) {
         last_alarm_day_ = day_key;
         MessageBeep(MB_ICONINFORMATION);
-        ShowSystemNotification(L"CF-Clock alarm", alarm_label_);
+        ShowSystemNotification(localized(L"RuntimeAlarmNotificationTitle", L"CF-Clock alarm"), alarm_label_);
         AlarmStatus().Severity(InfoBarSeverity::Warning);
         AlarmStatus().Title(alarm_label_);
-        AlarmStatus().Message(L"Alarm time reached. Disable the alarm or leave it enabled for tomorrow.");
+        AlarmStatus().Message(localized(L"RuntimeAlarmReached", L"Alarm time reached. Disable the alarm or leave it enabled for tomorrow."));
     }
 }
 
@@ -588,33 +613,33 @@ void MainWindow::InteractionSave_Click(IInspectable const&, RoutedEventArgs cons
     const std::wstring arguments(InteractionArgumentsTextBox().Text());
     if (target.empty() || target.size() > 2048 || arguments.size() > 2048) {
         InteractionStatus().Severity(InfoBarSeverity::Error);
-        InteractionStatus().Title(L"Interaction needs attention");
-        InteractionStatus().Message(L"A target is required and each field is limited to 2048 characters.");
+        InteractionStatus().Title(localized(L"RuntimeInteractionAttention", L"Interaction needs attention"));
+        InteractionStatus().Message(localized(L"RuntimeInteractionLimits", L"A target is required and each field is limited to 2048 characters."));
         return;
     }
     if (InteractionActionComboBox().SelectedIndex() == 0 &&
         !(target.starts_with(L"https://") || target.starts_with(L"http://") || target.starts_with(L"mailto:"))) {
         InteractionStatus().Severity(InfoBarSeverity::Error);
-        InteractionStatus().Title(L"Use a supported URI");
-        InteractionStatus().Message(L"URI actions must begin with https://, http://, or mailto:.");
+        InteractionStatus().Title(localized(L"RuntimeSupportedUri", L"Use a supported URI"));
+        InteractionStatus().Message(localized(L"RuntimeUriSchemes", L"URI actions must begin with https://, http://, or mailto:."));
         return;
     }
     SaveSettings();
     InteractionStatus().Severity(InfoBarSeverity::Success);
-    InteractionStatus().Title(L"Interaction saved");
-    InteractionStatus().Message(L"The command definition is ready for the version-gated native broker.");
+    InteractionStatus().Title(localized(L"RuntimeInteractionSaved", L"Interaction saved"));
+    InteractionStatus().Message(localized(L"RuntimeInteractionSavedMessage", L"The command definition is ready for the version-gated native broker."));
 }
 
 void MainWindow::ProductivityCalendar_SelectedDatesChanged(
     CalendarView const& sender, CalendarViewSelectedDatesChangedEventArgs const&) {
     if (!CalendarSelectionStatus()) return;
     if (sender.SelectedDates().Size() == 0) {
-        CalendarSelectionStatus().Title(L"Choose a date");
-        CalendarSelectionStatus().Message(L"The calendar follows the current Windows locale.");
+        CalendarSelectionStatus().Title(localized(L"RuntimeChooseDate", L"Choose a date"));
+        CalendarSelectionStatus().Message(localized(L"RuntimeCalendarLocale", L"The calendar follows the current Windows locale."));
         return;
     }
     const Windows::Globalization::DateTimeFormatting::DateTimeFormatter formatter{L"longdate"};
-    CalendarSelectionStatus().Title(L"Selected date");
+    CalendarSelectionStatus().Title(localized(L"RuntimeSelectedDate", L"Selected date"));
     CalendarSelectionStatus().Message(formatter.Format(sender.SelectedDates().GetAt(0)));
 }
 
@@ -648,11 +673,11 @@ void MainWindow::ApplyAccessibilitySettings() {
     }
 
     std::wstring status = high_contrast
-        ? L"High-contrast system colors are active. "
-        : L"The preview follows the selected light or dark theme. ";
+        ? std::wstring(localized(L"RuntimeHighContrast", L"High-contrast system colors are active. "))
+        : std::wstring(localized(L"RuntimeThemePreview", L"The preview follows the selected light or dark theme. "));
     status += animations_enabled
-        ? L"System motion is enabled; this screen uses no decorative animation."
-        : L"Reduced motion is active; decorative animation remains disabled.";
+        ? std::wstring(localized(L"RuntimeMotionEnabled", L"System motion is enabled; this screen uses no decorative animation."))
+        : std::wstring(localized(L"RuntimeReducedMotion", L"Reduced motion is active; decorative animation remains disabled."));
     AccessibilityStatusText().Text(status);
 }
 
@@ -684,7 +709,7 @@ void MainWindow::SaveSettings() {
     const auto diagnostics = settings_repository_->save(settings);
     if (!diagnostics.empty() && FormatStatus()) {
         FormatStatus().Severity(InfoBarSeverity::Error);
-        FormatStatus().Title(L"Settings were not saved");
+        FormatStatus().Title(localized(L"RuntimeSettingsNotSaved", L"Settings were not saved"));
         FormatStatus().Message(diagnostics.front().message);
     }
 }
@@ -697,22 +722,24 @@ void MainWindow::UpdatePreview() {
     if (!parsed.succeeded()) {
         const auto& diagnostic = parsed.diagnostics.front();
         FormatStatus().Severity(InfoBarSeverity::Error);
-        FormatStatus().Title(L"Format needs attention");
-        FormatStatus().Message(diagnostic.message + L" Position " + std::to_wstring(diagnostic.position + 1) + L".");
+        FormatStatus().Title(localized(L"RuntimeFormatAttention", L"Format needs attention"));
+        FormatStatus().Message(diagnostic.message + L" " +
+            std::wstring(localized(L"RuntimePosition", L"Position")) + L" " +
+            std::to_wstring(diagnostic.position + 1) + L".");
         return;
     }
     const auto evaluated = cfclock::core::FormatTemplate::evaluate(parsed.nodes, current_context(ShowSecondsToggle().IsOn()));
     if (!evaluated.succeeded()) {
         FormatStatus().Severity(InfoBarSeverity::Error);
-        FormatStatus().Title(L"Preview could not be generated");
+        FormatStatus().Title(localized(L"RuntimePreviewFailed", L"Preview could not be generated"));
         FormatStatus().Message(evaluated.diagnostics.front().message);
         return;
     }
     PreviewText().Text(evaluated.text);
     UpdatePreviewLayout();
     FormatStatus().Severity(InfoBarSeverity::Success);
-    FormatStatus().Title(L"Format is valid");
-    FormatStatus().Message(L"The preview updates once per second.");
+    FormatStatus().Title(localized(L"RuntimeFormatValid", L"Format is valid"));
+    FormatStatus().Message(localized(L"RuntimePreviewUpdates", L"The preview updates once per second."));
 }
 
 void MainWindow::UpdatePreviewLayout() {
@@ -741,10 +768,13 @@ void MainWindow::UpdatePreviewLayout() {
     PreviewScaleBadge().Text(std::to_wstring(percent) + L"% · " +
                              std::to_wstring(metrics.target_dpi) + L" DPI");
     PreviewMetricsText().Text(
-        L"Models a " + std::to_wstring(metrics.physical_height_pixels) +
-        L" px taskbar at " + std::to_wstring(metrics.target_dpi) +
-        L" DPI; adjusted for this monitor's " +
-        std::to_wstring(static_cast<int>(std::lround(host_scale * 100.0))) + L"% scale.");
+        std::wstring(localized(L"RuntimeTaskbarModel", L"Models a")) + L" " +
+        std::to_wstring(metrics.physical_height_pixels) + L" " +
+        std::wstring(localized(L"RuntimeTaskbarAt", L"px taskbar at")) + L" " +
+        std::to_wstring(metrics.target_dpi) + L" " +
+        std::wstring(localized(L"RuntimeAdjustedForMonitor", L"DPI; adjusted for this monitor's")) + L" " +
+        std::to_wstring(static_cast<int>(std::lround(host_scale * 100.0))) + L"% " +
+        std::wstring(localized(L"RuntimeScale", L"scale.")));
 }
 
 } // namespace winrt::CFClock::implementation

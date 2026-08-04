@@ -19,26 +19,28 @@
         PaneDisplayMode="Auto"
         CompactModeThresholdWidth="720"
         ExpandedModeThresholdWidth="1000"
+        x:Uid="NavigationRoot"
         Header="Clock"
         AlwaysShowHeader="True"
         SelectionChanged="NavigationRoot_SelectionChanged">
       <NavigationView.MenuItems>
-        <NavigationViewItem Content="Clock" Tag="clock" Icon="Clock" IsSelected="True" />
-        <NavigationViewItem Content="Calendar" Tag="calendar" Icon="Calendar" />
-        <NavigationViewItem Content="Alarms" Tag="alarms" Icon="Clock" />
-        <NavigationViewItem Content="Timers" Tag="timers" Icon="Clock" />
-        <NavigationViewItem Content="Interactions" Tag="interactions" Icon="Clock" />
-        <NavigationViewItem Content="Appearance" Tag="appearance" Icon="Clock" />
-        <NavigationViewItem Content="Advanced" Tag="advanced" Icon="Clock" />
-        <NavigationViewItem Content="About" Tag="about" Icon="Help" />
+        <NavigationViewItem x:Uid="NavClock" Content="Clock" Tag="clock" Icon="Clock" IsSelected="True" />
+        <NavigationViewItem x:Uid="NavCalendar" Content="Calendar" Tag="calendar" Icon="Calendar" />
+        <NavigationViewItem x:Uid="NavAlarms" Content="Alarms" Tag="alarms" Icon="Clock" />
+        <NavigationViewItem x:Uid="NavTimers" Content="Timers" Tag="timers" Icon="Clock" />
+        <NavigationViewItem x:Uid="NavInteractions" Content="Interactions" Tag="interactions" Icon="Clock" />
+        <NavigationViewItem x:Uid="NavAppearance" Content="Appearance" Tag="appearance" Icon="Clock" />
+        <NavigationViewItem x:Uid="NavAdvanced" Content="Advanced" Tag="advanced" Icon="Clock" />
+        <NavigationViewItem x:Uid="NavAbout" Content="About" Tag="about" Icon="Help" />
       </NavigationView.MenuItems>
 
       <Grid>
       <ScrollViewer x:Name="ClockPage" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
-            <TextBlock Text="Your taskbar clock, your way" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Choose a Windows-friendly preset or build a format with live validation."
+            <TextBlock x:Uid="ClockPageTitle" Text="Your taskbar clock, your way" Style="{StaticResource TitleTextBlockStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Uid="ClockPageDescription" Text="Choose a Windows-friendly preset or build a format with live validation."
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
 
@@ -50,14 +52,15 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
+                <TextBlock x:Uid="PreviewCaption" x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                 <Border Grid.Column="1" Padding="10,4" CornerRadius="10"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                   <TextBlock x:Name="PreviewScaleBadge" Text="100% · 96 DPI" FontSize="12" />
                 </Border>
               </Grid>
-              <Border x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020">
+              <Border x:Uid="PreviewSurface" x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020"
+                      AutomationProperties.Name="Live taskbar clock preview">
                 <TextBlock x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
                            FontSize="12" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap"
                            VerticalAlignment="Center" TextAlignment="Right" />
@@ -67,7 +70,7 @@
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
+                <ComboBox x:Uid="PreviewDpiComboBox" x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
                           SelectionChanged="PreviewDpiComboBox_SelectionChanged">
                   <ComboBoxItem Content="100%" Tag="96" />
                   <ComboBoxItem Content="125%" Tag="120" />
@@ -83,21 +86,21 @@
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="16">
-              <TextBlock Text="Preset" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock x:Uid="PresetTitle" Text="Preset" Style="{StaticResource SubtitleTextBlockStyle}" />
               <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
+                <ComboBox x:Uid="PresetComboBox" x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
                           SelectionChanged="PresetComboBox_SelectionChanged">
                   <ComboBoxItem Content="Windows 11" Tag="{}{time}&#x0a;{date}" />
-                  <ComboBoxItem Content="Windows 11 with seconds" Tag="{}{time}&#x0a;{date}" />
-                  <ComboBoxItem Content="Compact" Tag="{}{hour24:2}:{minute:2}" />
-                  <ComboBoxItem Content="Stacked" Tag="{}{hour24:2}:{minute:2}&#x0a;{weekday:short} {day:2}" />
+                  <ComboBoxItem x:Uid="PresetWindowsSeconds" Content="Windows 11 with seconds" Tag="{}{time}&#x0a;{date}" />
+                  <ComboBoxItem x:Uid="PresetCompact" Content="Compact" Tag="{}{hour24:2}:{minute:2}" />
+                  <ComboBoxItem x:Uid="PresetStacked" Content="Stacked" Tag="{}{hour24:2}:{minute:2}&#x0a;{weekday:short} {day:2}" />
                   <ComboBoxItem Content="ISO" Tag="{}{year:4}-{month:2}-{day:2} {hour24:2}:{minute:2}:{second:2}" />
                 </ComboBox>
-                <ToggleSwitch x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
+                <ToggleSwitch x:Uid="ShowSecondsToggle" x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
                               Toggled="ShowSecondsToggle_Toggled" VerticalAlignment="Bottom" />
               </Grid>
             </StackPanel>
@@ -106,21 +109,24 @@
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <TextBlock Text="Format builder" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <TextBlock Text="Insert fields at the cursor. Double braces produce a literal brace."
+              <TextBlock x:Uid="FormatBuilderTitle" Text="Format builder" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock x:Uid="FormatBuilderDescription" Text="Insert fields at the cursor. Double braces produce a literal brace."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="Time" Tag="{}{time}" Click="InsertToken_Click" />
-                <Button Content="Date" Tag="{}{date}" Click="InsertToken_Click" />
-                <Button Content="Weekday" Tag="{}{weekday:long}" Click="InsertToken_Click" />
-                <Button Content="Day" Tag="{}{day:2}" Click="InsertToken_Click" />
-                <Button Content="Month" Tag="{}{month:long}" Click="InsertToken_Click" />
-                <Button Content="Year" Tag="{}{year:4}" Click="InsertToken_Click" />
-              </StackPanel>
-              <TextBox x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
+              <ItemsControl>
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <Button x:Uid="TokenTime" Content="Time" AccessKey="T" Margin="0,0,8,8" Tag="{}{time}" Click="InsertToken_Click" />
+                <Button x:Uid="TokenDate" Content="Date" AccessKey="D" Margin="0,0,8,8" Tag="{}{date}" Click="InsertToken_Click" />
+                <Button x:Uid="TokenWeekday" Content="Weekday" AccessKey="W" Margin="0,0,8,8" Tag="{}{weekday:long}" Click="InsertToken_Click" />
+                <Button x:Uid="TokenDay" Content="Day" AccessKey="A" Margin="0,0,8,8" Tag="{}{day:2}" Click="InsertToken_Click" />
+                <Button x:Uid="TokenMonth" Content="Month" AccessKey="M" Margin="0,0,8,8" Tag="{}{month:long}" Click="InsertToken_Click" />
+                <Button x:Uid="TokenYear" Content="Year" AccessKey="Y" Margin="0,0,8,8" Tag="{}{year:4}" Click="InsertToken_Click" />
+              </ItemsControl>
+              <TextBox x:Uid="FormatTextBox" x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
                        Text="{}{time}&#x0a;{date}" TextChanged="FormatTextBox_TextChanged"
                        AutomationProperties.Name="Advanced clock format" />
-              <InfoBar x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
+              <InfoBar x:Uid="FormatStatus" x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
                        Title="Format is valid" Message="The preview updates once per second." />
             </StackPanel>
           </Border>
@@ -128,12 +134,12 @@
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="12">
-              <TextBlock Text="App theme" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <ComboBox x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
+              <TextBlock x:Uid="ThemeTitle" Text="App theme" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <ComboBox x:Uid="ThemeComboBox" x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
                         SelectionChanged="ThemeComboBox_SelectionChanged">
-                <ComboBoxItem Content="Use system setting" />
-                <ComboBoxItem Content="Light" />
-                <ComboBoxItem Content="Dark" />
+                <ComboBoxItem x:Uid="ThemeSystem" Content="Use system setting" />
+                <ComboBoxItem x:Uid="ThemeLight" Content="Light" />
+                <ComboBoxItem x:Uid="ThemeDark" Content="Dark" />
               </ComboBox>
               <TextBlock x:Name="AccessibilityStatusText"
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
@@ -149,19 +155,20 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Spacing="4">
-              <TextBlock Text="Calendar" Style="{StaticResource TitleTextBlockStyle}" />
-              <TextBlock Text="Browse dates using your Windows calendar and regional settings."
+              <TextBlock x:Uid="CalendarTitle" Text="Calendar" Style="{StaticResource TitleTextBlockStyle}"
+                         AutomationProperties.HeadingLevel="Level1" />
+              <TextBlock x:Uid="CalendarDescription" Text="Browse dates using your Windows calendar and regional settings."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
-            <Button Grid.Column="1" Content="Today" Click="CalendarToday_Click" VerticalAlignment="Center" />
+            <Button x:Uid="CalendarToday" Grid.Column="1" Content="Today" AccessKey="T" Click="CalendarToday_Click" VerticalAlignment="Center" />
           </Grid>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="12">
-              <CalendarView x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
+              <CalendarView x:Uid="ProductivityCalendar" x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
                             SelectedDatesChanged="ProductivityCalendar_SelectedDatesChanged"
                             AutomationProperties.Name="CF-Clock calendar" />
-              <InfoBar x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:Uid="CalendarSelectionStatus" x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Choose a date" Message="The calendar follows the current Windows locale." />
             </StackPanel>
           </Border>
@@ -170,36 +177,37 @@
       <ScrollViewer x:Name="InteractionsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
-            <TextBlock Text="Interactions" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Define what the taskbar clock should request when you interact with it. Execution will be isolated behind the native broker in Phase 6."
+            <TextBlock x:Uid="InteractionsTitle" Text="Interactions" Style="{StaticResource TitleTextBlockStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Uid="InteractionsDescription" Text="Define what the taskbar clock should request when you interact with it. Execution is isolated behind the native broker."
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <TextBlock Text="Command editor" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock x:Uid="CommandEditorTitle" Text="Command editor" Style="{StaticResource SubtitleTextBlockStyle}" />
               <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:Name="InteractionTriggerComboBox" Header="Trigger" SelectedIndex="0">
-                  <ComboBoxItem Content="Double-click" />
-                  <ComboBoxItem Content="Middle-click" />
+                <ComboBox x:Uid="InteractionTrigger" x:Name="InteractionTriggerComboBox" Header="Trigger" SelectedIndex="0">
+                  <ComboBoxItem x:Uid="TriggerDoubleClick" Content="Double-click" />
+                  <ComboBoxItem x:Uid="TriggerMiddleClick" Content="Middle-click" />
                 </ComboBox>
-                <ComboBox x:Name="InteractionActionComboBox" Grid.Column="1" Header="Action" SelectedIndex="0"
+                <ComboBox x:Uid="InteractionAction" x:Name="InteractionActionComboBox" Grid.Column="1" Header="Action" SelectedIndex="0"
                           SelectionChanged="InteractionActionComboBox_SelectionChanged">
-                  <ComboBoxItem Content="Open a URI" />
-                  <ComboBoxItem Content="Launch an application" />
+                  <ComboBoxItem x:Uid="ActionOpenUri" Content="Open a URI" />
+                  <ComboBoxItem x:Uid="ActionLaunchApp" Content="Launch an application" />
                 </ComboBox>
               </Grid>
-              <TextBox x:Name="InteractionTargetTextBox" Header="Target" MaxLength="2048"
+              <TextBox x:Uid="InteractionTarget" x:Name="InteractionTargetTextBox" Header="Target" MaxLength="2048"
                        PlaceholderText="https://example.com or C:\Windows\System32\notepad.exe" />
-              <TextBox x:Name="InteractionArgumentsTextBox" Header="Arguments (application actions only)" MaxLength="2048"
+              <TextBox x:Uid="InteractionArguments" x:Name="InteractionArgumentsTextBox" Header="Arguments (application actions only)" MaxLength="2048"
                        IsEnabled="False" PlaceholderText="Optional command-line arguments" />
-              <InfoBar x:Name="InteractionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:Uid="InteractionStatus" x:Name="InteractionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Broker-ready definition" Message="CF-Clock stores the definition but does not execute it from the settings process." />
-              <Button Content="Save interaction" HorizontalAlignment="Left" Click="InteractionSave_Click" />
+              <Button x:Uid="SaveInteraction" Content="Save interaction" AccessKey="S" HorizontalAlignment="Left" Click="InteractionSave_Click" />
             </StackPanel>
           </Border>
         </StackPanel>
@@ -207,21 +215,22 @@
       <ScrollViewer x:Name="AlarmsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
-            <TextBlock Text="Alarms" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Create a foreground alarm with an audible and visible notification while CF-Clock is running."
+            <TextBlock x:Uid="AlarmsTitle" Text="Alarms" Style="{StaticResource TitleTextBlockStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Uid="AlarmsDescription" Text="Create a foreground alarm with an audible and visible notification while CF-Clock is running."
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <TextBlock Text="Daily alarm" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <TimePicker x:Name="AlarmTimePicker" Header="Time" ClockIdentifier="24HourClock" />
-              <TextBox x:Name="AlarmLabelTextBox" Header="Label" MaxLength="80" Text="Alarm" />
-              <ToggleSwitch x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True"
+              <TextBlock x:Uid="DailyAlarmTitle" Text="Daily alarm" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TimePicker x:Uid="AlarmTime" x:Name="AlarmTimePicker" Header="Time" ClockIdentifier="24HourClock" />
+              <TextBox x:Uid="AlarmLabel" x:Name="AlarmLabelTextBox" Header="Label" MaxLength="80" Text="Alarm" />
+              <ToggleSwitch x:Uid="AlarmEnabled" x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True"
                             Toggled="AlarmEnabledToggle_Toggled" />
-              <Button Content="Save alarm" HorizontalAlignment="Left" Click="AlarmSave_Click" />
-              <Button Content="Send test notification" HorizontalAlignment="Left" Click="AlarmTestNotification_Click" />
-              <InfoBar x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <Button x:Uid="SaveAlarm" Content="Save alarm" AccessKey="S" HorizontalAlignment="Left" Click="AlarmSave_Click" />
+              <Button x:Uid="TestAlarm" Content="Send test notification" AccessKey="N" HorizontalAlignment="Left" Click="AlarmTestNotification_Click" />
+              <InfoBar x:Uid="AlarmStatus" x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="No alarm saved" Message="Foreground alarms are checked once per second." />
             </StackPanel>
           </Border>
@@ -229,7 +238,8 @@
       </ScrollViewer>
       <ScrollViewer x:Name="TimersPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
-          <TextBlock Text="Timers and stopwatch" Style="{StaticResource TitleTextBlockStyle}" />
+          <TextBlock x:Uid="TimersTitle" Text="Timers and stopwatch" Style="{StaticResource TitleTextBlockStyle}"
+                     AutomationProperties.HeadingLevel="Level1" />
           <Grid ColumnSpacing="16">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
@@ -238,27 +248,27 @@
             <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
               <StackPanel Spacing="14">
-                <TextBlock Text="Stopwatch" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Uid="StopwatchTitle" Text="Stopwatch" Style="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock x:Name="StopwatchText" Text="00:00:00" FontFamily="Consolas" FontSize="32" />
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <Button x:Name="StopwatchStartButton" Content="Start" Click="StopwatchStartPause_Click" />
-                  <Button Content="Reset" Click="StopwatchReset_Click" />
+                  <Button x:Uid="StopwatchStart" x:Name="StopwatchStartButton" Content="Start" AccessKey="S" Click="StopwatchStartPause_Click" />
+                  <Button x:Uid="StopwatchReset" Content="Reset" AccessKey="R" Click="StopwatchReset_Click" />
                 </StackPanel>
               </StackPanel>
             </Border>
             <Border Grid.Column="1" Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
               <StackPanel Spacing="14">
-                <TextBlock Text="Countdown" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Uid="CountdownTitle" Text="Countdown" Style="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock x:Name="CountdownText" Text="00:05:00" FontFamily="Consolas" FontSize="32" />
                 <Grid ColumnSpacing="8">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                  <NumberBox x:Name="CountdownMinutesBox" Header="Minutes" Value="5" Minimum="0" Maximum="1440" SpinButtonPlacementMode="Compact" />
-                  <NumberBox x:Name="CountdownSecondsBox" Grid.Column="1" Header="Seconds" Value="0" Minimum="0" Maximum="59" SpinButtonPlacementMode="Compact" />
+                  <NumberBox x:Uid="CountdownMinutes" x:Name="CountdownMinutesBox" Header="Minutes" Value="5" Minimum="0" Maximum="1440" SpinButtonPlacementMode="Compact" />
+                  <NumberBox x:Uid="CountdownSeconds" x:Name="CountdownSecondsBox" Grid.Column="1" Header="Seconds" Value="0" Minimum="0" Maximum="59" SpinButtonPlacementMode="Compact" />
                 </Grid>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <Button x:Name="CountdownStartButton" Content="Start" Click="CountdownStartPause_Click" />
-                  <Button Content="Reset" Click="CountdownReset_Click" />
+                  <Button x:Uid="CountdownStart" x:Name="CountdownStartButton" Content="Start" AccessKey="S" Click="CountdownStartPause_Click" />
+                  <Button x:Uid="CountdownReset" Content="Reset" AccessKey="R" Click="CountdownReset_Click" />
                 </StackPanel>
               </StackPanel>
             </Border>
@@ -267,19 +277,20 @@
       </ScrollViewer>
       <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
-          <TextBlock Text="Settings and backup" Style="{StaticResource TitleTextBlockStyle}" />
+          <TextBlock x:Uid="SettingsTitle" Text="Settings and backup" Style="{StaticResource TitleTextBlockStyle}"
+                     AutomationProperties.HeadingLevel="Level1" />
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <TextBlock Text="Configuration data" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <TextBlock Text="Exports contain the versioned JSON configuration. Imports are validated before replacing the current settings, and the previous file remains available as a backup."
+              <TextBlock x:Uid="ConfigurationDataTitle" Text="Configuration data" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock x:Uid="ConfigurationDataDescription" Text="Exports contain the versioned JSON configuration. Imports are validated before replacing the current settings, and the previous file remains available as a backup."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Content="Export…" Click="ExportSettings_Click" />
-                <Button Content="Import…" Click="ImportSettings_Click" />
-                <Button Content="Reset" Click="ResetSettings_Click" />
+                <Button x:Uid="ExportSettings" Content="Export…" AccessKey="E" Click="ExportSettings_Click" />
+                <Button x:Uid="ImportSettings" Content="Import…" AccessKey="I" Click="ImportSettings_Click" />
+                <Button x:Uid="ResetSettings" Content="Reset" AccessKey="R" Click="ResetSettings_Click" />
               </StackPanel>
-              <InfoBar x:Name="DataManagementStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:Uid="DataManagementStatus" x:Name="DataManagementStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Atomic settings" Message="Imports and resets retain the previous settings as settings.json.bak." />
             </StackPanel>
           </Border>
@@ -288,18 +299,19 @@
       <ScrollViewer x:Name="NativeIntegrationPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
-            <TextBlock Text="Native integration" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="Run the isolated x64 notification-area companion. It uses documented Shell APIs and never injects into Explorer."
+            <TextBlock x:Uid="NativeIntegrationTitle" Text="Native integration" Style="{StaticResource TitleTextBlockStyle}"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <TextBlock x:Uid="NativeIntegrationDescription" Text="Run the isolated native notification-area companion. It uses documented Shell APIs and never injects into Explorer."
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <ToggleSwitch x:Name="NativeCompanionToggle" Header="Notification-area companion"
+              <ToggleSwitch x:Uid="NativeCompanionToggle" x:Name="NativeCompanionToggle" Header="Notification-area companion"
                             OffContent="Stopped" OnContent="Running" Toggled="NativeCompanionToggle_Toggled" />
-              <InfoBar x:Name="NativeCompanionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:Uid="NativeCompanionStatus" x:Name="NativeCompanionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Broker stopped" Message="Enable the companion to expose CF-Clock in the notification area." />
-              <TextBlock Text="Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu."
+              <TextBlock x:Uid="NativeIntegrationNote" Text="Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>
@@ -307,8 +319,9 @@
       </ScrollViewer>
       <ScrollViewer x:Name="PlaceholderPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
-          <TextBlock x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}" />
-          <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Planned feature"
+          <TextBlock x:Uid="PlaceholderTitle" x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}"
+                     AutomationProperties.HeadingLevel="Level1" />
+          <InfoBar x:Uid="PlaceholderInfo" IsOpen="True" IsClosable="False" Severity="Informational" Title="Planned feature"
                    Message="This area is scheduled in the remaining implementation phases." />
         </StackPanel>
       </ScrollViewer>

@@ -110,7 +110,7 @@ bool protocol_self_test() {
 }
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command_line, int) {
-#if !defined(_M_X64)
+#if !defined(_M_X64) && !defined(_M_ARM64)
     return ERROR_NOT_SUPPORTED;
 #endif
     if (!cfclock::core::SupportPolicy::is_supported(windows_build_number())) return ERROR_OLD_WIN_VERSION;

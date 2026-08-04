@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="NavigationRoot.Header" xml:space="preserve"><value>Clock</value></data>
+  <data name="NavClock.Content" xml:space="preserve"><value>Clock</value></data>
+  <data name="NavCalendar.Content" xml:space="preserve"><value>Calendar</value></data>
+  <data name="NavAlarms.Content" xml:space="preserve"><value>Alarms</value></data>
+  <data name="NavTimers.Content" xml:space="preserve"><value>Timers</value></data>
+  <data name="NavInteractions.Content" xml:space="preserve"><value>Interactions</value></data>
+  <data name="NavAppearance.Content" xml:space="preserve"><value>Appearance</value></data>
+  <data name="NavAdvanced.Content" xml:space="preserve"><value>Advanced</value></data>
+  <data name="NavAbout.Content" xml:space="preserve"><value>About</value></data>
+  <data name="ClockPageTitle.Text" xml:space="preserve"><value>Your taskbar clock, your way</value></data>
+  <data name="ClockPageDescription.Text" xml:space="preserve"><value>Choose a Windows-friendly preset or build a format with live validation.</value></data>
+  <data name="PreviewCaption.Text" xml:space="preserve"><value>TASKBAR PREVIEW</value></data>
+  <data name="PreviewDpiComboBox.Header" xml:space="preserve"><value>Target taskbar scaling</value></data>
+  <data name="PreviewSurface.AutomationProperties.Name" xml:space="preserve"><value>Live taskbar clock preview</value></data>
+  <data name="PresetTitle.Text" xml:space="preserve"><value>Preset</value></data>
+  <data name="PresetComboBox.Header" xml:space="preserve"><value>Clock style</value></data>
+  <data name="PresetWindowsSeconds.Content" xml:space="preserve"><value>Windows 11 with seconds</value></data>
+  <data name="PresetCompact.Content" xml:space="preserve"><value>Compact</value></data>
+  <data name="PresetStacked.Content" xml:space="preserve"><value>Stacked</value></data>
+  <data name="ShowSecondsToggle.Header" xml:space="preserve"><value>Seconds</value></data>
+  <data name="ShowSecondsToggle.OffContent" xml:space="preserve"><value>Hidden</value></data>
+  <data name="ShowSecondsToggle.OnContent" xml:space="preserve"><value>Shown</value></data>
+  <data name="FormatBuilderTitle.Text" xml:space="preserve"><value>Format builder</value></data>
+  <data name="FormatBuilderDescription.Text" xml:space="preserve"><value>Insert fields at the cursor. Double braces produce a literal brace.</value></data>
+  <data name="TokenTime.Content" xml:space="preserve"><value>Time</value></data>
+  <data name="TokenTime.AccessKey" xml:space="preserve"><value>T</value></data>
+  <data name="TokenDate.Content" xml:space="preserve"><value>Date</value></data>
+  <data name="TokenDate.AccessKey" xml:space="preserve"><value>D</value></data>
+  <data name="TokenWeekday.Content" xml:space="preserve"><value>Weekday</value></data>
+  <data name="TokenWeekday.AccessKey" xml:space="preserve"><value>W</value></data>
+  <data name="TokenDay.Content" xml:space="preserve"><value>Day</value></data>
+  <data name="TokenDay.AccessKey" xml:space="preserve"><value>A</value></data>
+  <data name="TokenMonth.Content" xml:space="preserve"><value>Month</value></data>
+  <data name="TokenMonth.AccessKey" xml:space="preserve"><value>M</value></data>
+  <data name="TokenYear.Content" xml:space="preserve"><value>Year</value></data>
+  <data name="TokenYear.AccessKey" xml:space="preserve"><value>Y</value></data>
+  <data name="FormatTextBox.Header" xml:space="preserve"><value>Advanced format</value></data>
+  <data name="FormatTextBox.AutomationProperties.Name" xml:space="preserve"><value>Advanced clock format</value></data>
+  <data name="FormatStatus.Title" xml:space="preserve"><value>Format is valid</value></data>
+  <data name="FormatStatus.Message" xml:space="preserve"><value>The preview updates once per second.</value></data>
+  <data name="ThemeTitle.Text" xml:space="preserve"><value>App theme</value></data>
+  <data name="ThemeComboBox.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem.Content" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="ThemeLight.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="CalendarTitle.Text" xml:space="preserve"><value>Calendar</value></data>
+  <data name="CalendarDescription.Text" xml:space="preserve"><value>Browse dates using your Windows calendar and regional settings.</value></data>
+  <data name="CalendarToday.Content" xml:space="preserve"><value>Today</value></data>
+  <data name="CalendarToday.AccessKey" xml:space="preserve"><value>T</value></data>
+  <data name="ProductivityCalendar.AutomationProperties.Name" xml:space="preserve"><value>CF-Clock calendar</value></data>
+  <data name="CalendarSelectionStatus.Title" xml:space="preserve"><value>Choose a date</value></data>
+  <data name="CalendarSelectionStatus.Message" xml:space="preserve"><value>The calendar follows the current Windows locale.</value></data>
+  <data name="InteractionsTitle.Text" xml:space="preserve"><value>Interactions</value></data>
+  <data name="InteractionsDescription.Text" xml:space="preserve"><value>Define what the taskbar clock should request when you interact with it. Execution is isolated behind the native broker.</value></data>
+  <data name="CommandEditorTitle.Text" xml:space="preserve"><value>Command editor</value></data>
+  <data name="InteractionTrigger.Header" xml:space="preserve"><value>Trigger</value></data>
+  <data name="TriggerDoubleClick.Content" xml:space="preserve"><value>Double-click</value></data>
+  <data name="TriggerMiddleClick.Content" xml:space="preserve"><value>Middle-click</value></data>
+  <data name="InteractionAction.Header" xml:space="preserve"><value>Action</value></data>
+  <data name="ActionOpenUri.Content" xml:space="preserve"><value>Open a URI</value></data>
+  <data name="ActionLaunchApp.Content" xml:space="preserve"><value>Launch an application</value></data>
+  <data name="InteractionTarget.Header" xml:space="preserve"><value>Target</value></data>
+  <data name="InteractionTarget.PlaceholderText" xml:space="preserve"><value>https://example.com or C:\Windows\System32\notepad.exe</value></data>
+  <data name="InteractionArguments.Header" xml:space="preserve"><value>Arguments (application actions only)</value></data>
+  <data name="InteractionArguments.PlaceholderText" xml:space="preserve"><value>Optional command-line arguments</value></data>
+  <data name="InteractionStatus.Title" xml:space="preserve"><value>Broker-ready definition</value></data>
+  <data name="InteractionStatus.Message" xml:space="preserve"><value>CF-Clock stores the definition but does not execute it from the settings process.</value></data>
+  <data name="SaveInteraction.Content" xml:space="preserve"><value>Save interaction</value></data>
+  <data name="SaveInteraction.AccessKey" xml:space="preserve"><value>S</value></data>
+  <data name="AlarmsTitle.Text" xml:space="preserve"><value>Alarms</value></data>
+  <data name="AlarmsDescription.Text" xml:space="preserve"><value>Create a foreground alarm with an audible and visible notification while CF-Clock is running.</value></data>
+  <data name="DailyAlarmTitle.Text" xml:space="preserve"><value>Daily alarm</value></data>
+  <data name="AlarmTime.Header" xml:space="preserve"><value>Time</value></data>
+  <data name="AlarmLabel.Header" xml:space="preserve"><value>Label</value></data>
+  <data name="AlarmLabel.Text" xml:space="preserve"><value>Alarm</value></data>
+  <data name="AlarmEnabled.Header" xml:space="preserve"><value>Status</value></data>
+  <data name="AlarmEnabled.OffContent" xml:space="preserve"><value>Disabled</value></data>
+  <data name="AlarmEnabled.OnContent" xml:space="preserve"><value>Enabled</value></data>
+  <data name="SaveAlarm.Content" xml:space="preserve"><value>Save alarm</value></data>
+  <data name="SaveAlarm.AccessKey" xml:space="preserve"><value>S</value></data>
+  <data name="TestAlarm.Content" xml:space="preserve"><value>Send test notification</value></data>
+  <data name="TestAlarm.AccessKey" xml:space="preserve"><value>N</value></data>
+  <data name="AlarmStatus.Title" xml:space="preserve"><value>No alarm saved</value></data>
+  <data name="AlarmStatus.Message" xml:space="preserve"><value>Foreground alarms are checked once per second.</value></data>
+  <data name="TimersTitle.Text" xml:space="preserve"><value>Timers and stopwatch</value></data>
+  <data name="StopwatchTitle.Text" xml:space="preserve"><value>Stopwatch</value></data>
+  <data name="StopwatchStart.Content" xml:space="preserve"><value>Start</value></data>
+  <data name="StopwatchStart.AccessKey" xml:space="preserve"><value>S</value></data>
+  <data name="StopwatchReset.Content" xml:space="preserve"><value>Reset</value></data>
+  <data name="StopwatchReset.AccessKey" xml:space="preserve"><value>R</value></data>
+  <data name="CountdownTitle.Text" xml:space="preserve"><value>Countdown</value></data>
+  <data name="CountdownMinutes.Header" xml:space="preserve"><value>Minutes</value></data>
+  <data name="CountdownSeconds.Header" xml:space="preserve"><value>Seconds</value></data>
+  <data name="CountdownStart.Content" xml:space="preserve"><value>Start</value></data>
+  <data name="CountdownStart.AccessKey" xml:space="preserve"><value>S</value></data>
+  <data name="CountdownReset.Content" xml:space="preserve"><value>Reset</value></data>
+  <data name="CountdownReset.AccessKey" xml:space="preserve"><value>R</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings and backup</value></data>
+  <data name="ConfigurationDataTitle.Text" xml:space="preserve"><value>Configuration data</value></data>
+  <data name="ConfigurationDataDescription.Text" xml:space="preserve"><value>Exports contain the versioned JSON configuration. Imports are validated before replacing the current settings, and the previous file remains available as a backup.</value></data>
+  <data name="ExportSettings.Content" xml:space="preserve"><value>Export…</value></data>
+  <data name="ExportSettings.AccessKey" xml:space="preserve"><value>E</value></data>
+  <data name="ImportSettings.Content" xml:space="preserve"><value>Import…</value></data>
+  <data name="ImportSettings.AccessKey" xml:space="preserve"><value>I</value></data>
+  <data name="ResetSettings.Content" xml:space="preserve"><value>Reset</value></data>
+  <data name="ResetSettings.AccessKey" xml:space="preserve"><value>R</value></data>
+  <data name="DataManagementStatus.Title" xml:space="preserve"><value>Atomic settings</value></data>
+  <data name="DataManagementStatus.Message" xml:space="preserve"><value>Imports and resets retain the previous settings as settings.json.bak.</value></data>
+  <data name="NativeIntegrationTitle.Text" xml:space="preserve"><value>Native integration</value></data>
+  <data name="NativeIntegrationDescription.Text" xml:space="preserve"><value>Run the isolated native notification-area companion. It uses documented Shell APIs and never injects into Explorer.</value></data>
+  <data name="NativeCompanionToggle.Header" xml:space="preserve"><value>Notification-area companion</value></data>
+  <data name="NativeCompanionToggle.OffContent" xml:space="preserve"><value>Stopped</value></data>
+  <data name="NativeCompanionToggle.OnContent" xml:space="preserve"><value>Running</value></data>
+  <data name="NativeCompanionStatus.Title" xml:space="preserve"><value>Broker stopped</value></data>
+  <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu.</value></data>
+  <data name="PlaceholderTitle.Text" xml:space="preserve"><value>Coming next</value></data>
+  <data name="PlaceholderInfo.Title" xml:space="preserve"><value>Planned feature</value></data>
+  <data name="PlaceholderInfo.Message" xml:space="preserve"><value>This area is scheduled in the remaining implementation phases.</value></data>
+  <data name="RuntimeBrokerHealthy" xml:space="preserve"><value>Broker healthy</value></data>
+  <data name="RuntimeBrokerStopped" xml:space="preserve"><value>Broker stopped</value></data>
+  <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>The native companion is running out of process and will recreate its icon after Explorer restarts.</value></data>
+  <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="RuntimeSettingsExported" xml:space="preserve"><value>Settings exported</value></data>
+  <data name="RuntimeExportFailed" xml:space="preserve"><value>Export failed</value></data>
+  <data name="RuntimeSettingsImported" xml:space="preserve"><value>Settings imported</value></data>
+  <data name="RuntimeImportComplete" xml:space="preserve"><value>The import was validated and saved. Restart CF-Clock to apply every setting.</value></data>
+  <data name="RuntimeImportFailed" xml:space="preserve"><value>Import failed</value></data>
+  <data name="RuntimeSettingsReset" xml:space="preserve"><value>Settings reset</value></data>
+  <data name="RuntimeResetFailed" xml:space="preserve"><value>Reset failed</value></data>
+  <data name="RuntimeResetComplete" xml:space="preserve"><value>Defaults were saved and the previous configuration was retained as a backup. Restart CF-Clock to apply every setting.</value></data>
+  <data name="RuntimeAlarm" xml:space="preserve"><value>Alarm</value></data>
+  <data name="RuntimeAlarmSaved" xml:space="preserve"><value>Alarm saved</value></data>
+  <data name="RuntimeAlarmScheduled" xml:space="preserve"><value>Windows notifications scheduled for the next 365 occurrences</value></data>
+  <data name="RuntimeAlarmForeground" xml:space="preserve"><value>foreground fallback active while CF-Clock is running</value></data>
+  <data name="RuntimeTestNotificationSent" xml:space="preserve"><value>Test notification sent</value></data>
+  <data name="RuntimeNotificationsUnavailable" xml:space="preserve"><value>System notifications unavailable</value></data>
+  <data name="RuntimeCheckNotificationCenter" xml:space="preserve"><value>Check notification center if the banner is hidden.</value></data>
+  <data name="RuntimeForegroundFallback" xml:space="preserve"><value>The foreground alarm fallback remains available.</value></data>
+  <data name="RuntimeTestNotificationTitle" xml:space="preserve"><value>CF-Clock test</value></data>
+  <data name="RuntimeTestNotificationMessage" xml:space="preserve"><value>Windows app notifications are working.</value></data>
+  <data name="RuntimeAlarmNotificationTitle" xml:space="preserve"><value>CF-Clock alarm</value></data>
+  <data name="RuntimeDismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="RuntimeStart" xml:space="preserve"><value>Start</value></data>
+  <data name="RuntimePause" xml:space="preserve"><value>Pause</value></data>
+  <data name="RuntimeResume" xml:space="preserve"><value>Resume</value></data>
+  <data name="RuntimeTimerComplete" xml:space="preserve"><value>Timer complete</value></data>
+  <data name="RuntimeTimerCompleteMessage" xml:space="preserve"><value>Your CF-Clock countdown has finished.</value></data>
+  <data name="RuntimeAlarmReached" xml:space="preserve"><value>Alarm time reached. Disable the alarm or leave it enabled for tomorrow.</value></data>
+  <data name="RuntimeInteractionAttention" xml:space="preserve"><value>Interaction needs attention</value></data>
+  <data name="RuntimeInteractionLimits" xml:space="preserve"><value>A target is required and each field is limited to 2048 characters.</value></data>
+  <data name="RuntimeSupportedUri" xml:space="preserve"><value>Use a supported URI</value></data>
+  <data name="RuntimeUriSchemes" xml:space="preserve"><value>URI actions must begin with https://, http://, or mailto:.</value></data>
+  <data name="RuntimeInteractionSaved" xml:space="preserve"><value>Interaction saved</value></data>
+  <data name="RuntimeInteractionSavedMessage" xml:space="preserve"><value>The command definition is ready for the version-gated native broker.</value></data>
+  <data name="RuntimeChooseDate" xml:space="preserve"><value>Choose a date</value></data>
+  <data name="RuntimeCalendarLocale" xml:space="preserve"><value>The calendar follows the current Windows locale.</value></data>
+  <data name="RuntimeSelectedDate" xml:space="preserve"><value>Selected date</value></data>
+  <data name="RuntimeHighContrast" xml:space="preserve"><value>High-contrast system colors are active. </value></data>
+  <data name="RuntimeThemePreview" xml:space="preserve"><value>The preview follows the selected light or dark theme. </value></data>
+  <data name="RuntimeMotionEnabled" xml:space="preserve"><value>System motion is enabled; this screen uses no decorative animation.</value></data>
+  <data name="RuntimeReducedMotion" xml:space="preserve"><value>Reduced motion is active; decorative animation remains disabled.</value></data>
+  <data name="RuntimeSettingsNotSaved" xml:space="preserve"><value>Settings were not saved</value></data>
+  <data name="RuntimeFormatAttention" xml:space="preserve"><value>Format needs attention</value></data>
+  <data name="RuntimePosition" xml:space="preserve"><value>Position</value></data>
+  <data name="RuntimePreviewFailed" xml:space="preserve"><value>Preview could not be generated</value></data>
+  <data name="RuntimeFormatValid" xml:space="preserve"><value>Format is valid</value></data>
+  <data name="RuntimePreviewUpdates" xml:space="preserve"><value>The preview updates once per second.</value></data>
+  <data name="RuntimeTaskbarModel" xml:space="preserve"><value>Models a</value></data>
+  <data name="RuntimeTaskbarAt" xml:space="preserve"><value>px taskbar at</value></data>
+  <data name="RuntimeAdjustedForMonitor" xml:space="preserve"><value>DPI; adjusted for this monitor's</value></data>
+  <data name="RuntimeScale" xml:space="preserve"><value>scale.</value></data>
+</root>

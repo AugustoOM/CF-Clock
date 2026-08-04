@@ -20,6 +20,8 @@ The WinUI application owns configuration. `CFClock.Broker` owns native shell int
 
 The first supported integration mode is a notification-area companion. An optional adjacent clock surface may be offered only as CF-Clock's own top-level window without covering system controls. Native modes are gated by architecture and Windows build; unsupported systems retain the WinUI preview and productivity features.
 
+Both x64 and ARM64 use the same documented broker implementation. ARM64 Release outputs for the WinUI app, broker, platform library, and tests are cross-built with the MSVC ARM64 toolchain; PE headers are verified as `AA64`. Runtime smoke testing still requires ARM64 Windows hardware or an ARM64 CI runner.
+
 ## Failure policy
 
 - Protocol messages have a fixed header, explicit version, payload limit, and checksum.
