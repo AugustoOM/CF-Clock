@@ -1,0 +1,16 @@
+.vs/
+.idea/
+.vscode/
+artifacts/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.log
+*.pdb
+*.ilk
+*.ipch
+

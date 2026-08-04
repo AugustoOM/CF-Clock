@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+namespace CFClock
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+    }
+}

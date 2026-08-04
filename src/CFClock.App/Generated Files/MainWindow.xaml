@@ -1,0 +1,122 @@
+﻿<Window
+    x:Class="CFClock.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="CF-Clock">
+
+  <Window.SystemBackdrop>
+    <MicaBackdrop />
+  </Window.SystemBackdrop>
+
+  <Grid x:ConnectionId='2' x:Name="RootGrid"                         >
+    <NavigationView x:ConnectionId='3'
+        x:Name="NavigationRoot"
+        IsBackButtonVisible="Collapsed"
+        IsSettingsVisible="True"
+        PaneDisplayMode="Auto"
+        CompactModeThresholdWidth="720"
+        ExpandedModeThresholdWidth="1000"
+        Header="Clock"
+        AlwaysShowHeader="True">
+      <NavigationView.MenuItems>
+        <NavigationViewItem Content="Clock" Tag="clock" Icon="Clock" IsSelected="True" />
+        <NavigationViewItem Content="Calendar" Tag="calendar" Icon="Calendar" />
+        <NavigationViewItem Content="Alarms" Tag="alarms" Icon="Clock" />
+        <NavigationViewItem Content="Timers" Tag="timers" Icon="Clock" />
+        <NavigationViewItem Content="Interactions" Tag="interactions" Icon="Clock" />
+        <NavigationViewItem Content="Appearance" Tag="appearance" Icon="Clock" />
+        <NavigationViewItem Content="Advanced" Tag="advanced" Icon="Clock" />
+        <NavigationViewItem Content="About" Tag="about" Icon="Help" />
+      </NavigationView.MenuItems>
+
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Your taskbar clock, your way" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Choose a Windows-friendly preset or build a format with live validation."
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <Border Padding="28" CornerRadius="12" Background="#202020">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Spacing="8">
+                <TextBlock Text="LIVE PREVIEW" FontSize="11" FontWeight="SemiBold" Foreground="#AFC4FF" />
+                <TextBlock x:ConnectionId='15' x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
+                           FontSize="28" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" />
+              </StackPanel>
+              <Border Grid.Column="1" Padding="10,6" CornerRadius="12" Background="#2F2F2F" VerticalAlignment="Top">
+                <TextBlock Text="Taskbar" FontSize="12" Foreground="#D8D8D8" />
+              </Border>
+            </Grid>
+          </Border>
+
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="16">
+              <TextBlock Text="Preset" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:ConnectionId='13' x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
+                                                                            >
+                  <ComboBoxItem Content="Windows 11" Tag="{}{time}&#x0a;{date}" />
+                  <ComboBoxItem Content="Windows 11 with seconds" Tag="{}{time}&#x0a;{date}" />
+                  <ComboBoxItem Content="Compact" Tag="{}{hour24:2}:{minute:2}" />
+                  <ComboBoxItem Content="Stacked" Tag="{}{hour24:2}:{minute:2}&#x0a;{weekday:short} {day:2}" />
+                  <ComboBoxItem Content="ISO" Tag="{}{year:4}-{month:2}-{day:2} {hour24:2}:{minute:2}:{second:2}" />
+                </ComboBox>
+                <ToggleSwitch x:ConnectionId='14' x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
+                                                                  VerticalAlignment="Bottom" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Format builder" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock Text="Insert fields at the cursor. Double braces produce a literal brace."
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:ConnectionId='7' Content="Time" Tag="{}{time}"                           />
+                <Button x:ConnectionId='8' Content="Date" Tag="{}{date}"                           />
+                <Button x:ConnectionId='9' Content="Weekday" Tag="{}{weekday:long}"                           />
+                <Button x:ConnectionId='10' Content="Day" Tag="{}{day:2}"                           />
+                <Button x:ConnectionId='11' Content="Month" Tag="{}{month:long}"                           />
+                <Button x:ConnectionId='12' Content="Year" Tag="{}{year:4}"                           />
+              </StackPanel>
+              <TextBox x:ConnectionId='5' x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
+                       Text="{}{time}&#x0a;{date}"                                        
+                       AutomationProperties.Name="Advanced clock format" />
+              <InfoBar x:ConnectionId='6' x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
+                       Title="Format is valid" Message="The preview updates once per second." />
+            </StackPanel>
+          </Border>
+
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="12">
+              <TextBlock Text="App theme" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <ComboBox x:ConnectionId='4' x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
+                                                                         >
+                <ComboBoxItem Content="Use system setting" />
+                <ComboBoxItem Content="Light" />
+                <ComboBoxItem Content="Dark" />
+              </ComboBox>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </NavigationView>
+  </Grid>
+</Window>
+

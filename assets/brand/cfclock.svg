@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">CF-Clock application icon</title>
+  <desc id="desc">A white clock face with blue hands on a rounded indigo tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="30" y1="24" x2="226" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7657ff"/>
+      <stop offset="0.52" stop-color="#4f46d9"/>
+      <stop offset="1" stop-color="#2437a7"/>
+    </linearGradient>
+    <linearGradient id="hand" x1="89" y1="74" x2="164" y2="171" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#75e5ff"/>
+      <stop offset="1" stop-color="#20a7ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#tile)"/>
+  <circle cx="128" cy="128" r="77" fill="#ffffff" fill-opacity="0.96"/>
+  <circle cx="128" cy="128" r="66" fill="none" stroke="#c8ccff" stroke-width="4"/>
+  <path d="M128 77v51l35 22" fill="none" stroke="url(#hand)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="9" fill="#3546c8"/>
+  <path d="M128 59v10M197 128h-10M128 197v-10M59 128h10" fill="none" stroke="#3546c8" stroke-width="7" stroke-linecap="round"/>
+</svg>

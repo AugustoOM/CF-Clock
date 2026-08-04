@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows-x64:
+    runs-on: windows-2025
+    strategy:
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Restore
+        run: msbuild CF-Clock.sln /t:Restore /m /p:Platform=x64 /p:Configuration=${{ matrix.configuration }}
+      - name: Build core and tests
+        run: msbuild tests\CFClock.Core.Tests\CFClock.Core.Tests.vcxproj /m /p:Platform=x64 /p:Configuration=${{ matrix.configuration }}
+      - name: Run core tests
+        run: artifacts\bin\x64\${{ matrix.configuration }}\CFClock.Core.Tests.exe
+      - name: Build WinUI application
+        run: msbuild src\CFClock.App\CFClock.App.vcxproj /m /p:Platform=x64 /p:Configuration=${{ matrix.configuration }}
