@@ -22,6 +22,7 @@
     <ClCompile><AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="include\CFClock\Core\BrokerProtocol.hpp" />
     <ClInclude Include="include\CFClock\Core\FormatTemplate.hpp" />
     <ClInclude Include="include\CFClock\Core\DeterministicContext.hpp" />
     <ClInclude Include="include\CFClock\Core\Settings.hpp" />
@@ -32,6 +33,7 @@
     <ClCompile Include="src\Settings.cpp" />
     <ClCompile Include="src\SettingsRepository.cpp" />
     <ClCompile Include="src\TaskbarPreviewLayout.cpp" />
+    <ClCompile Include="src\BrokerProtocol.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

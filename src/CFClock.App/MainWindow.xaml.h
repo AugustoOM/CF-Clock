@@ -63,6 +63,7 @@ struct MainWindow : MainWindowT<MainWindow> {
     void ExportSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void ImportSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void ResetSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void NativeCompanionToggle_Toggled(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
 
 private:
     void UpdatePreview();
@@ -72,6 +73,7 @@ private:
     void RegisterNotifications();
     bool ScheduleAlarmNotifications();
     bool ShowSystemNotification(std::wstring_view title, std::wstring_view message);
+    void UpdateNativeCompanionStatus();
     void SaveSettings();
     Microsoft::UI::Xaml::DispatcherTimer timer_;
     std::unique_ptr<cfclock::platform::windows::AtomicSettingsStorage> storage_;

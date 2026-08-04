@@ -210,6 +210,7 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
     timer_.Tick([this](auto&&, auto&&) {
         UpdatePreview();
         UpdateProductivityState();
+        UpdateNativeCompanionStatus();
     });
     timer_.Start();
     ApplyAccessibilitySettings();
@@ -267,7 +268,7 @@ void MainWindow::PreviewDpiComboBox_SelectionChanged(IInspectable const&, Select
 void MainWindow::NavigationRoot_SelectionChanged(
     NavigationView const&, NavigationViewSelectionChangedEventArgs const& args) {
     if (!loaded_ || !ClockPage() || !CalendarPage() || !InteractionsPage() || !AlarmsPage() ||
-        !TimersPage() || !SettingsPage() || !PlaceholderPage()) return;
+        !TimersPage() || !SettingsPage() || !NativeIntegrationPage() || !PlaceholderPage()) return;
     const auto item = args.SelectedItemContainer();
     const auto tag = item ? unbox_value_or<hstring>(item.Tag(), L"") : hstring{};
     const bool show_clock = tag == L"clock";
@@ -276,13 +277,15 @@ void MainWindow::NavigationRoot_SelectionChanged(
     const bool show_alarms = tag == L"alarms";
     const bool show_timers = tag == L"timers";
     const bool show_settings = args.IsSettingsSelected();
+    const bool show_native = tag == L"advanced";
     ClockPage().Visibility(show_clock ? Visibility::Visible : Visibility::Collapsed);
     CalendarPage().Visibility(show_calendar ? Visibility::Visible : Visibility::Collapsed);
     InteractionsPage().Visibility(show_interactions ? Visibility::Visible : Visibility::Collapsed);
     AlarmsPage().Visibility(show_alarms ? Visibility::Visible : Visibility::Collapsed);
     TimersPage().Visibility(show_timers ? Visibility::Visible : Visibility::Collapsed);
     SettingsPage().Visibility(show_settings ? Visibility::Visible : Visibility::Collapsed);
-    PlaceholderPage().Visibility(!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings
+    NativeIntegrationPage().Visibility(show_native ? Visibility::Visible : Visibility::Collapsed);
+    PlaceholderPage().Visibility(!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings && !show_native
         ? Visibility::Visible : Visibility::Collapsed);
 
     hstring title = show_calendar ? L"Calendar" : L"Clock";
@@ -290,7 +293,8 @@ void MainWindow::NavigationRoot_SelectionChanged(
     if (show_alarms) title = L"Alarms";
     if (show_timers) title = L"Timers";
     if (show_settings) title = L"Settings";
-    if (!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings) {
+    if (show_native) title = L"Native integration";
+    if (!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings && !show_native) {
         title = args.IsSettingsSelected() ? L"Settings" : L"Coming next";
         if (const auto navigation_item = item.try_as<NavigationViewItem>()) {
             title = unbox_value_or<hstring>(navigation_item.Content(), title);
@@ -298,6 +302,34 @@ void MainWindow::NavigationRoot_SelectionChanged(
         PlaceholderTitle().Text(title);
     }
     NavigationRoot().Header(box_value(title));
+}
+
+void MainWindow::NativeCompanionToggle_Toggled(IInspectable const&, RoutedEventArgs const&) {
+    if (!loaded_ || !NativeCompanionToggle()) return;
+    constexpr wchar_t broker_class[] = L"CFClock.Broker.Window";
+    if (NativeCompanionToggle().IsOn()) {
+        if (!FindWindowW(broker_class, L"CF-Clock Broker")) {
+            std::array<wchar_t, 32'768> path{};
+            const DWORD length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
+            if (length != 0 && length < path.size()) {
+                const auto broker = std::filesystem::path(path.data()).parent_path() / L"CFClock.Broker.exe";
+                ShellExecuteW(nullptr, L"open", broker.c_str(), nullptr, broker.parent_path().c_str(), SW_HIDE);
+            }
+        }
+    } else if (const HWND broker = FindWindowW(broker_class, L"CF-Clock Broker")) {
+        PostMessageW(broker, WM_CLOSE, 0, 0);
+    }
+    UpdateNativeCompanionStatus();
+}
+
+void MainWindow::UpdateNativeCompanionStatus() {
+    if (!NativeCompanionStatus()) return;
+    const bool running = FindWindowW(L"CFClock.Broker.Window", L"CF-Clock Broker") != nullptr;
+    NativeCompanionStatus().Severity(running ? InfoBarSeverity::Success : InfoBarSeverity::Informational);
+    NativeCompanionStatus().Title(running ? L"Broker healthy" : L"Broker stopped");
+    NativeCompanionStatus().Message(running
+        ? L"The x64 companion is running out of process and will recreate its icon after Explorer restarts."
+        : L"Enable the companion to expose CF-Clock in the notification area.");
 }
 
 void MainWindow::ExportSettings_Click(IInspectable const&, RoutedEventArgs const&) {

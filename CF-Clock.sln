@@ -10,6 +10,8 @@ Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "CFClock.Core.Tests", "tests
 EndProject
 Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "CFClock.Platform.Windows", "src\CFClock.Platform.Windows\CFClock.Platform.Windows.vcxproj", "{7D65DF6B-1679-4C7A-BE88-EFE820758B65}"
 EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "CFClock.Broker", "src\CFClock.Broker\CFClock.Broker.vcxproj", "{A4A4382D-EE81-47D8-9766-CBA97D234E9A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -32,6 +34,10 @@ Global
 		{7D65DF6B-1679-4C7A-BE88-EFE820758B65}.Debug|x64.Build.0 = Debug|x64
 		{7D65DF6B-1679-4C7A-BE88-EFE820758B65}.Release|x64.ActiveCfg = Release|x64
 		{7D65DF6B-1679-4C7A-BE88-EFE820758B65}.Release|x64.Build.0 = Release|x64
+		{A4A4382D-EE81-47D8-9766-CBA97D234E9A}.Debug|x64.ActiveCfg = Debug|x64
+		{A4A4382D-EE81-47D8-9766-CBA97D234E9A}.Debug|x64.Build.0 = Debug|x64
+		{A4A4382D-EE81-47D8-9766-CBA97D234E9A}.Release|x64.ActiveCfg = Release|x64
+		{A4A4382D-EE81-47D8-9766-CBA97D234E9A}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

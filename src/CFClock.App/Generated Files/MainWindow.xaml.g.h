@@ -121,6 +121,15 @@ namespace winrt::CFClock::implementation
             _SettingsPage = value;
         }
 
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer NativeIntegrationPage()
+        {
+            return _NativeIntegrationPage;
+        }
+        void NativeIntegrationPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _NativeIntegrationPage = value;
+        }
+
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer PlaceholderPage()
         {
             return _PlaceholderPage;
@@ -137,6 +146,24 @@ namespace winrt::CFClock::implementation
         void PlaceholderTitle(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
         {
             _PlaceholderTitle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch NativeCompanionToggle()
+        {
+            return _NativeCompanionToggle;
+        }
+        void NativeCompanionToggle(::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch value)
+        {
+            _NativeCompanionToggle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar NativeCompanionStatus()
+        {
+            return _NativeCompanionStatus;
+        }
+        void NativeCompanionStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _NativeCompanionStatus = value;
         }
 
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar DataManagementStatus()
@@ -423,8 +450,11 @@ namespace winrt::CFClock::implementation
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _AlarmsPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _TimersPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _SettingsPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _NativeIntegrationPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _PlaceholderPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PlaceholderTitle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch _NativeCompanionToggle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _NativeCompanionStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _DataManagementStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _CountdownText{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::Button _CountdownStartButton{nullptr};

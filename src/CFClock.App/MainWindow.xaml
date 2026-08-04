@@ -285,6 +285,26 @@
           </Border>
         </StackPanel>
       </ScrollViewer>
+      <ScrollViewer x:Name="NativeIntegrationPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Native integration" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Run the isolated x64 notification-area companion. It uses documented Shell APIs and never injects into Explorer."
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <ToggleSwitch x:Name="NativeCompanionToggle" Header="Notification-area companion"
+                            OffContent="Stopped" OnContent="Running" Toggled="NativeCompanionToggle_Toggled" />
+              <InfoBar x:Name="NativeCompanionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Broker stopped" Message="Enable the companion to expose CF-Clock in the notification area." />
+              <TextBlock Text="Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu."
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
       <ScrollViewer x:Name="PlaceholderPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <TextBlock x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}" />

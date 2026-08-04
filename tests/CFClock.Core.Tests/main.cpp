@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "CFClock/Core/FormatTemplate.hpp"
+#include "CFClock/Core/BrokerProtocol.hpp"
 #include "CFClock/Core/Settings.hpp"
 #include "CFClock/Core/SettingsRepository.hpp"
 #include "CFClock/Core/SupportPolicy.hpp"
@@ -77,6 +78,35 @@ bool test_atomic_file_storage() {
 
 int main() {
     bool passed = true;
+    cfclock::core::BrokerMessage broker_message;
+    broker_message.command = cfclock::core::BrokerCommand::update_clock;
+    broker_message.request_id = 42;
+    broker_message.payload_utf8 = R"({"text":"10:50"})";
+    const auto broker_frame = cfclock::core::BrokerProtocol::encode(broker_message);
+    const auto broker_round_trip = cfclock::core::BrokerProtocol::decode(broker_frame);
+    passed &= expect(broker_round_trip.succeeded && broker_round_trip.message == broker_message,
+                     "broker messages must survive a framed round trip");
+    auto corrupted_frame = broker_frame;
+    corrupted_frame.back() ^= 0x01U;
+    passed &= expect(!cfclock::core::BrokerProtocol::decode(corrupted_frame).succeeded,
+                     "broker messages with corrupted payloads must be rejected");
+    auto future_frame = broker_frame;
+    future_frame[4] = 2;
+    passed &= expect(!cfclock::core::BrokerProtocol::decode(future_frame).succeeded,
+                     "future broker protocol versions must be rejected");
+
+    cfclock::core::BrokerHealthModel health;
+    health.record(cfclock::core::BrokerHealthEvent::start_requested, 0);
+    health.record(cfclock::core::BrokerHealthEvent::heartbeat_ok, 10);
+    passed &= expect(health.snapshot().state == cfclock::core::BrokerHealthState::healthy,
+                     "a broker heartbeat must establish healthy state");
+    health.record(cfclock::core::BrokerHealthEvent::heartbeat_missed, 1'000);
+    health.record(cfclock::core::BrokerHealthEvent::heartbeat_missed, 2'000);
+    passed &= expect(health.snapshot().state == cfclock::core::BrokerHealthState::degraded,
+                     "two missed heartbeats must degrade broker health");
+    health.record(cfclock::core::BrokerHealthEvent::heartbeat_missed, 3'000);
+    passed &= expect(health.snapshot().state == cfclock::core::BrokerHealthState::backoff && !health.retry_due(3'999) && health.retry_due(4'000),
+                     "three missed heartbeats must enter bounded retry backoff");
     const auto scaled_preview = cfclock::core::TaskbarPreviewLayout::calculate(144, 1.25, 1);
     passed &= expect(scaled_preview.target_dpi == 144, "preview must preserve a supported target DPI");
     passed &= expect(scaled_preview.physical_height_pixels == 72, "144-DPI preview must model a 72-pixel taskbar");

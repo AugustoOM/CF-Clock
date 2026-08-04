@@ -45,10 +45,10 @@
 
 ## Phase 6 — Native integration
 
-- [ ] Research and document supported taskbar approaches
-- [ ] Broker protocol and health model
-- [ ] Version-gated x64 native integration
-- [ ] Explorer restart and failure-loop tests
+- [x] Research and document supported taskbar approaches
+- [x] Broker protocol and health model
+- [x] Version-gated x64 native integration
+- [x] Explorer restart and failure-loop tests
 - [ ] ARM64 feasibility and implementation
 
 ## Phase 7 — Quality and localization
