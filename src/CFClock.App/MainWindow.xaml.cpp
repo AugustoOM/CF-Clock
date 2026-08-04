@@ -225,6 +225,7 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
     timer_.Start();
     ApplyAccessibilitySettings();
     UpdatePreview();
+    UpdateStartupRegistration(false);
 }
 
 void MainWindow::PresetComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) {
@@ -342,6 +343,70 @@ void MainWindow::UpdateNativeCompanionStatus() {
     NativeCompanionStatus().Message(running
         ? localized(L"RuntimeBrokerHealthyMessage", L"The native companion is running out of process and will recreate its icon after Explorer restarts.")
         : localized(L"RuntimeBrokerStoppedMessage", L"Enable the companion to expose CF-Clock in the notification area."));
+}
+
+void MainWindow::StartupRegistrationToggle_Toggled(IInspectable const&, RoutedEventArgs const&) {
+    if (!loaded_ || updating_startup_registration_ || !StartupRegistrationToggle()) return;
+    UpdateStartupRegistration(true);
+}
+
+fire_and_forget MainWindow::UpdateStartupRegistration(const bool apply_toggle_state) {
+    auto lifetime = get_strong();
+    (void)lifetime;
+    if (!StartupRegistrationToggle() || !StartupRegistrationStatus()) co_return;
+
+    try {
+        using Windows::ApplicationModel::StartupTask;
+        using Windows::ApplicationModel::StartupTaskState;
+        const auto task = co_await StartupTask::GetAsync(L"CFClockBrokerStartup");
+        auto state = task.State();
+        if (apply_toggle_state) {
+            if (StartupRegistrationToggle().IsOn() && state == StartupTaskState::Disabled) {
+                state = co_await task.RequestEnableAsync();
+            } else if (!StartupRegistrationToggle().IsOn() && state == StartupTaskState::Enabled) {
+                task.Disable();
+                state = task.State();
+            }
+        }
+
+        const bool enabled = state == StartupTaskState::Enabled || state == StartupTaskState::EnabledByPolicy;
+        const bool blocked = state == StartupTaskState::DisabledByUser ||
+                             state == StartupTaskState::DisabledByPolicy ||
+                             state == StartupTaskState::EnabledByPolicy;
+        updating_startup_registration_ = true;
+        StartupRegistrationToggle().IsOn(enabled);
+        StartupRegistrationToggle().IsEnabled(!blocked);
+        updating_startup_registration_ = false;
+
+        if (blocked) {
+            StartupRegistrationStatus().Severity(InfoBarSeverity::Warning);
+            StartupRegistrationStatus().Title(localized(L"RuntimeStartupBlocked", L"Startup permission is blocked"));
+            StartupRegistrationStatus().Message(localized(
+                L"RuntimeStartupBlockedMessage",
+                L"Windows or your administrator controls this startup task. Check Startup apps in Settings."));
+        } else if (enabled) {
+            StartupRegistrationStatus().Severity(InfoBarSeverity::Success);
+            StartupRegistrationStatus().Title(localized(L"RuntimeStartupEnabled", L"Startup enabled"));
+            StartupRegistrationStatus().Message(localized(
+                L"RuntimeStartupEnabledMessage",
+                L"The notification-area companion will start after you sign in."));
+        } else {
+            StartupRegistrationStatus().Severity(InfoBarSeverity::Informational);
+            StartupRegistrationStatus().Title(localized(L"RuntimeStartupDisabled", L"Startup disabled"));
+            StartupRegistrationStatus().Message(localized(
+                L"RuntimeStartupDisabledMessage", L"The companion will not start automatically."));
+        }
+    } catch (...) {
+        updating_startup_registration_ = true;
+        StartupRegistrationToggle().IsOn(false);
+        StartupRegistrationToggle().IsEnabled(false);
+        updating_startup_registration_ = false;
+        StartupRegistrationStatus().Severity(InfoBarSeverity::Informational);
+        StartupRegistrationStatus().Title(localized(L"RuntimeStartupPortable", L"Portable startup is manual"));
+        StartupRegistrationStatus().Message(localized(
+            L"RuntimeStartupPortableMessage",
+            L"Create a shortcut to CFClock.Broker.exe in shell:startup. No registry entry is written automatically."));
+    }
 }
 
 void MainWindow::ExportSettings_Click(IInspectable const&, RoutedEventArgs const&) {

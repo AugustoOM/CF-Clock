@@ -64,6 +64,7 @@ struct MainWindow : MainWindowT<MainWindow> {
     void ImportSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void ResetSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void NativeCompanionToggle_Toggled(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void StartupRegistrationToggle_Toggled(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
 
 private:
     void UpdatePreview();
@@ -74,6 +75,7 @@ private:
     bool ScheduleAlarmNotifications();
     bool ShowSystemNotification(std::wstring_view title, std::wstring_view message);
     void UpdateNativeCompanionStatus();
+    winrt::fire_and_forget UpdateStartupRegistration(bool apply_toggle_state);
     void SaveSettings();
     Microsoft::UI::Xaml::DispatcherTimer timer_;
     std::unique_ptr<cfclock::platform::windows::AtomicSettingsStorage> storage_;
@@ -100,6 +102,7 @@ private:
     std::int64_t countdown_remaining_seconds_{300};
     bool loading_settings_{true};
     bool loaded_{false};
+    bool updating_startup_registration_{false};
 };
 
 } // namespace winrt::CFClock::implementation

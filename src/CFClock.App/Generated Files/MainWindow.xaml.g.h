@@ -166,6 +166,24 @@ namespace winrt::CFClock::implementation
             _NativeCompanionStatus = value;
         }
 
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch StartupRegistrationToggle()
+        {
+            return _StartupRegistrationToggle;
+        }
+        void StartupRegistrationToggle(::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch value)
+        {
+            _StartupRegistrationToggle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar StartupRegistrationStatus()
+        {
+            return _StartupRegistrationStatus;
+        }
+        void StartupRegistrationStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _StartupRegistrationStatus = value;
+        }
+
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar DataManagementStatus()
         {
             return _DataManagementStatus;
@@ -455,6 +473,8 @@ namespace winrt::CFClock::implementation
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PlaceholderTitle{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch _NativeCompanionToggle{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _NativeCompanionStatus{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch _StartupRegistrationToggle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _StartupRegistrationStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _DataManagementStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _CountdownText{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::Button _CountdownStartButton{nullptr};

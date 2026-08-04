@@ -119,6 +119,11 @@
   <data name="NativeCompanionToggle.OnContent" xml:space="preserve"><value>Running</value></data>
   <data name="NativeCompanionStatus.Title" xml:space="preserve"><value>Broker stopped</value></data>
   <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="StartupRegistrationToggle.Header" xml:space="preserve"><value>Start companion when I sign in</value></data>
+  <data name="StartupRegistrationToggle.OffContent" xml:space="preserve"><value>Disabled</value></data>
+  <data name="StartupRegistrationToggle.OnContent" xml:space="preserve"><value>Enabled</value></data>
+  <data name="StartupRegistrationStatus.Title" xml:space="preserve"><value>Startup is opt-in</value></data>
+  <data name="StartupRegistrationStatus.Message" xml:space="preserve"><value>Packaged builds use the Windows startup-task permission.</value></data>
   <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu.</value></data>
   <data name="PlaceholderTitle.Text" xml:space="preserve"><value>Coming next</value></data>
   <data name="PlaceholderInfo.Title" xml:space="preserve"><value>Planned feature</value></data>
@@ -127,6 +132,14 @@
   <data name="RuntimeBrokerStopped" xml:space="preserve"><value>Broker stopped</value></data>
   <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>The native companion is running out of process and will recreate its icon after Explorer restarts.</value></data>
   <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="RuntimeStartupEnabled" xml:space="preserve"><value>Startup enabled</value></data>
+  <data name="RuntimeStartupEnabledMessage" xml:space="preserve"><value>The notification-area companion will start after you sign in.</value></data>
+  <data name="RuntimeStartupDisabled" xml:space="preserve"><value>Startup disabled</value></data>
+  <data name="RuntimeStartupDisabledMessage" xml:space="preserve"><value>The companion will not start automatically.</value></data>
+  <data name="RuntimeStartupBlocked" xml:space="preserve"><value>Startup permission is blocked</value></data>
+  <data name="RuntimeStartupBlockedMessage" xml:space="preserve"><value>Windows or your administrator controls this startup task. Check Startup apps in Settings.</value></data>
+  <data name="RuntimeStartupPortable" xml:space="preserve"><value>Portable startup is manual</value></data>
+  <data name="RuntimeStartupPortableMessage" xml:space="preserve"><value>Create a shortcut to CFClock.Broker.exe in shell:startup. No registry entry is written automatically.</value></data>
   <data name="RuntimeSettingsExported" xml:space="preserve"><value>Settings exported</value></data>
   <data name="RuntimeExportFailed" xml:space="preserve"><value>Export failed</value></data>
   <data name="RuntimeSettingsImported" xml:space="preserve"><value>Settings imported</value></data>

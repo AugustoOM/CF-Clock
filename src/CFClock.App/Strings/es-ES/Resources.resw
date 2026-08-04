@@ -119,6 +119,11 @@
   <data name="NativeCompanionToggle.OnContent" xml:space="preserve"><value>En ejecución</value></data>
   <data name="NativeCompanionStatus.Title" xml:space="preserve"><value>Intermediario detenido</value></data>
   <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock en el área de notificación.</value></data>
+  <data name="StartupRegistrationToggle.Header" xml:space="preserve"><value>Iniciar el complemento al iniciar sesión</value></data>
+  <data name="StartupRegistrationToggle.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="StartupRegistrationToggle.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="StartupRegistrationStatus.Title" xml:space="preserve"><value>El inicio es opcional</value></data>
+  <data name="StartupRegistrationStatus.Message" xml:space="preserve"><value>Las versiones empaquetadas usan el permiso de tareas de inicio de Windows.</value></data>
   <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>Windows decide si los iconos aparecen directamente en la barra de tareas o en el menú de desbordamiento.</value></data>
   <data name="PlaceholderTitle.Text" xml:space="preserve"><value>Próximamente</value></data>
   <data name="PlaceholderInfo.Title" xml:space="preserve"><value>Función planificada</value></data>
@@ -127,6 +132,14 @@
   <data name="RuntimeBrokerStopped" xml:space="preserve"><value>Intermediario detenido</value></data>
   <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>El complemento nativo se ejecuta fuera del proceso y recreará su icono después de que Explorer se reinicie.</value></data>
   <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock en el área de notificación.</value></data>
+  <data name="RuntimeStartupEnabled" xml:space="preserve"><value>Inicio activado</value></data>
+  <data name="RuntimeStartupEnabledMessage" xml:space="preserve"><value>El complemento del área de notificación se iniciará después de iniciar sesión.</value></data>
+  <data name="RuntimeStartupDisabled" xml:space="preserve"><value>Inicio desactivado</value></data>
+  <data name="RuntimeStartupDisabledMessage" xml:space="preserve"><value>El complemento no se iniciará automáticamente.</value></data>
+  <data name="RuntimeStartupBlocked" xml:space="preserve"><value>El permiso de inicio está bloqueado</value></data>
+  <data name="RuntimeStartupBlockedMessage" xml:space="preserve"><value>Windows o tu administrador controla esta tarea. Comprueba Aplicaciones de inicio en Configuración.</value></data>
+  <data name="RuntimeStartupPortable" xml:space="preserve"><value>El inicio portátil es manual</value></data>
+  <data name="RuntimeStartupPortableMessage" xml:space="preserve"><value>Crea un acceso directo a CFClock.Broker.exe en shell:startup. No se escribe automáticamente en el registro.</value></data>
   <data name="RuntimeSettingsExported" xml:space="preserve"><value>Configuración exportada</value></data>
   <data name="RuntimeExportFailed" xml:space="preserve"><value>Error al exportar</value></data>
   <data name="RuntimeSettingsImported" xml:space="preserve"><value>Configuración importada</value></data>

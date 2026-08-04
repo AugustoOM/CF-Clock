@@ -63,7 +63,7 @@
 ## Phase 8 — Packaging and release
 
 - [ ] Signed MSIX
-- [ ] Self-contained portable package
-- [ ] Startup registration and update strategy
-- [ ] SBOM, source archive, checksums, and third-party notices
-- [ ] Release checklist and rollback procedure
+- [x] Self-contained portable package
+- [x] Startup registration and update strategy
+- [x] SBOM, source archive, checksums, and third-party notices
+- [x] Release checklist and rollback procedure

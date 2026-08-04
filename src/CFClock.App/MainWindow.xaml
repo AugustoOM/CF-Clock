@@ -311,6 +311,10 @@
                             OffContent="Stopped" OnContent="Running" Toggled="NativeCompanionToggle_Toggled" />
               <InfoBar x:Uid="NativeCompanionStatus" x:Name="NativeCompanionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Broker stopped" Message="Enable the companion to expose CF-Clock in the notification area." />
+              <ToggleSwitch x:Uid="StartupRegistrationToggle" x:Name="StartupRegistrationToggle" Header="Start companion when I sign in"
+                            OffContent="Disabled" OnContent="Enabled" Toggled="StartupRegistrationToggle_Toggled" />
+              <InfoBar x:Uid="StartupRegistrationStatus" x:Name="StartupRegistrationStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Startup is opt-in" Message="Packaged builds use the Windows startup-task permission." />
               <TextBlock x:Uid="NativeIntegrationNote" Text="Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>

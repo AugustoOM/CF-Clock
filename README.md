@@ -13,21 +13,22 @@ See [docs/LEGACY_BOUNDARY.md](docs/LEGACY_BOUNDARY.md).
 - WinUI 3 through Windows App SDK 2.3.1
 - Windows SDK 10.0.26100.0
 - Minimum OS build 10.0.17763.0
-- x64 first; ARM64 is planned after the native integration boundary is stable
+- Native x64 and ARM64 builds
 - GPL-3.0-only
 
 ## Current implementation
 
-- `src/CFClock.App`: unpackaged WinUI 3 clock editor and live preview
+- `src/CFClock.App`: WinUI 3 settings, preview, calendar, alarms, timers, and startup controls
 - `src/CFClock.Core`: settings, formatting, diagnostics, and deterministic contracts
 - `src/CFClock.Platform.Windows`: atomic Windows settings-file adapter
+- `src/CFClock.Broker`: isolated notification-area companion
 - `tests/CFClock.Core.Tests`: native unit, recovery, property, and mutation-fuzz tests
 - `docs`: architecture, clean-room boundary, roadmap, and contribution policy
 
 The WinUI app includes five presets, a token-based format builder, advanced
-diagnostics, a locale-aware live clock, theme selection, and atomically persisted
-settings with backup recovery. Native taskbar integration and scheduling remain
-isolated future phases.
+diagnostics, a locale-aware live clock, English and Spanish resources, alarms,
+timers, theme and accessibility integration, atomic settings recovery, and a
+version-gated native notification-area companion.
 
 ## Prerequisites
 
@@ -50,8 +51,15 @@ msbuild tests\CFClock.Core.Tests\CFClock.Core.Tests.vcxproj /m /p:Configuration=
 artifacts\bin\x64\Debug\CFClock.Core.Tests.exe
 ```
 
-The WinUI application is currently configured as an unpackaged app for local
-development. MSIX packaging is a separate release milestone.
+Create unsigned validation artifacts without installing anything:
+
+```powershell
+pwsh -NoProfile -File tools\New-CFClockRelease.ps1 `
+  -Version 0.1.0.0 -Architecture x64 -AllowDirty -SkipSourceArchive
+```
+
+Production releases require a clean tree and a trusted PFX signing identity.
+See [docs/RELEASE.md](docs/RELEASE.md).
 
 ## License
 
