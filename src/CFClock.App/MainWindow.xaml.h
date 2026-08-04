@@ -32,13 +32,34 @@ struct MainWindow : MainWindowT<MainWindow> {
     void ThemeComboBox_SelectionChanged(
         Windows::Foundation::IInspectable const&,
         Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const&);
+    void PreviewDpiComboBox_SelectionChanged(
+        Windows::Foundation::IInspectable const&,
+        Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const&);
+    void NavigationRoot_SelectionChanged(
+        Microsoft::UI::Xaml::Controls::NavigationView const&,
+        Microsoft::UI::Xaml::Controls::NavigationViewSelectionChangedEventArgs const& args);
+    void ProductivityCalendar_SelectedDatesChanged(
+        Microsoft::UI::Xaml::Controls::CalendarView const& sender,
+        Microsoft::UI::Xaml::Controls::CalendarViewSelectedDatesChangedEventArgs const&);
+    void CalendarToday_Click(
+        Windows::Foundation::IInspectable const&,
+        Microsoft::UI::Xaml::RoutedEventArgs const&);
 
 private:
     void UpdatePreview();
+    void UpdatePreviewLayout();
+    void ApplyAccessibilitySettings();
     void SaveSettings();
     Microsoft::UI::Xaml::DispatcherTimer timer_;
     std::unique_ptr<cfclock::platform::windows::AtomicSettingsStorage> storage_;
     std::unique_ptr<cfclock::core::SettingsRepository> settings_repository_;
+    Windows::UI::ViewManagement::AccessibilitySettings accessibility_settings_{nullptr};
+    Windows::UI::ViewManagement::UISettings ui_settings_{nullptr};
+    Microsoft::UI::Xaml::XamlRoot xaml_root_{nullptr};
+    winrt::event_token xaml_root_token_{};
+    bool accessibility_state_initialized_{false};
+    bool last_high_contrast_{false};
+    bool last_animations_enabled_{true};
     bool loading_settings_{true};
     bool loaded_{false};
 };

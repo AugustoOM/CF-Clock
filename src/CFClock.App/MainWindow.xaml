@@ -20,7 +20,8 @@
         CompactModeThresholdWidth="720"
         ExpandedModeThresholdWidth="1000"
         Header="Clock"
-        AlwaysShowHeader="True">
+        AlwaysShowHeader="True"
+        SelectionChanged="NavigationRoot_SelectionChanged">
       <NavigationView.MenuItems>
         <NavigationViewItem Content="Clock" Tag="clock" Icon="Clock" IsSelected="True" />
         <NavigationViewItem Content="Calendar" Tag="calendar" Icon="Calendar" />
@@ -32,7 +33,8 @@
         <NavigationViewItem Content="About" Tag="about" Icon="Help" />
       </NavigationView.MenuItems>
 
-      <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <Grid>
+      <ScrollViewer x:Name="ClockPage" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
             <TextBlock Text="Your taskbar clock, your way" Style="{StaticResource TitleTextBlockStyle}" />
@@ -40,21 +42,42 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
 
-          <Border Padding="28" CornerRadius="12" Background="#202020">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel Spacing="8">
-                <TextBlock Text="LIVE PREVIEW" FontSize="11" FontWeight="SemiBold" Foreground="#AFC4FF" />
+          <Border Padding="20" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="10">
+              <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Padding="10,4" CornerRadius="10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                  <TextBlock x:Name="PreviewScaleBadge" Text="100% · 96 DPI" FontSize="12" />
+                </Border>
+              </Grid>
+              <Border x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020">
                 <TextBlock x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
-                           FontSize="28" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" />
-              </StackPanel>
-              <Border Grid.Column="1" Padding="10,6" CornerRadius="12" Background="#2F2F2F" VerticalAlignment="Top">
-                <TextBlock Text="Taskbar" FontSize="12" Foreground="#D8D8D8" />
+                           FontSize="12" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap"
+                           VerticalAlignment="Center" TextAlignment="Right" />
               </Border>
-            </Grid>
+              <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
+                          SelectionChanged="PreviewDpiComboBox_SelectionChanged">
+                  <ComboBoxItem Content="100%" Tag="96" />
+                  <ComboBoxItem Content="125%" Tag="120" />
+                  <ComboBoxItem Content="150%" Tag="144" />
+                  <ComboBoxItem Content="200%" Tag="192" />
+                </ComboBox>
+                <TextBlock x:Name="PreviewMetricsText" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+              </Grid>
+            </StackPanel>
           </Border>
 
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
@@ -112,10 +135,46 @@
                 <ComboBoxItem Content="Light" />
                 <ComboBoxItem Content="Dark" />
               </ComboBox>
+              <TextBlock x:Name="AccessibilityStatusText"
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
+      <ScrollViewer x:Name="CalendarPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Calendar" Style="{StaticResource TitleTextBlockStyle}" />
+              <TextBlock Text="Browse dates using your Windows calendar and regional settings."
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="Today" Click="CalendarToday_Click" VerticalAlignment="Center" />
+          </Grid>
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="12">
+              <CalendarView x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
+                            SelectedDatesChanged="ProductivityCalendar_SelectedDatesChanged"
+                            AutomationProperties.Name="CF-Clock calendar" />
+              <InfoBar x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Choose a date" Message="The calendar follows the current Windows locale." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="PlaceholderPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <TextBlock x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}" />
+          <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Planned feature"
+                   Message="This area is scheduled in the remaining implementation phases." />
+        </StackPanel>
+      </ScrollViewer>
+      </Grid>
     </NavigationView>
   </Grid>
 </Window>

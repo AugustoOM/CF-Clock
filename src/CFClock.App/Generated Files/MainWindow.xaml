@@ -20,7 +20,8 @@
         CompactModeThresholdWidth="720"
         ExpandedModeThresholdWidth="1000"
         Header="Clock"
-        AlwaysShowHeader="True">
+        AlwaysShowHeader="True"
+                                                          >
       <NavigationView.MenuItems>
         <NavigationViewItem Content="Clock" Tag="clock" Icon="Clock" IsSelected="True" />
         <NavigationViewItem Content="Calendar" Tag="calendar" Icon="Calendar" />
@@ -32,7 +33,8 @@
         <NavigationViewItem Content="About" Tag="about" Icon="Help" />
       </NavigationView.MenuItems>
 
-      <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <Grid>
+      <ScrollViewer x:ConnectionId='4' x:Name="ClockPage" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <StackPanel Spacing="4">
             <TextBlock Text="Your taskbar clock, your way" Style="{StaticResource TitleTextBlockStyle}" />
@@ -40,21 +42,42 @@
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
 
-          <Border Padding="28" CornerRadius="12" Background="#202020">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel Spacing="8">
-                <TextBlock Text="LIVE PREVIEW" FontSize="11" FontWeight="SemiBold" Foreground="#AFC4FF" />
-                <TextBlock x:ConnectionId='15' x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
-                           FontSize="28" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" />
-              </StackPanel>
-              <Border Grid.Column="1" Padding="10,6" CornerRadius="12" Background="#2F2F2F" VerticalAlignment="Top">
-                <TextBlock Text="Taskbar" FontSize="12" Foreground="#D8D8D8" />
+          <Border Padding="20" CornerRadius="12" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="10">
+              <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:ConnectionId='27' x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Padding="10,4" CornerRadius="10"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                  <TextBlock x:ConnectionId='28' x:Name="PreviewScaleBadge" Text="100% · 96 DPI" FontSize="12" />
+                </Border>
+              </Grid>
+              <Border x:ConnectionId='23' x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020">
+                <TextBlock x:ConnectionId='26' x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
+                           FontSize="12" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap"
+                           VerticalAlignment="Center" TextAlignment="Right" />
               </Border>
-            </Grid>
+              <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:ConnectionId='24' x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
+                                                                                >
+                  <ComboBoxItem Content="100%" Tag="96" />
+                  <ComboBoxItem Content="125%" Tag="120" />
+                  <ComboBoxItem Content="150%" Tag="144" />
+                  <ComboBoxItem Content="200%" Tag="192" />
+                </ComboBox>
+                <TextBlock x:ConnectionId='25' x:Name="PreviewMetricsText" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+              </Grid>
+            </StackPanel>
           </Border>
 
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
@@ -66,7 +89,7 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:ConnectionId='13' x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
+                <ComboBox x:ConnectionId='21' x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
                                                                             >
                   <ComboBoxItem Content="Windows 11" Tag="{}{time}&#x0a;{date}" />
                   <ComboBoxItem Content="Windows 11 with seconds" Tag="{}{time}&#x0a;{date}" />
@@ -74,7 +97,7 @@
                   <ComboBoxItem Content="Stacked" Tag="{}{hour24:2}:{minute:2}&#x0a;{weekday:short} {day:2}" />
                   <ComboBoxItem Content="ISO" Tag="{}{year:4}-{month:2}-{day:2} {hour24:2}:{minute:2}:{second:2}" />
                 </ComboBox>
-                <ToggleSwitch x:ConnectionId='14' x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
+                <ToggleSwitch x:ConnectionId='22' x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
                                                                   VerticalAlignment="Bottom" />
               </Grid>
             </StackPanel>
@@ -87,17 +110,17 @@
               <TextBlock Text="Insert fields at the cursor. Double braces produce a literal brace."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:ConnectionId='7' Content="Time" Tag="{}{time}"                           />
-                <Button x:ConnectionId='8' Content="Date" Tag="{}{date}"                           />
-                <Button x:ConnectionId='9' Content="Weekday" Tag="{}{weekday:long}"                           />
-                <Button x:ConnectionId='10' Content="Day" Tag="{}{day:2}"                           />
-                <Button x:ConnectionId='11' Content="Month" Tag="{}{month:long}"                           />
-                <Button x:ConnectionId='12' Content="Year" Tag="{}{year:4}"                           />
+                <Button x:ConnectionId='15' Content="Time" Tag="{}{time}"                           />
+                <Button x:ConnectionId='16' Content="Date" Tag="{}{date}"                           />
+                <Button x:ConnectionId='17' Content="Weekday" Tag="{}{weekday:long}"                           />
+                <Button x:ConnectionId='18' Content="Day" Tag="{}{day:2}"                           />
+                <Button x:ConnectionId='19' Content="Month" Tag="{}{month:long}"                           />
+                <Button x:ConnectionId='20' Content="Year" Tag="{}{year:4}"                           />
               </StackPanel>
-              <TextBox x:ConnectionId='5' x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
+              <TextBox x:ConnectionId='13' x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
                        Text="{}{time}&#x0a;{date}"                                        
                        AutomationProperties.Name="Advanced clock format" />
-              <InfoBar x:ConnectionId='6' x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
+              <InfoBar x:ConnectionId='14' x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
                        Title="Format is valid" Message="The preview updates once per second." />
             </StackPanel>
           </Border>
@@ -106,16 +129,52 @@
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="12">
               <TextBlock Text="App theme" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <ComboBox x:ConnectionId='4' x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
+              <ComboBox x:ConnectionId='11' x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
                                                                          >
                 <ComboBoxItem Content="Use system setting" />
                 <ComboBoxItem Content="Light" />
                 <ComboBoxItem Content="Dark" />
               </ComboBox>
+              <TextBlock x:ConnectionId='12' x:Name="AccessibilityStatusText"
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
+      <ScrollViewer x:ConnectionId='5' x:Name="CalendarPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Calendar" Style="{StaticResource TitleTextBlockStyle}" />
+              <TextBlock Text="Browse dates using your Windows calendar and regional settings."
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:ConnectionId='10' Grid.Column="1" Content="Today"                             VerticalAlignment="Center" />
+          </Grid>
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="12">
+              <CalendarView x:ConnectionId='8' x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
+
+                            AutomationProperties.Name="CF-Clock calendar" />
+              <InfoBar x:ConnectionId='9' x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Choose a date" Message="The calendar follows the current Windows locale." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:ConnectionId='6' x:Name="PlaceholderPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <TextBlock x:ConnectionId='7' x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}" />
+          <InfoBar IsOpen="True" IsClosable="False" Severity="Informational" Title="Planned feature"
+                   Message="This area is scheduled in the remaining implementation phases." />
+        </StackPanel>
+      </ScrollViewer>
+      </Grid>
     </NavigationView>
   </Grid>
 </Window>

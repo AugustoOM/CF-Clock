@@ -3,12 +3,14 @@
 #include "CFClock/Core/Settings.hpp"
 #include "CFClock/Core/SettingsRepository.hpp"
 #include "CFClock/Core/SupportPolicy.hpp"
+#include "CFClock/Core/TaskbarPreviewLayout.hpp"
 #include "CFClock/Platform/Windows/AtomicSettingsStorage.hpp"
 
 #include <Windows.h>
 
 #include <cstdlib>
 #include <cstdint>
+#include <cmath>
 #include <filesystem>
 #include <iostream>
 
@@ -75,6 +77,17 @@ bool test_atomic_file_storage() {
 
 int main() {
     bool passed = true;
+    const auto scaled_preview = cfclock::core::TaskbarPreviewLayout::calculate(144, 1.25, 1);
+    passed &= expect(scaled_preview.target_dpi == 144, "preview must preserve a supported target DPI");
+    passed &= expect(scaled_preview.physical_height_pixels == 72, "144-DPI preview must model a 72-pixel taskbar");
+    passed &= expect(std::abs(scaled_preview.display_height_dips - 57.6) < 0.001,
+                     "preview height must compensate for the host monitor rasterization scale");
+    const auto multiline_preview = cfclock::core::TaskbarPreviewLayout::calculate(144, 1.25, 2);
+    passed &= expect(multiline_preview.font_size_dips < scaled_preview.font_size_dips,
+                     "multiline previews must use a smaller taskbar font");
+    const auto clamped_preview = cfclock::core::TaskbarPreviewLayout::calculate(12, 0.0, 1);
+    passed &= expect(clamped_preview.target_dpi == 96 && clamped_preview.display_height_dips == 96.0,
+                     "invalid preview inputs must be clamped to safe bounds");
     passed &= expect(!cfclock::core::SupportPolicy::is_supported(17762), "build 17762 must be rejected");
     passed &= expect(cfclock::core::SupportPolicy::is_supported(17763), "build 17763 must be supported");
     passed &= expect(cfclock::core::FormatTemplate::validate(L"").size() == 1, "empty format must be rejected");

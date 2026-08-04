@@ -25,6 +25,9 @@
 #if __has_include(<winrt/Microsoft.UI.Xaml.Markup.h>)
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #endif
+#if __has_include(<winrt/Windows.Foundation.h>)
+#include <winrt/Windows.Foundation.h>
+#endif
 
 
 namespace winrt::CFClock::implementation
@@ -64,6 +67,60 @@ namespace winrt::CFClock::implementation
             _NavigationRoot = value;
         }
 
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer ClockPage()
+        {
+            return _ClockPage;
+        }
+        void ClockPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _ClockPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer CalendarPage()
+        {
+            return _CalendarPage;
+        }
+        void CalendarPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _CalendarPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer PlaceholderPage()
+        {
+            return _PlaceholderPage;
+        }
+        void PlaceholderPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _PlaceholderPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock PlaceholderTitle()
+        {
+            return _PlaceholderTitle;
+        }
+        void PlaceholderTitle(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _PlaceholderTitle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::CalendarView ProductivityCalendar()
+        {
+            return _ProductivityCalendar;
+        }
+        void ProductivityCalendar(::winrt::Microsoft::UI::Xaml::Controls::CalendarView value)
+        {
+            _ProductivityCalendar = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar CalendarSelectionStatus()
+        {
+            return _CalendarSelectionStatus;
+        }
+        void CalendarSelectionStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _CalendarSelectionStatus = value;
+        }
+
         ::winrt::Microsoft::UI::Xaml::Controls::ComboBox ThemeComboBox()
         {
             return _ThemeComboBox;
@@ -71,6 +128,15 @@ namespace winrt::CFClock::implementation
         void ThemeComboBox(::winrt::Microsoft::UI::Xaml::Controls::ComboBox value)
         {
             _ThemeComboBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock AccessibilityStatusText()
+        {
+            return _AccessibilityStatusText;
+        }
+        void AccessibilityStatusText(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _AccessibilityStatusText = value;
         }
 
         ::winrt::Microsoft::UI::Xaml::Controls::TextBox FormatTextBox()
@@ -109,6 +175,33 @@ namespace winrt::CFClock::implementation
             _ShowSecondsToggle = value;
         }
 
+        ::winrt::Microsoft::UI::Xaml::Controls::Border PreviewSurface()
+        {
+            return _PreviewSurface;
+        }
+        void PreviewSurface(::winrt::Microsoft::UI::Xaml::Controls::Border value)
+        {
+            _PreviewSurface = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox PreviewDpiComboBox()
+        {
+            return _PreviewDpiComboBox;
+        }
+        void PreviewDpiComboBox(::winrt::Microsoft::UI::Xaml::Controls::ComboBox value)
+        {
+            _PreviewDpiComboBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock PreviewMetricsText()
+        {
+            return _PreviewMetricsText;
+        }
+        void PreviewMetricsText(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _PreviewMetricsText = value;
+        }
+
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock PreviewText()
         {
             return _PreviewText;
@@ -116,6 +209,24 @@ namespace winrt::CFClock::implementation
         void PreviewText(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
         {
             _PreviewText = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock PreviewCaption()
+        {
+            return _PreviewCaption;
+        }
+        void PreviewCaption(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _PreviewCaption = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock PreviewScaleBadge()
+        {
+            return _PreviewScaleBadge;
+        }
+        void PreviewScaleBadge(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _PreviewScaleBadge = value;
         }
         
     protected:
@@ -126,12 +237,24 @@ namespace winrt::CFClock::implementation
 
         ::winrt::Microsoft::UI::Xaml::Controls::Grid _RootGrid{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::NavigationView _NavigationRoot{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _ClockPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _CalendarPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _PlaceholderPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PlaceholderTitle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::CalendarView _ProductivityCalendar{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _CalendarSelectionStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _ThemeComboBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _AccessibilityStatusText{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBox _FormatTextBox{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _FormatStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _PresetComboBox{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch _ShowSecondsToggle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::Border _PreviewSurface{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _PreviewDpiComboBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PreviewMetricsText{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PreviewText{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PreviewCaption{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PreviewScaleBadge{nullptr};
     };
 }
 

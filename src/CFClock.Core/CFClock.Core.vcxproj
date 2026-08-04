@@ -27,9 +27,11 @@
     <ClInclude Include="include\CFClock\Core\Settings.hpp" />
     <ClInclude Include="include\CFClock\Core\SettingsRepository.hpp" />
     <ClInclude Include="include\CFClock\Core\SupportPolicy.hpp" />
+    <ClInclude Include="include\CFClock\Core\TaskbarPreviewLayout.hpp" />
     <ClCompile Include="src\FormatTemplate.cpp" />
     <ClCompile Include="src\Settings.cpp" />
     <ClCompile Include="src\SettingsRepository.cpp" />
+    <ClCompile Include="src\TaskbarPreviewLayout.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

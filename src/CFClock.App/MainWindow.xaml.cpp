@@ -6,17 +6,21 @@
 #endif
 
 #include "CFClock/Core/FormatTemplate.hpp"
+#include "CFClock/Core/TaskbarPreviewLayout.hpp"
 
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cmath>
 #include <ctime>
+#include <cwchar>
 #include <filesystem>
 #include <string>
 
 using namespace winrt;
 using namespace Microsoft::UI::Xaml;
 using namespace Microsoft::UI::Xaml::Controls;
+using namespace Microsoft::UI::Xaml::Media;
 
 namespace winrt::CFClock::implementation {
 namespace {
@@ -124,10 +128,27 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
         }
     }
     loading_settings_ = false;
+
+    accessibility_settings_ = Windows::UI::ViewManagement::AccessibilitySettings();
+    ui_settings_ = Windows::UI::ViewManagement::UISettings();
+    const auto weak = get_weak();
+
+    try {
+        xaml_root_ = RootGrid().XamlRoot();
+        if (xaml_root_) {
+            xaml_root_token_ = xaml_root_.Changed([weak](auto&&, auto&&) {
+                if (const auto self = weak.get()) self->UpdatePreviewLayout();
+            });
+        }
+    } catch (hresult_error const& error) {
+        throw hresult_error(error.code(), L"DPI event initialization: " + std::wstring(error.message()));
+    }
+
     timer_ = DispatcherTimer();
     timer_.Interval(std::chrono::seconds(1));
     timer_.Tick([this](auto&&, auto&&) { UpdatePreview(); });
     timer_.Start();
+    ApplyAccessibilitySettings();
     UpdatePreview();
 }
 
@@ -174,6 +195,84 @@ void MainWindow::ThemeComboBox_SelectionChanged(IInspectable const&, SelectionCh
     SaveSettings();
 }
 
+void MainWindow::PreviewDpiComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) {
+    if (!loaded_) return;
+    UpdatePreviewLayout();
+}
+
+void MainWindow::NavigationRoot_SelectionChanged(
+    NavigationView const&, NavigationViewSelectionChangedEventArgs const& args) {
+    if (!loaded_ || !ClockPage() || !CalendarPage() || !PlaceholderPage()) return;
+    const auto item = args.SelectedItemContainer();
+    const auto tag = item ? unbox_value_or<hstring>(item.Tag(), L"") : hstring{};
+    const bool show_clock = tag == L"clock";
+    const bool show_calendar = tag == L"calendar";
+    ClockPage().Visibility(show_clock ? Visibility::Visible : Visibility::Collapsed);
+    CalendarPage().Visibility(show_calendar ? Visibility::Visible : Visibility::Collapsed);
+    PlaceholderPage().Visibility(!show_clock && !show_calendar ? Visibility::Visible : Visibility::Collapsed);
+
+    hstring title = show_calendar ? L"Calendar" : L"Clock";
+    if (!show_clock && !show_calendar) {
+        title = args.IsSettingsSelected() ? L"Settings" : L"Coming next";
+        if (const auto navigation_item = item.try_as<NavigationViewItem>()) {
+            title = unbox_value_or<hstring>(navigation_item.Content(), title);
+        }
+        PlaceholderTitle().Text(title);
+    }
+    NavigationRoot().Header(box_value(title));
+}
+
+void MainWindow::ProductivityCalendar_SelectedDatesChanged(
+    CalendarView const& sender, CalendarViewSelectedDatesChangedEventArgs const&) {
+    if (!CalendarSelectionStatus()) return;
+    if (sender.SelectedDates().Size() == 0) {
+        CalendarSelectionStatus().Title(L"Choose a date");
+        CalendarSelectionStatus().Message(L"The calendar follows the current Windows locale.");
+        return;
+    }
+    const Windows::Globalization::DateTimeFormatting::DateTimeFormatter formatter{L"longdate"};
+    CalendarSelectionStatus().Title(L"Selected date");
+    CalendarSelectionStatus().Message(formatter.Format(sender.SelectedDates().GetAt(0)));
+}
+
+void MainWindow::CalendarToday_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!ProductivityCalendar()) return;
+    const auto today = winrt::clock::now();
+    ProductivityCalendar().SetDisplayDate(today);
+    ProductivityCalendar().SelectedDates().Clear();
+    ProductivityCalendar().SelectedDates().Append(today);
+}
+
+void MainWindow::ApplyAccessibilitySettings() {
+    if (!PreviewSurface() || !PreviewText() || !AccessibilityStatusText() ||
+        !accessibility_settings_ || !ui_settings_) return;
+
+    const bool high_contrast = accessibility_settings_.HighContrast();
+    const bool animations_enabled = ui_settings_.AnimationsEnabled();
+    if (accessibility_state_initialized_ && high_contrast == last_high_contrast_ &&
+        animations_enabled == last_animations_enabled_) return;
+    accessibility_state_initialized_ = true;
+    last_high_contrast_ = high_contrast;
+    last_animations_enabled_ = animations_enabled;
+    if (high_contrast) {
+        const auto background = ui_settings_.GetColorValue(Windows::UI::ViewManagement::UIColorType::Background);
+        const auto foreground = ui_settings_.GetColorValue(Windows::UI::ViewManagement::UIColorType::Foreground);
+        PreviewSurface().Background(SolidColorBrush(background));
+        PreviewText().Foreground(SolidColorBrush(foreground));
+    } else {
+        PreviewSurface().Background(SolidColorBrush(Windows::UI::Color{255, 32, 32, 32}));
+        PreviewText().Foreground(SolidColorBrush(Windows::UI::Color{255, 255, 255, 255}));
+    }
+
+    std::wstring status = high_contrast
+        ? L"High-contrast system colors are active. "
+        : L"The preview follows the selected light or dark theme. ";
+    status += animations_enabled
+        ? L"System motion is enabled; this screen uses no decorative animation."
+        : L"Reduced motion is active; decorative animation remains disabled.";
+    AccessibilityStatusText().Text(status);
+}
+
 void MainWindow::SaveSettings() {
     if (loading_settings_ || !settings_repository_ || !FormatTextBox() || !ShowSecondsToggle() || !ThemeComboBox()) return;
     const std::wstring format(FormatTextBox().Text());
@@ -197,6 +296,7 @@ void MainWindow::SaveSettings() {
 
 void MainWindow::UpdatePreview() {
     if (!FormatTextBox() || !PreviewText() || !FormatStatus() || !ShowSecondsToggle()) return;
+    ApplyAccessibilitySettings();
     const std::wstring format(FormatTextBox().Text());
     const auto parsed = cfclock::core::FormatTemplate::parse(format);
     if (!parsed.succeeded()) {
@@ -214,9 +314,42 @@ void MainWindow::UpdatePreview() {
         return;
     }
     PreviewText().Text(evaluated.text);
+    UpdatePreviewLayout();
     FormatStatus().Severity(InfoBarSeverity::Success);
     FormatStatus().Title(L"Format is valid");
     FormatStatus().Message(L"The preview updates once per second.");
+}
+
+void MainWindow::UpdatePreviewLayout() {
+    if (!PreviewDpiComboBox() || !PreviewSurface() || !PreviewText() ||
+        !PreviewScaleBadge() || !PreviewMetricsText()) return;
+
+    std::uint32_t target_dpi = cfclock::core::TaskbarPreviewLayout::base_dpi;
+    if (const auto item = PreviewDpiComboBox().SelectedItem().try_as<ComboBoxItem>()) {
+        const auto tag = unbox_value_or<hstring>(item.Tag(), L"96");
+        wchar_t* end{};
+        const auto parsed = std::wcstoul(tag.c_str(), &end, 10);
+        if (end != tag.c_str() && parsed <= UINT32_MAX) target_dpi = static_cast<std::uint32_t>(parsed);
+    }
+
+    const auto preview_text = PreviewText().Text();
+    const auto text = std::wstring_view(preview_text);
+    const auto line_count = 1U + static_cast<unsigned>(std::count(text.begin(), text.end(), L'\n'));
+    const double host_scale = xaml_root_ ? xaml_root_.RasterizationScale() : 1.0;
+    const auto metrics = cfclock::core::TaskbarPreviewLayout::calculate(target_dpi, host_scale, line_count);
+
+    PreviewSurface().Height(metrics.display_height_dips);
+    PreviewSurface().Padding(Thickness{metrics.horizontal_padding_dips, 4.0,
+                                       metrics.horizontal_padding_dips, 4.0});
+    PreviewText().FontSize(metrics.font_size_dips);
+    const auto percent = static_cast<int>(std::lround(metrics.target_scale * 100.0));
+    PreviewScaleBadge().Text(std::to_wstring(percent) + L"% · " +
+                             std::to_wstring(metrics.target_dpi) + L" DPI");
+    PreviewMetricsText().Text(
+        L"Models a " + std::to_wstring(metrics.physical_height_pixels) +
+        L" px taskbar at " + std::to_wstring(metrics.target_dpi) +
+        L" DPI; adjusted for this monitor's " +
+        std::to_wstring(static_cast<int>(std::lround(host_scale * 100.0))) + L"% scale.");
 }
 
 } // namespace winrt::CFClock::implementation

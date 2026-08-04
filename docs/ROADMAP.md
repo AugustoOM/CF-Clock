@@ -32,13 +32,13 @@
 - [x] Windows 11, Windows 11 with seconds, compact, stacked, and ISO presets
 - [x] Basic format builder
 - [x] Advanced editor with token insertion and diagnostics
-- [ ] DPI-aware taskbar preview
-- [ ] Light, dark, high-contrast, and reduced-motion behavior
+- [x] DPI-aware taskbar preview
+- [x] Light, dark, high-contrast, and reduced-motion behavior
 
 ## Phase 5 — Productivity features
 
 - [ ] Interactions and command editor
-- [ ] Calendar
+- [x] Calendar
 - [ ] Alarms and notifications
 - [ ] Timers and stopwatch
 - [ ] Import, export, backup, and reset
