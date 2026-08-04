@@ -217,8 +217,10 @@
               <TextBlock Text="Daily alarm" Style="{StaticResource SubtitleTextBlockStyle}" />
               <TimePicker x:Name="AlarmTimePicker" Header="Time" ClockIdentifier="24HourClock" />
               <TextBox x:Name="AlarmLabelTextBox" Header="Label" MaxLength="80" Text="Alarm" />
-              <ToggleSwitch x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True" />
+              <ToggleSwitch x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True"
+                            Toggled="AlarmEnabledToggle_Toggled" />
               <Button Content="Save alarm" HorizontalAlignment="Left" Click="AlarmSave_Click" />
+              <Button Content="Send test notification" HorizontalAlignment="Left" Click="AlarmTestNotification_Click" />
               <InfoBar x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="No alarm saved" Message="Foreground alarms are checked once per second." />
             </StackPanel>

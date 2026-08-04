@@ -39,7 +39,7 @@
 
 - [x] Interactions and command editor
 - [x] Calendar
-- [ ] Background alarms and system notifications (foreground alarm complete)
+- [x] Background alarms and system notifications
 - [x] Timers and stopwatch
 - [x] Import, export, backup, and reset
 

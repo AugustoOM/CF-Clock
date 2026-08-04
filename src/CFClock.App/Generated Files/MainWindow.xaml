@@ -50,15 +50,15 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:ConnectionId='54' x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
+                <TextBlock x:ConnectionId='55' x:Name="PreviewCaption" Text="TASKBAR PREVIEW" FontSize="11" FontWeight="SemiBold"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                 <Border Grid.Column="1" Padding="10,4" CornerRadius="10"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
-                  <TextBlock x:ConnectionId='55' x:Name="PreviewScaleBadge" Text="100% · 96 DPI" FontSize="12" />
+                  <TextBlock x:ConnectionId='56' x:Name="PreviewScaleBadge" Text="100% · 96 DPI" FontSize="12" />
                 </Border>
               </Grid>
-              <Border x:ConnectionId='50' x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020">
-                <TextBlock x:ConnectionId='53' x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
+              <Border x:ConnectionId='51' x:Name="PreviewSurface" Height="48" Padding="8,4" CornerRadius="6" Background="#202020">
+                <TextBlock x:ConnectionId='54' x:Name="PreviewText" Text="10:50&#x0a;04/08/2026" FontFamily="Segoe UI Variable Display"
                            FontSize="12" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap"
                            VerticalAlignment="Center" TextAlignment="Right" />
               </Border>
@@ -67,14 +67,14 @@
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:ConnectionId='51' x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
+                <ComboBox x:ConnectionId='52' x:Name="PreviewDpiComboBox" Header="Target taskbar scaling" SelectedIndex="0" MinWidth="190"
                                                                                 >
                   <ComboBoxItem Content="100%" Tag="96" />
                   <ComboBoxItem Content="125%" Tag="120" />
                   <ComboBoxItem Content="150%" Tag="144" />
                   <ComboBoxItem Content="200%" Tag="192" />
                 </ComboBox>
-                <TextBlock x:ConnectionId='52' x:Name="PreviewMetricsText" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8"
+                <TextBlock x:ConnectionId='53' x:Name="PreviewMetricsText" Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,8"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
               </Grid>
             </StackPanel>
@@ -89,7 +89,7 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:ConnectionId='48' x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
+                <ComboBox x:ConnectionId='49' x:Name="PresetComboBox" Header="Clock style" SelectedIndex="0" MinWidth="280"
                                                                             >
                   <ComboBoxItem Content="Windows 11" Tag="{}{time}&#x0a;{date}" />
                   <ComboBoxItem Content="Windows 11 with seconds" Tag="{}{time}&#x0a;{date}" />
@@ -97,7 +97,7 @@
                   <ComboBoxItem Content="Stacked" Tag="{}{hour24:2}:{minute:2}&#x0a;{weekday:short} {day:2}" />
                   <ComboBoxItem Content="ISO" Tag="{}{year:4}-{month:2}-{day:2} {hour24:2}:{minute:2}:{second:2}" />
                 </ComboBox>
-                <ToggleSwitch x:ConnectionId='49' x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
+                <ToggleSwitch x:ConnectionId='50' x:Name="ShowSecondsToggle" Grid.Column="1" Header="Seconds" OffContent="Hidden" OnContent="Shown"
                                                                   VerticalAlignment="Bottom" />
               </Grid>
             </StackPanel>
@@ -110,17 +110,17 @@
               <TextBlock Text="Insert fields at the cursor. Double braces produce a literal brace."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
               <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:ConnectionId='42' Content="Time" Tag="{}{time}"                           />
-                <Button x:ConnectionId='43' Content="Date" Tag="{}{date}"                           />
-                <Button x:ConnectionId='44' Content="Weekday" Tag="{}{weekday:long}"                           />
-                <Button x:ConnectionId='45' Content="Day" Tag="{}{day:2}"                           />
-                <Button x:ConnectionId='46' Content="Month" Tag="{}{month:long}"                           />
-                <Button x:ConnectionId='47' Content="Year" Tag="{}{year:4}"                           />
+                <Button x:ConnectionId='43' Content="Time" Tag="{}{time}"                           />
+                <Button x:ConnectionId='44' Content="Date" Tag="{}{date}"                           />
+                <Button x:ConnectionId='45' Content="Weekday" Tag="{}{weekday:long}"                           />
+                <Button x:ConnectionId='46' Content="Day" Tag="{}{day:2}"                           />
+                <Button x:ConnectionId='47' Content="Month" Tag="{}{month:long}"                           />
+                <Button x:ConnectionId='48' Content="Year" Tag="{}{year:4}"                           />
               </StackPanel>
-              <TextBox x:ConnectionId='40' x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
+              <TextBox x:ConnectionId='41' x:Name="FormatTextBox" Header="Advanced format" AcceptsReturn="True" MinHeight="76"
                        Text="{}{time}&#x0a;{date}"                                        
                        AutomationProperties.Name="Advanced clock format" />
-              <InfoBar x:ConnectionId='41' x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
+              <InfoBar x:ConnectionId='42' x:Name="FormatStatus" IsOpen="True" IsClosable="False" Severity="Success"
                        Title="Format is valid" Message="The preview updates once per second." />
             </StackPanel>
           </Border>
@@ -129,13 +129,13 @@
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="12">
               <TextBlock Text="App theme" Style="{StaticResource SubtitleTextBlockStyle}" />
-              <ComboBox x:ConnectionId='38' x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
+              <ComboBox x:ConnectionId='39' x:Name="ThemeComboBox" Header="Theme" SelectedIndex="0" MinWidth="220"
                                                                          >
                 <ComboBoxItem Content="Use system setting" />
                 <ComboBoxItem Content="Light" />
                 <ComboBoxItem Content="Dark" />
               </ComboBox>
-              <TextBlock x:ConnectionId='39' x:Name="AccessibilityStatusText"
+              <TextBlock x:ConnectionId='40' x:Name="AccessibilityStatusText"
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>
@@ -153,15 +153,15 @@
               <TextBlock Text="Browse dates using your Windows calendar and regional settings."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
-            <Button x:ConnectionId='37' Grid.Column="1" Content="Today"                             VerticalAlignment="Center" />
+            <Button x:ConnectionId='38' Grid.Column="1" Content="Today"                             VerticalAlignment="Center" />
           </Grid>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="12">
-              <CalendarView x:ConnectionId='35' x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
+              <CalendarView x:ConnectionId='36' x:Name="ProductivityCalendar" SelectionMode="Single" HorizontalAlignment="Stretch"
 
                             AutomationProperties.Name="CF-Clock calendar" />
-              <InfoBar x:ConnectionId='36' x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:ConnectionId='37' x:Name="CalendarSelectionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Choose a date" Message="The calendar follows the current Windows locale." />
             </StackPanel>
           </Border>
@@ -183,23 +183,23 @@
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ComboBox x:ConnectionId='33' x:Name="InteractionTriggerComboBox" Header="Trigger" SelectedIndex="0">
+                <ComboBox x:ConnectionId='34' x:Name="InteractionTriggerComboBox" Header="Trigger" SelectedIndex="0">
                   <ComboBoxItem Content="Double-click" />
                   <ComboBoxItem Content="Middle-click" />
                 </ComboBox>
-                <ComboBox x:ConnectionId='34' x:Name="InteractionActionComboBox" Grid.Column="1" Header="Action" SelectedIndex="0"
+                <ComboBox x:ConnectionId='35' x:Name="InteractionActionComboBox" Grid.Column="1" Header="Action" SelectedIndex="0"
                                                                                        >
                   <ComboBoxItem Content="Open a URI" />
                   <ComboBoxItem Content="Launch an application" />
                 </ComboBox>
               </Grid>
-              <TextBox x:ConnectionId='29' x:Name="InteractionTargetTextBox" Header="Target" MaxLength="2048"
+              <TextBox x:ConnectionId='30' x:Name="InteractionTargetTextBox" Header="Target" MaxLength="2048"
                        PlaceholderText="https://example.com or C:\Windows\System32\notepad.exe" />
-              <TextBox x:ConnectionId='30' x:Name="InteractionArgumentsTextBox" Header="Arguments (application actions only)" MaxLength="2048"
+              <TextBox x:ConnectionId='31' x:Name="InteractionArgumentsTextBox" Header="Arguments (application actions only)" MaxLength="2048"
                        IsEnabled="False" PlaceholderText="Optional command-line arguments" />
-              <InfoBar x:ConnectionId='31' x:Name="InteractionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <InfoBar x:ConnectionId='32' x:Name="InteractionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Broker-ready definition" Message="CF-Clock stores the definition but does not execute it from the settings process." />
-              <Button x:ConnectionId='32' Content="Save interaction" HorizontalAlignment="Left"                               />
+              <Button x:ConnectionId='33' Content="Save interaction" HorizontalAlignment="Left"                               />
             </StackPanel>
           </Border>
         </StackPanel>
@@ -217,9 +217,11 @@
               <TextBlock Text="Daily alarm" Style="{StaticResource SubtitleTextBlockStyle}" />
               <TimePicker x:ConnectionId='24' x:Name="AlarmTimePicker" Header="Time" ClockIdentifier="24HourClock" />
               <TextBox x:ConnectionId='25' x:Name="AlarmLabelTextBox" Header="Label" MaxLength="80" Text="Alarm" />
-              <ToggleSwitch x:ConnectionId='26' x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True" />
+              <ToggleSwitch x:ConnectionId='26' x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True"
+                                                                 />
               <Button x:ConnectionId='27' Content="Save alarm" HorizontalAlignment="Left"                         />
-              <InfoBar x:ConnectionId='28' x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+              <Button x:ConnectionId='28' Content="Send test notification" HorizontalAlignment="Left"                                     />
+              <InfoBar x:ConnectionId='29' x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="No alarm saved" Message="Foreground alarms are checked once per second." />
             </StackPanel>
           </Border>

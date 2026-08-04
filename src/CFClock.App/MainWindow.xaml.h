@@ -14,6 +14,7 @@ namespace winrt::CFClock::implementation {
 
 struct MainWindow : MainWindowT<MainWindow> {
     MainWindow();
+    ~MainWindow();
 
     void RootGrid_Loaded(
         Windows::Foundation::IInspectable const&,
@@ -53,6 +54,8 @@ struct MainWindow : MainWindowT<MainWindow> {
         Windows::Foundation::IInspectable const&,
         Microsoft::UI::Xaml::RoutedEventArgs const&);
     void AlarmSave_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void AlarmTestNotification_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void AlarmEnabledToggle_Toggled(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void StopwatchStartPause_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void StopwatchReset_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
     void CountdownStartPause_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
@@ -66,6 +69,9 @@ private:
     void UpdatePreviewLayout();
     void ApplyAccessibilitySettings();
     void UpdateProductivityState();
+    void RegisterNotifications();
+    bool ScheduleAlarmNotifications();
+    bool ShowSystemNotification(std::wstring_view title, std::wstring_view message);
     void SaveSettings();
     Microsoft::UI::Xaml::DispatcherTimer timer_;
     std::unique_ptr<cfclock::platform::windows::AtomicSettingsStorage> storage_;
@@ -82,6 +88,8 @@ private:
     int alarm_minute_{0};
     int last_alarm_day_{-1};
     std::wstring alarm_label_{L"Alarm"};
+    Microsoft::Windows::AppNotifications::AppNotificationManager notification_manager_{nullptr};
+    bool notifications_registered_{false};
     bool stopwatch_running_{false};
     std::chrono::steady_clock::time_point stopwatch_started_{};
     std::int64_t stopwatch_elapsed_seconds_{0};

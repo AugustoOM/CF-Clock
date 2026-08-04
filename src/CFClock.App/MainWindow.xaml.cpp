@@ -138,9 +138,31 @@ std::optional<std::filesystem::path> choose_settings_file(const bool save) {
     return path;
 }
 
+std::wstring xml_escape(const std::wstring_view value) {
+    std::wstring escaped;
+    for (const wchar_t character : value) {
+        switch (character) {
+        case L'&': escaped.append(L"&amp;"); break;
+        case L'<': escaped.append(L"&lt;"); break;
+        case L'>': escaped.append(L"&gt;"); break;
+        case L'\"': escaped.append(L"&quot;"); break;
+        case L'\'': escaped.append(L"&apos;"); break;
+        default: escaped.push_back(character); break;
+        }
+    }
+    return escaped;
+}
+
 } // namespace
 
 MainWindow::MainWindow() {
+}
+
+MainWindow::~MainWindow() {
+    try {
+        if (notification_manager_ && notifications_registered_) notification_manager_.Unregister();
+    } catch (...) {
+    }
 }
 
 void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
@@ -169,6 +191,7 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
 
     accessibility_settings_ = Windows::UI::ViewManagement::AccessibilitySettings();
     ui_settings_ = Windows::UI::ViewManagement::UISettings();
+    RegisterNotifications();
     const auto weak = get_weak();
 
     try {
@@ -341,9 +364,95 @@ void MainWindow::AlarmSave_Click(IInspectable const&, RoutedEventArgs const&) {
     last_alarm_day_ = -1;
     wchar_t time[16]{};
     swprintf_s(time, L"%02d:%02d", alarm_hour_, alarm_minute_);
-    AlarmStatus().Severity(InfoBarSeverity::Success);
+    const bool scheduled = ScheduleAlarmNotifications();
+    AlarmStatus().Severity(scheduled ? InfoBarSeverity::Success : InfoBarSeverity::Warning);
     AlarmStatus().Title(L"Alarm saved");
-    AlarmStatus().Message(alarm_label_ + L" · " + time + L" · checked while CF-Clock is running");
+    AlarmStatus().Message(alarm_label_ + L" · " + time + (scheduled
+        ? L" · Windows notifications scheduled for the next 365 occurrences"
+        : L" · foreground fallback active while CF-Clock is running"));
+}
+
+void MainWindow::AlarmTestNotification_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!AlarmStatus()) return;
+    const bool shown = ShowSystemNotification(L"CF-Clock test", L"Windows app notifications are working.");
+    AlarmStatus().Severity(shown ? InfoBarSeverity::Success : InfoBarSeverity::Warning);
+    AlarmStatus().Title(shown ? L"Test notification sent" : L"System notifications unavailable");
+    AlarmStatus().Message(shown ? L"Check notification center if the banner is hidden."
+                                : L"The foreground alarm fallback remains available.");
+}
+
+void MainWindow::AlarmEnabledToggle_Toggled(IInspectable const&, RoutedEventArgs const&) {
+    if (loaded_ && alarm_saved_) ScheduleAlarmNotifications();
+}
+
+void MainWindow::RegisterNotifications() {
+    try {
+        using Microsoft::Windows::AppNotifications::AppNotificationManager;
+        if (!AppNotificationManager::IsSupported()) return;
+        notification_manager_ = AppNotificationManager::Default();
+        notification_manager_.Register();
+        notifications_registered_ = true;
+    } catch (...) {
+        notification_manager_ = nullptr;
+        notifications_registered_ = false;
+    }
+}
+
+bool MainWindow::ShowSystemNotification(const std::wstring_view title, const std::wstring_view message) {
+    if (!notifications_registered_ || !notification_manager_) return false;
+    try {
+        using Microsoft::Windows::AppNotifications::Builder::AppNotificationBuilder;
+        AppNotificationBuilder builder;
+        builder.AddText(title);
+        builder.AddText(message);
+        notification_manager_.Show(builder.BuildNotification());
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+bool MainWindow::ScheduleAlarmNotifications() {
+    if (!notifications_registered_) return false;
+    try {
+        using namespace Windows::Data::Xml::Dom;
+        using namespace Windows::UI::Notifications;
+        const auto notifier = ToastNotificationManager::CreateToastNotifier();
+        for (const auto& existing : notifier.GetScheduledToastNotifications()) {
+            if (existing.Tag() == L"cfclock.alarm") notifier.RemoveFromSchedule(existing);
+        }
+        if (!AlarmEnabledToggle() || !AlarmEnabledToggle().IsOn()) return true;
+
+        const auto now = std::time(nullptr);
+        int scheduled_count = 0;
+        for (int day_offset = 0; day_offset < 366 && scheduled_count < 365; ++day_offset) {
+            const auto candidate_base = now + static_cast<std::time_t>(day_offset) * 24 * 60 * 60;
+            std::tm local{};
+            localtime_s(&local, &candidate_base);
+            local.tm_hour = alarm_hour_;
+            local.tm_min = alarm_minute_;
+            local.tm_sec = 0;
+            local.tm_isdst = -1;
+            const auto delivery = std::mktime(&local);
+            if (delivery <= now) continue;
+
+            const std::wstring payload =
+                L"<toast scenario='alarm'><visual><binding template='ToastGeneric'><text>CF-Clock alarm</text><text>" +
+                xml_escape(alarm_label_) +
+                L"</text></binding></visual><actions><action content='Dismiss' arguments='action=dismiss' activationType='foreground'/></actions>"
+                L"<audio src='ms-winsoundevent:Notification.Looping.Alarm' loop='true'/></toast>";
+            XmlDocument document;
+            document.LoadXml(payload);
+            ScheduledToastNotification scheduled(document, winrt::clock::from_time_t(delivery));
+            scheduled.Tag(L"cfclock.alarm");
+            scheduled.Group(L"alarms");
+            notifier.AddToSchedule(scheduled);
+            ++scheduled_count;
+        }
+        return scheduled_count > 0;
+    } catch (...) {
+        return false;
+    }
 }
 
 void MainWindow::StopwatchStartPause_Click(IInspectable const&, RoutedEventArgs const&) {
@@ -415,6 +524,7 @@ void MainWindow::UpdateProductivityState() {
             countdown_running_ = false;
             CountdownStartButton().Content(box_value(L"Start"));
             MessageBeep(MB_ICONINFORMATION);
+            ShowSystemNotification(L"Timer complete", L"Your CF-Clock countdown has finished.");
         }
     }
     if (CountdownText()) CountdownText().Text(duration_text(countdown_remaining_seconds_));
@@ -427,6 +537,7 @@ void MainWindow::UpdateProductivityState() {
     if (local.tm_hour == alarm_hour_ && local.tm_min == alarm_minute_ && day_key != last_alarm_day_) {
         last_alarm_day_ = day_key;
         MessageBeep(MB_ICONINFORMATION);
+        ShowSystemNotification(L"CF-Clock alarm", alarm_label_);
         AlarmStatus().Severity(InfoBarSeverity::Warning);
         AlarmStatus().Title(alarm_label_);
         AlarmStatus().Message(L"Alarm time reached. Disable the alarm or leave it enabled for tomorrow.");

@@ -246,6 +246,13 @@ namespace winrt::CFClock::implementation
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch>();
                 this->AlarmEnabledToggle(targetElement);
+                auto weakThis = ::winrt::make_weak<class_type>(*this);
+                targetElement.Toggled([weakThis](::winrt::Windows::Foundation::IInspectable const& p0, ::winrt::Microsoft::UI::Xaml::RoutedEventArgs const& p1){
+                    if (auto t = weakThis.get())
+                    {
+                        ::winrt::get_self<D>(t)->AlarmEnabledToggle_Toggled(p0, p1);
+                    }
+                });
             }
             break;
         case 27:
@@ -262,29 +269,41 @@ namespace winrt::CFClock::implementation
             break;
         case 28:
             {
-                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>();
-                this->AlarmStatus(targetElement);
+                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Button>();
+                auto weakThis = ::winrt::make_weak<class_type>(*this);
+                targetElement.Click([weakThis](::winrt::Windows::Foundation::IInspectable const& p0, ::winrt::Microsoft::UI::Xaml::RoutedEventArgs const& p1){
+                    if (auto t = weakThis.get())
+                    {
+                        ::winrt::get_self<D>(t)->AlarmTestNotification_Click(p0, p1);
+                    }
+                });
             }
             break;
         case 29:
             {
-                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBox>();
-                this->InteractionTargetTextBox(targetElement);
+                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>();
+                this->AlarmStatus(targetElement);
             }
             break;
         case 30:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBox>();
-                this->InteractionArgumentsTextBox(targetElement);
+                this->InteractionTargetTextBox(targetElement);
             }
             break;
         case 31:
+            {
+                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBox>();
+                this->InteractionArgumentsTextBox(targetElement);
+            }
+            break;
+        case 32:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>();
                 this->InteractionStatus(targetElement);
             }
             break;
-        case 32:
+        case 33:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Button>();
                 auto weakThis = ::winrt::make_weak<class_type>(*this);
@@ -296,13 +315,13 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 33:
+        case 34:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ComboBox>();
                 this->InteractionTriggerComboBox(targetElement);
             }
             break;
-        case 34:
+        case 35:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ComboBox>();
                 this->InteractionActionComboBox(targetElement);
@@ -315,7 +334,7 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 35:
+        case 36:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::CalendarView>();
                 this->ProductivityCalendar(targetElement);
@@ -328,13 +347,13 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 36:
+        case 37:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>();
                 this->CalendarSelectionStatus(targetElement);
             }
             break;
-        case 37:
+        case 38:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Button>();
                 auto weakThis = ::winrt::make_weak<class_type>(*this);
@@ -346,7 +365,7 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 38:
+        case 39:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ComboBox>();
                 this->ThemeComboBox(targetElement);
@@ -359,13 +378,13 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 39:
+        case 40:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBlock>();
                 this->AccessibilityStatusText(targetElement);
             }
             break;
-        case 40:
+        case 41:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBox>();
                 this->FormatTextBox(targetElement);
@@ -378,22 +397,10 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 41:
+        case 42:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>();
                 this->FormatStatus(targetElement);
-            }
-            break;
-        case 42:
-            {
-                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Button>();
-                auto weakThis = ::winrt::make_weak<class_type>(*this);
-                targetElement.Click([weakThis](::winrt::Windows::Foundation::IInspectable const& p0, ::winrt::Microsoft::UI::Xaml::RoutedEventArgs const& p1){
-                    if (auto t = weakThis.get())
-                    {
-                        ::winrt::get_self<D>(t)->InsertToken_Click(p0, p1);
-                    }
-                });
             }
             break;
         case 43:
@@ -458,6 +465,18 @@ namespace winrt::CFClock::implementation
             break;
         case 48:
             {
+                auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Button>();
+                auto weakThis = ::winrt::make_weak<class_type>(*this);
+                targetElement.Click([weakThis](::winrt::Windows::Foundation::IInspectable const& p0, ::winrt::Microsoft::UI::Xaml::RoutedEventArgs const& p1){
+                    if (auto t = weakThis.get())
+                    {
+                        ::winrt::get_self<D>(t)->InsertToken_Click(p0, p1);
+                    }
+                });
+            }
+            break;
+        case 49:
+            {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ComboBox>();
                 this->PresetComboBox(targetElement);
                 auto weakThis = ::winrt::make_weak<class_type>(*this);
@@ -469,7 +488,7 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 49:
+        case 50:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch>();
                 this->ShowSecondsToggle(targetElement);
@@ -482,13 +501,13 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 50:
+        case 51:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::Border>();
                 this->PreviewSurface(targetElement);
             }
             break;
-        case 51:
+        case 52:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::ComboBox>();
                 this->PreviewDpiComboBox(targetElement);
@@ -501,25 +520,25 @@ namespace winrt::CFClock::implementation
                 });
             }
             break;
-        case 52:
+        case 53:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBlock>();
                 this->PreviewMetricsText(targetElement);
             }
             break;
-        case 53:
+        case 54:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBlock>();
                 this->PreviewText(targetElement);
             }
             break;
-        case 54:
+        case 55:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBlock>();
                 this->PreviewCaption(targetElement);
             }
             break;
-        case 55:
+        case 56:
             {
                 auto targetElement = target.as<::winrt::Microsoft::UI::Xaml::Controls::TextBlock>();
                 this->PreviewScaleBadge(targetElement);
