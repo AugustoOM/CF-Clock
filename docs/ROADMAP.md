@@ -37,11 +37,11 @@
 
 ## Phase 5 — Productivity features
 
-- [ ] Interactions and command editor
+- [x] Interactions and command editor
 - [x] Calendar
-- [ ] Alarms and notifications
-- [ ] Timers and stopwatch
-- [ ] Import, export, backup, and reset
+- [ ] Background alarms and system notifications (foreground alarm complete)
+- [x] Timers and stopwatch
+- [x] Import, export, backup, and reset
 
 ## Phase 6 — Native integration
 

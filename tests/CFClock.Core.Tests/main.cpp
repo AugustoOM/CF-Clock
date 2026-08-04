@@ -150,6 +150,10 @@ int main() {
     settings.clock.format = L"{time} — martes";
     settings.clock.show_seconds = true;
     settings.clock.theme = cfclock::core::ThemePreference::dark;
+    settings.interactions.trigger = cfclock::core::InteractionTrigger::middle_click;
+    settings.interactions.action = cfclock::core::InteractionAction::launch_application;
+    settings.interactions.target = L"notepad.exe";
+    settings.interactions.arguments = L"notes.txt";
     const auto encoded = cfclock::core::SettingsJson::encode(settings);
     const auto round_trip = cfclock::core::SettingsJson::decode(encoded);
     passed &= expect(round_trip.succeeded(), "encoded settings must decode");
@@ -160,7 +164,7 @@ int main() {
     passed &= expect(unknown.succeeded(), "unknown properties must be ignored within a supported schema");
 
     const auto future = cfclock::core::SettingsJson::decode(
-        LR"({"schemaVersion":2,"clock":{"format":"{time}"}})");
+        LR"({"schemaVersion":3,"clock":{"format":"{time}"}})");
     passed &= expect(!future.succeeded(), "future settings schemas must be rejected");
     passed &= expect(!future.diagnostics.empty() && future.diagnostics.front().code == cfclock::core::SettingsDiagnosticCode::unsupported_schema,
                      "future schema rejection must be structured");
@@ -174,6 +178,17 @@ int main() {
                      "schema migration must preserve theme settings");
     passed &= expect(!migrated.diagnostics.empty() && migrated.diagnostics.front().code == cfclock::core::SettingsDiagnosticCode::migrated_schema,
                      "schema migration must emit a structured warning");
+
+    const auto migrated_schema_one = cfclock::core::SettingsJson::decode(
+        LR"({"schemaVersion":1,"clock":{"format":"{time}","showSeconds":false,"theme":"system"}})");
+    passed &= expect(migrated_schema_one.succeeded(), "schema 1 settings must migrate with default interactions");
+    passed &= expect(migrated_schema_one.settings &&
+                         migrated_schema_one.settings->interactions.action == cfclock::core::InteractionAction::open_uri,
+                     "schema 1 migration must create safe default interactions");
+
+    const auto invalid_interaction = cfclock::core::SettingsJson::decode(
+        LR"({"schemaVersion":2,"clock":{"format":"{time}"},"interactions":{"trigger":"singleClick","action":"openUri","target":"https://example.com","arguments":""}})");
+    passed &= expect(!invalid_interaction.succeeded(), "unsupported interaction triggers must be rejected");
 
     const auto duplicate = cfclock::core::SettingsJson::decode(
         LR"({"schemaVersion":1,"schemaVersion":1,"clock":{"format":"{time}"}})");

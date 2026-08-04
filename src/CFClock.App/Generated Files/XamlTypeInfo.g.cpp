@@ -55,6 +55,7 @@ using TypeKind = ::winrt::Windows::UI::Xaml::Interop::TypeKind;
         static_assert( is_type_complete_v<::winrt::CFClock::MainWindow>, "Please #include the implementation header for '::winrt::CFClock::MainWindow' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::InfoBar' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Media::MicaBackdrop>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Media::MicaBackdrop' in your precompiled header 'pch.h'." );
+        static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NumberBox' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationView' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity' in your precompiled header 'pch.h'." );
@@ -62,10 +63,12 @@ using TypeKind = ::winrt::Windows::UI::Xaml::Interop::TypeKind;
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Windows::Foundation::Collections::IVector<::winrt::Windows::Foundation::IInspectable>>, "Please #include the implementation header for '::winrt::Windows::Foundation::Collections::IVector<::winrt::Windows::Foundation::IInspectable>' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind>, "Please #include the implementation header for '::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind' in your precompiled header 'pch.h'." );
+        static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode' in your precompiled header 'pch.h'." );
+        static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Windows::Foundation::Collections::IVector<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>>, "Please #include the implementation header for '::winrt::Windows::Foundation::Collections::IVector<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>' in your precompiled header 'pch.h'." );
@@ -86,7 +89,7 @@ template <typename T>
 
 template<typename TInstance, typename TItem>
 void CollectionAdd(
-    ::winrt::Windows::Foundation::IInspectable const& instance, 
+    ::winrt::Windows::Foundation::IInspectable const& instance,
     ::winrt::Windows::Foundation::IInspectable const& item)
 {
     instance.as<TInstance>().Append(::winrt::unbox_value<TItem>(item));
@@ -278,6 +281,72 @@ template<typename TDeclaringType, typename TValue>
 }
 
 template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_Value(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().Value());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_Minimum(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().Minimum());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_Maximum(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().Maximum());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_SpinButtonPlacementMode(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().SpinButtonPlacementMode());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_ValidationMode(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().ValidationMode());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_TextReadingOrder(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().TextReadingOrder());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_SmallChange(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().SmallChange());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_PreventKeyboardDisplayOnProgrammaticFocus(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().PreventKeyboardDisplayOnProgrammaticFocus());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_LargeChange(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().LargeChange());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_IsWrapEnabled(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().IsWrapEnabled());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_AcceptsExpression(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().AcceptsExpression());
+}
+
+template<typename TDeclaringType, typename TValue>
 ::winrt::Windows::Foundation::IInspectable GetValueTypeMember_Depth(::winrt::Windows::Foundation::IInspectable const& instance)
 {
     return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().Depth());
@@ -305,6 +374,18 @@ template <typename T>
 ::winrt::Windows::Foundation::IInspectable GetReferenceTypeStringMember_Message(::winrt::Windows::Foundation::IInspectable const& instance)
 {
    return ::winrt::box_value(::winrt::Windows::Foundation::PropertyValue::CreateString(instance.as<T>().Message()));
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeStringMember_Text(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+   return ::winrt::box_value(::winrt::Windows::Foundation::PropertyValue::CreateString(instance.as<T>().Text()));
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeStringMember_PlaceholderText(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+   return ::winrt::box_value(::winrt::Windows::Foundation::PropertyValue::CreateString(instance.as<T>().PlaceholderText()));
 }
 
 template <typename T>
@@ -476,6 +557,30 @@ template <typename T>
 }
 
 template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_SelectionHighlightColor(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().SelectionHighlightColor());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_SelectionFlyout(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().SelectionFlyout());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_NumberFormatter(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().NumberFormatter());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Description(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().Description());
+}
+
+template <typename T>
 ::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Children(::winrt::Windows::Foundation::IInspectable const& instance)
 {
     return ::winrt::box_value(instance.as<T>().Children());
@@ -541,6 +646,30 @@ void SetEnumMember_Severity(
     ::winrt::Windows::Foundation::IInspectable const& value)
 {
     instance.as<TDeclaringType>().Severity(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetEnumMember_SpinButtonPlacementMode(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().SpinButtonPlacementMode(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetEnumMember_ValidationMode(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().ValidationMode(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetEnumMember_TextReadingOrder(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().TextReadingOrder(::winrt::unbox_value<TValue>(value));
 }
 
 template<typename TDeclaringType, typename TValue>
@@ -704,6 +833,70 @@ void SetValueTypeMember_IsIconVisible(
 }
 
 template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_Value(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().Value(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_Minimum(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().Minimum(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_Maximum(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().Maximum(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_SmallChange(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().SmallChange(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_PreventKeyboardDisplayOnProgrammaticFocus(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().PreventKeyboardDisplayOnProgrammaticFocus(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_LargeChange(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().LargeChange(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_IsWrapEnabled(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().IsWrapEnabled(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_AcceptsExpression(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().AcceptsExpression(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
 void SetReferenceTypeStringMember_PaneTitle(
     ::winrt::Windows::Foundation::IInspectable const& instance, 
     ::winrt::Windows::Foundation::IInspectable const& value)
@@ -725,6 +918,22 @@ void SetReferenceTypeStringMember_Message(
     ::winrt::Windows::Foundation::IInspectable const& value)
 {
     return instance.as<TDeclaringType>().Message(::winrt::unbox_value<::winrt::hstring>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeStringMember_Text(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    return instance.as<TDeclaringType>().Text(::winrt::unbox_value<::winrt::hstring>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeStringMember_PlaceholderText(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    return instance.as<TDeclaringType>().PlaceholderText(::winrt::unbox_value<::winrt::hstring>(value));
 }
 
 template<typename TDeclaringType, typename TValue>
@@ -919,6 +1128,38 @@ void SetReferenceTypeMember_ActionButton(
     instance.as<TDeclaringType>().ActionButton(value.as<TValue>());
 }
 
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeMember_SelectionHighlightColor(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().SelectionHighlightColor(value.as<TValue>());
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeMember_SelectionFlyout(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().SelectionFlyout(value.as<TValue>());
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeMember_NumberFormatter(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().NumberFormatter(value.as<TValue>());
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeMember_Description(
+    ::winrt::Windows::Foundation::IInspectable const& instance,
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().Description(value.as<TValue>());
+}
+
 enum TypeInfo_Flags
 {
     TypeInfo_Flags_None                 = 0x00,
@@ -1062,206 +1303,255 @@ const TypeInfo TypeInfos[] =
     TypeInfo_Flags_None,
     -1,
     //  16
-    L"Microsoft.UI.Xaml.ResourceDictionary", L"",
+    L"Microsoft.UI.Xaml.TextReadingOrder", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
     14, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  17
+    L"Microsoft.UI.Xaml.ResourceDictionary", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    14, 0, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
+    -1,
+    //  18
     L"Microsoft.UI.Xaml.Media.MicaBackdrop", L"",
     &ActivateType<::winrt::Microsoft::UI::Xaml::Media::MicaBackdrop>, nullptr, nullptr, nullptr,
-    20, // Microsoft.UI.Xaml.Media.SystemBackdrop
+    22, // Microsoft.UI.Xaml.Media.SystemBackdrop
     14, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
-    //  18
+    //  19
     L"Microsoft.UI.Xaml.Controls.InfoBadge", L"",
     nullptr, nullptr, nullptr, nullptr,
     14, // Microsoft.UI.Xaml.Controls.Control
     15, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
     -1,
-    //  19
+    //  20
+    L"Microsoft.UI.Xaml.Controls.NumberBox", L"",
+    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>, nullptr, nullptr, nullptr,
+    14, // Microsoft.UI.Xaml.Controls.Control
+    15, 0, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  21
     L"Microsoft.UI.Xaml.Controls.IconSource", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    15, 0, -1, TypeKind::Metadata,
-    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
-    -1,
-    //  20
-    L"Microsoft.UI.Xaml.Media.SystemBackdrop", L"",
-    nullptr, nullptr, nullptr, nullptr,
-    -1,
-    15, 0, -1, TypeKind::Metadata,
-    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
-    -1,
-    //  21
-    L"Microsoft.UI.Xaml.Controls.IconElement", L"",
-    nullptr, nullptr, nullptr, nullptr,
-    -1,
-    15, 0, -1, TypeKind::Metadata,
+    34, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  22
-    L"Microsoft.UI.Xaml.Controls.TreeViewNode", L"",
-    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, nullptr, nullptr, nullptr,
-    13, // Microsoft.UI.Xaml.DependencyObject
-    15, 0, -1, TypeKind::Metadata,
-    TypeInfo_Flags_IsBindable | TypeInfo_Flags_None,
-    -1,
-    //  23
-    L"Microsoft.UI.Xaml.Controls.StyleSelector", L"",
+    L"Microsoft.UI.Xaml.Media.SystemBackdrop", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    22, 0, -1, TypeKind::Metadata,
+    34, 0, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
+    -1,
+    //  23
+    L"Microsoft.UI.Xaml.Controls.IconElement", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    34, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  24
-    L"Microsoft.UI.Xaml.Controls.NavigationView", L"",
-    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>, nullptr, nullptr, nullptr,
-    25, // Microsoft.UI.Xaml.Controls.ContentControl
-    22, 0, -1, TypeKind::Metadata,
-    TypeInfo_Flags_None,
-    -1,
-    //  25
-    L"Microsoft.UI.Xaml.Controls.ContentControl", L"",
+    L"Microsoft.UI.Xaml.Media.SolidColorBrush", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    59, 0, -1, TypeKind::Metadata,
+    34, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
+    //  25
+    L"Microsoft.UI.Xaml.Controls.TreeViewNode", L"",
+    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, nullptr, nullptr, nullptr,
+    13, // Microsoft.UI.Xaml.DependencyObject
+    34, 0, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsBindable | TypeInfo_Flags_None,
+    -1,
     //  26
-    L"Microsoft.UI.Xaml.Controls.AutoSuggestBox", L"",
+    L"Microsoft.UI.Xaml.Controls.StyleSelector", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    59, 0, -1, TypeKind::Metadata,
+    41, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  27
-    L"Microsoft.UI.Xaml.Controls.InfoBarSeverity", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity>,
-    5, // System.Enum
-    59, 0, -1, TypeKind::Metadata,
+    L"Microsoft.UI.Xaml.Controls.NavigationView", L"",
+    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>, nullptr, nullptr, nullptr,
+    28, // Microsoft.UI.Xaml.Controls.ContentControl
+    41, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  28
-    L"Microsoft.UI.Xaml.Controls.NavigationViewItem", L"",
-    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>, nullptr, nullptr, nullptr,
-    34, // Microsoft.UI.Xaml.Controls.NavigationViewItemBase
-    59, 4, -1, TypeKind::Metadata,
-    TypeInfo_Flags_None,
-    -1,
-    //  29
-    L"Microsoft.UI.Xaml.Controls.DataTemplateSelector", L"",
+    L"Microsoft.UI.Xaml.Controls.ContentControl", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    68, 4, -1, TypeKind::Metadata,
+    78, 0, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
+    -1,
+    //  29
+    L"Microsoft.UI.Xaml.Controls.AutoSuggestBox", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    78, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  30
-    L"Microsoft.UI.Xaml.Controls.XamlControlsResources", L"",
-    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources>, nullptr, &DictionaryAdd<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources, ::winrt::Windows::Foundation::IInspectable, ::winrt::Windows::Foundation::IInspectable>, nullptr,
-    16, // Microsoft.UI.Xaml.ResourceDictionary
-    68, 4, -1, TypeKind::Metadata,
+    L"Microsoft.UI.Xaml.Controls.InfoBarSeverity", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity>,
+    5, // System.Enum
+    78, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  31
-    L"Windows.Foundation.Collections.IVector`1<Object>", L"",
-    nullptr, &CollectionAdd<::winrt::Windows::Foundation::Collections::IVector<::winrt::Windows::Foundation::IInspectable>, ::winrt::Windows::Foundation::IInspectable>, nullptr, nullptr,
-    -1,
-    69, 4, -1, TypeKind::Metadata,
-    TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
+    L"Microsoft.UI.Xaml.Controls.NavigationViewItem", L"",
+    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>, nullptr, nullptr, nullptr,
+    38, // Microsoft.UI.Xaml.Controls.NavigationViewItemBase
+    78, 4, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
     -1,
     //  32
-    L"Microsoft.UI.Xaml.Controls.Primitives.ButtonBase", L"",
+    L"Microsoft.UI.Xaml.Controls.DataTemplateSelector", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1,
-    69, 4, -1, TypeKind::Metadata,
+    87, 4, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  33
-    L"Microsoft.UI.Composition.SystemBackdrops.MicaKind", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind>,
-    5, // System.Enum
-    69, 4, -1, TypeKind::Metadata,
+    L"Microsoft.UI.Xaml.Controls.XamlControlsResources", L"",
+    &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources>, nullptr, &DictionaryAdd<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources, ::winrt::Windows::Foundation::IInspectable, ::winrt::Windows::Foundation::IInspectable>, nullptr,
+    17, // Microsoft.UI.Xaml.ResourceDictionary
+    87, 4, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  34
-    L"Microsoft.UI.Xaml.Controls.NavigationViewItemBase", L"",
-    nullptr, nullptr, nullptr, nullptr,
-    25, // Microsoft.UI.Xaml.Controls.ContentControl
-    69, 6, -1, TypeKind::Metadata,
-    TypeInfo_Flags_None,
+    L"Windows.Foundation.Collections.IVector`1<Object>", L"",
+    nullptr, &CollectionAdd<::winrt::Windows::Foundation::Collections::IVector<::winrt::Windows::Foundation::IInspectable>, ::winrt::Windows::Foundation::IInspectable>, nullptr, nullptr,
     -1,
-    //  35
-    L"Microsoft.UI.Xaml.Controls.InfoBarTemplateSettings", L"",
-    nullptr, nullptr, nullptr, nullptr,
-    13, // Microsoft.UI.Xaml.DependencyObject
-    70, 6, -1, TypeKind::Metadata,
+    88, 4, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
     -1,
+    //  35
+    L"Microsoft.UI.Xaml.Controls.Primitives.ButtonBase", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    88, 4, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
+    -1,
     //  36
-    L"Microsoft.UI.Xaml.Controls.NavigationViewDisplayMode", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode>,
-    5, // System.Enum
-    70, 6, -1, TypeKind::Metadata,
-    TypeInfo_Flags_None,
+    L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    88, 4, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  37
-    L"Microsoft.UI.Xaml.Controls.NavigationViewPaneDisplayMode", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode>,
+    L"Microsoft.UI.Composition.SystemBackdrops.MicaKind", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind>,
     5, // System.Enum
-    70, 9, -1, TypeKind::Metadata,
+    88, 4, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  38
-    L"Microsoft.UI.Xaml.Controls.NavigationViewTemplateSettings", L"",
+    L"Microsoft.UI.Xaml.Controls.NavigationViewItemBase", L"",
     nullptr, nullptr, nullptr, nullptr,
-    13, // Microsoft.UI.Xaml.DependencyObject
-    70, 14, -1, TypeKind::Metadata,
-    TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
-    -1,
-    //  39
-    L"Microsoft.UI.Xaml.Controls.NavigationViewBackButtonVisible", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible>,
-    5, // System.Enum
-    70, 14, -1, TypeKind::Metadata,
+    28, // Microsoft.UI.Xaml.Controls.ContentControl
+    88, 6, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
+    //  39
+    L"Microsoft.UI.Xaml.Controls.InfoBarTemplateSettings", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    13, // Microsoft.UI.Xaml.DependencyObject
+    89, 6, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
+    -1,
     //  40
-    L"Microsoft.UI.Xaml.Controls.NavigationViewOverflowLabelMode", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode>,
+    L"Microsoft.UI.Xaml.Controls.NumberBoxValidationMode", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode>,
     5, // System.Enum
-    70, 17, -1, TypeKind::Metadata,
+    89, 6, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  41
-    L"Microsoft.UI.Xaml.Controls.NavigationViewSelectionFollowsFocus", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus>,
+    L"Microsoft.UI.Xaml.Controls.NavigationViewDisplayMode", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode>,
     5, // System.Enum
-    70, 19, -1, TypeKind::Metadata,
+    89, 8, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  42
-    L"Microsoft.UI.Xaml.Controls.NavigationViewShoulderNavigationEnabled", L"",
-    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled>,
+    L"Microsoft.UI.Xaml.Controls.NavigationViewPaneDisplayMode", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode>,
     5, // System.Enum
-    70, 21, -1, TypeKind::Metadata,
+    89, 11, -1, TypeKind::Metadata,
     TypeInfo_Flags_None,
     -1,
     //  43
+    L"Windows.Globalization.NumberFormatting.INumberFormatter2", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    -1,
+    89, 16, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
+    -1,
+    //  44
+    L"Microsoft.UI.Xaml.Controls.NavigationViewTemplateSettings", L"",
+    nullptr, nullptr, nullptr, nullptr,
+    13, // Microsoft.UI.Xaml.DependencyObject
+    89, 16, -1, TypeKind::Metadata,
+    TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
+    -1,
+    //  45
+    L"Microsoft.UI.Xaml.Controls.NavigationViewBackButtonVisible", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible>,
+    5, // System.Enum
+    89, 16, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  46
+    L"Microsoft.UI.Xaml.Controls.NavigationViewOverflowLabelMode", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode>,
+    5, // System.Enum
+    89, 19, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  47
+    L"Microsoft.UI.Xaml.Controls.NumberBoxSpinButtonPlacementMode", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode>,
+    5, // System.Enum
+    89, 21, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  48
+    L"Microsoft.UI.Xaml.Controls.NavigationViewSelectionFollowsFocus", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus>,
+    5, // System.Enum
+    89, 24, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  49
+    L"Microsoft.UI.Xaml.Controls.NavigationViewShoulderNavigationEnabled", L"",
+    nullptr, nullptr, nullptr, &FromStringConverter<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled>,
+    5, // System.Enum
+    89, 26, -1, TypeKind::Metadata,
+    TypeInfo_Flags_None,
+    -1,
+    //  50
     L"Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.TreeViewNode>", L"",
     nullptr, &CollectionAdd<::winrt::Windows::Foundation::Collections::IVector<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, ::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, nullptr, nullptr,
     -1,
-    70, 24, -1, TypeKind::Metadata,
+    89, 29, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsReturnTypeStub | TypeInfo_Flags_None,
     -1,
     //  Last type here is for padding
     L"", L"",
     nullptr, nullptr, nullptr, nullptr,
     -1, 
-    70, 24, -1, TypeKind::Custom,
+    89, 29, -1, TypeKind::Custom,
     TypeInfo_Flags_None,
 };
 
@@ -1301,54 +1591,54 @@ constexpr uint32_t TypeInfoLookup[] = {
      12,   //  32
      13,   //  33
      13,   //  34
-     16,   //  35
-     16,   //  36
-     19,   //  37
-     20,   //  38
-     22,   //  39
-     23,   //  40
-     24,   //  41
-     27,   //  42
-     28,   //  43
-     28,   //  44
-     28,   //  45
-     29,   //  46
-     29,   //  47
-     30,   //  48
-     33,   //  49
-     35,   //  50
-     36,   //  51
-     36,   //  52
-     37,   //  53
-     37,   //  54
-     37,   //  55
-     37,   //  56
-     38,   //  57
-     39,   //  58
-     41,   //  59
-     41,   //  60
-     41,   //  61
-     41,   //  62
-     42,   //  63
-     42,   //  64
-     42,   //  65
-     42,   //  66
-     43,   //  67
-     43,   //  68
-     43,   //  69
-     43,   //  70
-     43,   //  71
-     43,   //  72
-     43,   //  73
-     43,   //  74
-     43,   //  75
-     43,   //  76
-     43,   //  77
-     43,   //  78
-     43,   //  79
-     43,   //  80
-     43,   //  81
-     44,   //  82
+     17,   //  35
+     17,   //  36
+     21,   //  37
+     22,   //  38
+     24,   //  39
+     26,   //  40
+     27,   //  41
+     30,   //  42
+     31,   //  43
+     31,   //  44
+     31,   //  45
+     32,   //  46
+     32,   //  47
+     33,   //  48
+     37,   //  49
+     39,   //  50
+     41,   //  51
+     41,   //  52
+     42,   //  53
+     42,   //  54
+     42,   //  55
+     42,   //  56
+     44,   //  57
+     45,   //  58
+     47,   //  59
+     48,   //  60
+     48,   //  61
+     48,   //  62
+     49,   //  63
+     49,   //  64
+     49,   //  65
+     49,   //  66
+     50,   //  67
+     50,   //  68
+     50,   //  69
+     50,   //  70
+     50,   //  71
+     50,   //  72
+     50,   //  73
+     50,   //  74
+     50,   //  75
+     50,   //  76
+     50,   //  77
+     50,   //  78
+     50,   //  79
+     50,   //  80
+     50,   //  81
+     51,   //  82
 };
 
 struct EnumValueInfo
@@ -1365,6 +1655,8 @@ const EnumValueInfo EnumValues[] =
     L"Error", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity::Error),
     L"Base", static_cast<int>(::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind::Base),
     L"BaseAlt", static_cast<int>(::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind::BaseAlt),
+    L"InvalidInputOverwritten", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode::InvalidInputOverwritten),
+    L"Disabled", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode::Disabled),
     L"Minimal", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode::Minimal),
     L"Compact", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode::Compact),
     L"Expanded", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode::Expanded),
@@ -1378,6 +1670,9 @@ const EnumValueInfo EnumValues[] =
     L"Auto", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible::Auto),
     L"MoreLabel", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode::MoreLabel),
     L"NoLabel", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode::NoLabel),
+    L"Hidden", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode::Hidden),
+    L"Compact", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode::Compact),
+    L"Inline", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode::Inline),
     L"Disabled", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus::Disabled),
     L"Enabled", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus::Enabled),
     L"WhenSelectionFollowsFocus", static_cast<int>(::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled::WhenSelectionFollowsFocus),
@@ -1424,7 +1719,7 @@ const MemberInfo MemberInfos[] =
     L"Severity",
     &GetValueTypeMember_Severity<::winrt::Microsoft::UI::Xaml::Controls::InfoBar, ::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity>,
     &SetEnumMember_Severity<::winrt::Microsoft::UI::Xaml::Controls::InfoBar, ::winrt::Microsoft::UI::Xaml::Controls::InfoBarSeverity>,
-    27, // Microsoft.UI.Xaml.Controls.InfoBarSeverity
+    30, // Microsoft.UI.Xaml.Controls.InfoBarSeverity
     -1,
     false, true,  false,
     //   4 - Microsoft.UI.Xaml.Controls.InfoBar.Title
@@ -1452,7 +1747,7 @@ const MemberInfo MemberInfos[] =
     L"IconSource",
     &GetReferenceTypeMember_IconSource<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>,
     &SetReferenceTypeMember_IconSource<::winrt::Microsoft::UI::Xaml::Controls::InfoBar, ::winrt::Microsoft::UI::Xaml::Controls::IconSource>,
-    19, // Microsoft.UI.Xaml.Controls.IconSource
+    21, // Microsoft.UI.Xaml.Controls.IconSource
     -1,
     false, true,  false,
     //   8 - Microsoft.UI.Xaml.Controls.InfoBar.ContentTemplate
@@ -1487,402 +1782,535 @@ const MemberInfo MemberInfos[] =
     L"ActionButton",
     &GetReferenceTypeMember_ActionButton<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>,
     &SetReferenceTypeMember_ActionButton<::winrt::Microsoft::UI::Xaml::Controls::InfoBar, ::winrt::Microsoft::UI::Xaml::Controls::Primitives::ButtonBase>,
-    32, // Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
+    35, // Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
     -1,
     false, true,  false,
     //  13 - Microsoft.UI.Xaml.Controls.InfoBar.TemplateSettings
     L"TemplateSettings",
     &GetReferenceTypeMember_TemplateSettings<::winrt::Microsoft::UI::Xaml::Controls::InfoBar>,
     nullptr,
-    35, // Microsoft.UI.Xaml.Controls.InfoBarTemplateSettings
+    39, // Microsoft.UI.Xaml.Controls.InfoBarTemplateSettings
     -1,
     true,  true,  false,
     //  14 - Microsoft.UI.Xaml.Media.MicaBackdrop.Kind
     L"Kind",
     &GetValueTypeMember_Kind<::winrt::Microsoft::UI::Xaml::Media::MicaBackdrop, ::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind>,
     &SetEnumMember_Kind<::winrt::Microsoft::UI::Xaml::Media::MicaBackdrop, ::winrt::Microsoft::UI::Composition::SystemBackdrops::MicaKind>,
-    33, // Microsoft.UI.Composition.SystemBackdrops.MicaKind
+    37, // Microsoft.UI.Composition.SystemBackdrops.MicaKind
     -1,
     false, true,  false,
-    //  15 - Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded
+    //  15 - Microsoft.UI.Xaml.Controls.NumberBox.Header
+    L"Header",
+    &GetReferenceTypeMember_Header<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_Header<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Windows::Foundation::IInspectable>,
+    1, // Object
+    -1,
+    false, true,  false,
+    //  16 - Microsoft.UI.Xaml.Controls.NumberBox.Value
+    L"Value",
+    &GetValueTypeMember_Value<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    &SetValueTypeMember_Value<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    2, // Double
+    -1,
+    false, true,  false,
+    //  17 - Microsoft.UI.Xaml.Controls.NumberBox.Minimum
+    L"Minimum",
+    &GetValueTypeMember_Minimum<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    &SetValueTypeMember_Minimum<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    2, // Double
+    -1,
+    false, true,  false,
+    //  18 - Microsoft.UI.Xaml.Controls.NumberBox.Maximum
+    L"Maximum",
+    &GetValueTypeMember_Maximum<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    &SetValueTypeMember_Maximum<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    2, // Double
+    -1,
+    false, true,  false,
+    //  19 - Microsoft.UI.Xaml.Controls.NumberBox.SpinButtonPlacementMode
+    L"SpinButtonPlacementMode",
+    &GetValueTypeMember_SpinButtonPlacementMode<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode>,
+    &SetEnumMember_SpinButtonPlacementMode<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Controls::NumberBoxSpinButtonPlacementMode>,
+    47, // Microsoft.UI.Xaml.Controls.NumberBoxSpinButtonPlacementMode
+    -1,
+    false, true,  false,
+    //  20 - Microsoft.UI.Xaml.Controls.NumberBox.ValidationMode
+    L"ValidationMode",
+    &GetValueTypeMember_ValidationMode<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode>,
+    &SetEnumMember_ValidationMode<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Controls::NumberBoxValidationMode>,
+    40, // Microsoft.UI.Xaml.Controls.NumberBoxValidationMode
+    -1,
+    false, true,  false,
+    //  21 - Microsoft.UI.Xaml.Controls.NumberBox.TextReadingOrder
+    L"TextReadingOrder",
+    &GetValueTypeMember_TextReadingOrder<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::TextReadingOrder>,
+    &SetEnumMember_TextReadingOrder<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::TextReadingOrder>,
+    16, // Microsoft.UI.Xaml.TextReadingOrder
+    -1,
+    false, true,  false,
+    //  22 - Microsoft.UI.Xaml.Controls.NumberBox.Text
+    L"Text",
+    &GetReferenceTypeStringMember_Text<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeStringMember_Text<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::hstring>,
+    3, // String
+    -1,
+    false, true,  false,
+    //  23 - Microsoft.UI.Xaml.Controls.NumberBox.SmallChange
+    L"SmallChange",
+    &GetValueTypeMember_SmallChange<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    &SetValueTypeMember_SmallChange<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    2, // Double
+    -1,
+    false, true,  false,
+    //  24 - Microsoft.UI.Xaml.Controls.NumberBox.SelectionHighlightColor
+    L"SelectionHighlightColor",
+    &GetReferenceTypeMember_SelectionHighlightColor<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_SelectionHighlightColor<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Media::SolidColorBrush>,
+    24, // Microsoft.UI.Xaml.Media.SolidColorBrush
+    -1,
+    false, true,  false,
+    //  25 - Microsoft.UI.Xaml.Controls.NumberBox.SelectionFlyout
+    L"SelectionFlyout",
+    &GetReferenceTypeMember_SelectionFlyout<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_SelectionFlyout<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::Controls::Primitives::FlyoutBase>,
+    36, // Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
+    -1,
+    false, true,  false,
+    //  26 - Microsoft.UI.Xaml.Controls.NumberBox.PreventKeyboardDisplayOnProgrammaticFocus
+    L"PreventKeyboardDisplayOnProgrammaticFocus",
+    &GetValueTypeMember_PreventKeyboardDisplayOnProgrammaticFocus<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    &SetValueTypeMember_PreventKeyboardDisplayOnProgrammaticFocus<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    4, // Boolean
+    -1,
+    false, true,  false,
+    //  27 - Microsoft.UI.Xaml.Controls.NumberBox.PlaceholderText
+    L"PlaceholderText",
+    &GetReferenceTypeStringMember_PlaceholderText<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeStringMember_PlaceholderText<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::hstring>,
+    3, // String
+    -1,
+    false, true,  false,
+    //  28 - Microsoft.UI.Xaml.Controls.NumberBox.NumberFormatter
+    L"NumberFormatter",
+    &GetReferenceTypeMember_NumberFormatter<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_NumberFormatter<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Windows::Globalization::NumberFormatting::INumberFormatter2>,
+    43, // Windows.Globalization.NumberFormatting.INumberFormatter2
+    -1,
+    false, true,  false,
+    //  29 - Microsoft.UI.Xaml.Controls.NumberBox.LargeChange
+    L"LargeChange",
+    &GetValueTypeMember_LargeChange<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    &SetValueTypeMember_LargeChange<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, double>,
+    2, // Double
+    -1,
+    false, true,  false,
+    //  30 - Microsoft.UI.Xaml.Controls.NumberBox.IsWrapEnabled
+    L"IsWrapEnabled",
+    &GetValueTypeMember_IsWrapEnabled<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    &SetValueTypeMember_IsWrapEnabled<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    4, // Boolean
+    -1,
+    false, true,  false,
+    //  31 - Microsoft.UI.Xaml.Controls.NumberBox.HeaderTemplate
+    L"HeaderTemplate",
+    &GetReferenceTypeMember_HeaderTemplate<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_HeaderTemplate<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Microsoft::UI::Xaml::DataTemplate>,
+    11, // Microsoft.UI.Xaml.DataTemplate
+    -1,
+    false, true,  false,
+    //  32 - Microsoft.UI.Xaml.Controls.NumberBox.Description
+    L"Description",
+    &GetReferenceTypeMember_Description<::winrt::Microsoft::UI::Xaml::Controls::NumberBox>,
+    &SetReferenceTypeMember_Description<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, ::winrt::Windows::Foundation::IInspectable>,
+    1, // Object
+    -1,
+    false, true,  false,
+    //  33 - Microsoft.UI.Xaml.Controls.NumberBox.AcceptsExpression
+    L"AcceptsExpression",
+    &GetValueTypeMember_AcceptsExpression<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    &SetValueTypeMember_AcceptsExpression<::winrt::Microsoft::UI::Xaml::Controls::NumberBox, bool>,
+    4, // Boolean
+    -1,
+    false, true,  false,
+    //  34 - Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded
     L"IsExpanded",
     &GetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     &SetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  16 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren
+    //  35 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren
     L"HasUnrealizedChildren",
     &GetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     &SetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     4, // Boolean
     -1,
     false, false, false,
-    //  17 - Microsoft.UI.Xaml.Controls.TreeViewNode.Content
+    //  36 - Microsoft.UI.Xaml.Controls.TreeViewNode.Content
     L"Content",
     &GetReferenceTypeMember_Content<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     &SetReferenceTypeMember_Content<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  18 - Microsoft.UI.Xaml.Controls.TreeViewNode.Children
+    //  37 - Microsoft.UI.Xaml.Controls.TreeViewNode.Children
     L"Children",
     &GetReferenceTypeMember_Children<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     nullptr,
-    43, // Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
+    50, // Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
     -1,
     true,  false, false,
-    //  19 - Microsoft.UI.Xaml.Controls.TreeViewNode.Depth
+    //  38 - Microsoft.UI.Xaml.Controls.TreeViewNode.Depth
     L"Depth",
     &GetValueTypeMember_Depth<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, int32_t>,
     nullptr,
     0, // Int32
     -1,
     true,  true,  false,
-    //  20 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren
+    //  39 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren
     L"HasChildren",
     &GetValueTypeMember_HasChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     nullptr,
     4, // Boolean
     -1,
     true,  true,  false,
-    //  21 - Microsoft.UI.Xaml.Controls.TreeViewNode.Parent
+    //  40 - Microsoft.UI.Xaml.Controls.TreeViewNode.Parent
     L"Parent",
     &GetReferenceTypeMember_Parent<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     nullptr,
-    22, // Microsoft.UI.Xaml.Controls.TreeViewNode
+    25, // Microsoft.UI.Xaml.Controls.TreeViewNode
     -1,
     true,  false, false,
-    //  22 - Microsoft.UI.Xaml.Controls.NavigationView.IsBackButtonVisible
+    //  41 - Microsoft.UI.Xaml.Controls.NavigationView.IsBackButtonVisible
     L"IsBackButtonVisible",
     &GetValueTypeMember_IsBackButtonVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible>,
     &SetEnumMember_IsBackButtonVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewBackButtonVisible>,
-    39, // Microsoft.UI.Xaml.Controls.NavigationViewBackButtonVisible
+    45, // Microsoft.UI.Xaml.Controls.NavigationViewBackButtonVisible
     -1,
     false, true,  false,
-    //  23 - Microsoft.UI.Xaml.Controls.NavigationView.IsSettingsVisible
+    //  42 - Microsoft.UI.Xaml.Controls.NavigationView.IsSettingsVisible
     L"IsSettingsVisible",
     &GetValueTypeMember_IsSettingsVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsSettingsVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  24 - Microsoft.UI.Xaml.Controls.NavigationView.PaneDisplayMode
+    //  43 - Microsoft.UI.Xaml.Controls.NavigationView.PaneDisplayMode
     L"PaneDisplayMode",
     &GetValueTypeMember_PaneDisplayMode<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode>,
     &SetEnumMember_PaneDisplayMode<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewPaneDisplayMode>,
-    37, // Microsoft.UI.Xaml.Controls.NavigationViewPaneDisplayMode
+    42, // Microsoft.UI.Xaml.Controls.NavigationViewPaneDisplayMode
     -1,
     false, true,  false,
-    //  25 - Microsoft.UI.Xaml.Controls.NavigationView.CompactModeThresholdWidth
+    //  44 - Microsoft.UI.Xaml.Controls.NavigationView.CompactModeThresholdWidth
     L"CompactModeThresholdWidth",
     &GetValueTypeMember_CompactModeThresholdWidth<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     &SetValueTypeMember_CompactModeThresholdWidth<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     2, // Double
     -1,
     false, true,  false,
-    //  26 - Microsoft.UI.Xaml.Controls.NavigationView.ExpandedModeThresholdWidth
+    //  45 - Microsoft.UI.Xaml.Controls.NavigationView.ExpandedModeThresholdWidth
     L"ExpandedModeThresholdWidth",
     &GetValueTypeMember_ExpandedModeThresholdWidth<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     &SetValueTypeMember_ExpandedModeThresholdWidth<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     2, // Double
     -1,
     false, true,  false,
-    //  27 - Microsoft.UI.Xaml.Controls.NavigationView.Header
+    //  46 - Microsoft.UI.Xaml.Controls.NavigationView.Header
     L"Header",
     &GetReferenceTypeMember_Header<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_Header<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  28 - Microsoft.UI.Xaml.Controls.NavigationView.AlwaysShowHeader
+    //  47 - Microsoft.UI.Xaml.Controls.NavigationView.AlwaysShowHeader
     L"AlwaysShowHeader",
     &GetValueTypeMember_AlwaysShowHeader<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_AlwaysShowHeader<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  29 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItems
+    //  48 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItems
     L"MenuItems",
     &GetReferenceTypeMember_MenuItems<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     nullptr,
-    31, // Windows.Foundation.Collections.IVector`1<Object>
+    34, // Windows.Foundation.Collections.IVector`1<Object>
     -1,
     true,  true,  false,
-    //  30 - Microsoft.UI.Xaml.Controls.NavigationView.SelectedItem
+    //  49 - Microsoft.UI.Xaml.Controls.NavigationView.SelectedItem
     L"SelectedItem",
     &GetReferenceTypeMember_SelectedItem<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_SelectedItem<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  31 - Microsoft.UI.Xaml.Controls.NavigationView.PaneToggleButtonStyle
+    //  50 - Microsoft.UI.Xaml.Controls.NavigationView.PaneToggleButtonStyle
     L"PaneToggleButtonStyle",
     &GetReferenceTypeMember_PaneToggleButtonStyle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_PaneToggleButtonStyle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Style>,
     8, // Microsoft.UI.Xaml.Style
     -1,
     false, true,  false,
-    //  32 - Microsoft.UI.Xaml.Controls.NavigationView.PaneFooter
+    //  51 - Microsoft.UI.Xaml.Controls.NavigationView.PaneFooter
     L"PaneFooter",
     &GetReferenceTypeMember_PaneFooter<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_PaneFooter<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::UIElement>,
     10, // Microsoft.UI.Xaml.UIElement
     -1,
     false, true,  false,
-    //  33 - Microsoft.UI.Xaml.Controls.NavigationView.OpenPaneLength
+    //  52 - Microsoft.UI.Xaml.Controls.NavigationView.OpenPaneLength
     L"OpenPaneLength",
     &GetValueTypeMember_OpenPaneLength<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     &SetValueTypeMember_OpenPaneLength<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     2, // Double
     -1,
     false, true,  false,
-    //  34 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemsSource
+    //  53 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemsSource
     L"MenuItemsSource",
     &GetReferenceTypeMember_MenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_MenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  35 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemContainerStyleSelector
+    //  54 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemContainerStyleSelector
     L"MenuItemContainerStyleSelector",
     &GetReferenceTypeMember_MenuItemContainerStyleSelector<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_MenuItemContainerStyleSelector<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::StyleSelector>,
-    23, // Microsoft.UI.Xaml.Controls.StyleSelector
+    26, // Microsoft.UI.Xaml.Controls.StyleSelector
     -1,
     false, true,  false,
-    //  36 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemContainerStyle
+    //  55 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemContainerStyle
     L"MenuItemContainerStyle",
     &GetReferenceTypeMember_MenuItemContainerStyle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_MenuItemContainerStyle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Style>,
     8, // Microsoft.UI.Xaml.Style
     -1,
     false, true,  false,
-    //  37 - Microsoft.UI.Xaml.Controls.NavigationView.IsTitleBarAutoPaddingEnabled
+    //  56 - Microsoft.UI.Xaml.Controls.NavigationView.IsTitleBarAutoPaddingEnabled
     L"IsTitleBarAutoPaddingEnabled",
     &GetValueTypeMember_IsTitleBarAutoPaddingEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsTitleBarAutoPaddingEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  38 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneToggleButtonVisible
+    //  57 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneToggleButtonVisible
     L"IsPaneToggleButtonVisible",
     &GetValueTypeMember_IsPaneToggleButtonVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsPaneToggleButtonVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  39 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneOpen
+    //  58 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneOpen
     L"IsPaneOpen",
     &GetValueTypeMember_IsPaneOpen<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsPaneOpen<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  40 - Microsoft.UI.Xaml.Controls.NavigationView.HeaderTemplate
+    //  59 - Microsoft.UI.Xaml.Controls.NavigationView.HeaderTemplate
     L"HeaderTemplate",
     &GetReferenceTypeMember_HeaderTemplate<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_HeaderTemplate<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::DataTemplate>,
     11, // Microsoft.UI.Xaml.DataTemplate
     -1,
     false, true,  false,
-    //  41 - Microsoft.UI.Xaml.Controls.NavigationView.FooterMenuItemsSource
+    //  60 - Microsoft.UI.Xaml.Controls.NavigationView.FooterMenuItemsSource
     L"FooterMenuItemsSource",
     &GetReferenceTypeMember_FooterMenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_FooterMenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  42 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemTemplateSelector
+    //  61 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemTemplateSelector
     L"MenuItemTemplateSelector",
     &GetReferenceTypeMember_MenuItemTemplateSelector<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_MenuItemTemplateSelector<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::DataTemplateSelector>,
-    29, // Microsoft.UI.Xaml.Controls.DataTemplateSelector
+    32, // Microsoft.UI.Xaml.Controls.DataTemplateSelector
     -1,
     false, true,  false,
-    //  43 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemTemplate
+    //  62 - Microsoft.UI.Xaml.Controls.NavigationView.MenuItemTemplate
     L"MenuItemTemplate",
     &GetReferenceTypeMember_MenuItemTemplate<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_MenuItemTemplate<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::DataTemplate>,
     11, // Microsoft.UI.Xaml.DataTemplate
     -1,
     false, true,  false,
-    //  44 - Microsoft.UI.Xaml.Controls.NavigationView.CompactPaneLength
+    //  63 - Microsoft.UI.Xaml.Controls.NavigationView.CompactPaneLength
     L"CompactPaneLength",
     &GetValueTypeMember_CompactPaneLength<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     &SetValueTypeMember_CompactPaneLength<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, double>,
     2, // Double
     -1,
     false, true,  false,
-    //  45 - Microsoft.UI.Xaml.Controls.NavigationView.AutoSuggestBox
+    //  64 - Microsoft.UI.Xaml.Controls.NavigationView.AutoSuggestBox
     L"AutoSuggestBox",
     &GetReferenceTypeMember_AutoSuggestBox<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_AutoSuggestBox<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::AutoSuggestBox>,
-    26, // Microsoft.UI.Xaml.Controls.AutoSuggestBox
+    29, // Microsoft.UI.Xaml.Controls.AutoSuggestBox
     -1,
     false, true,  false,
-    //  46 - Microsoft.UI.Xaml.Controls.NavigationView.DisplayMode
+    //  65 - Microsoft.UI.Xaml.Controls.NavigationView.DisplayMode
     L"DisplayMode",
     &GetValueTypeMember_DisplayMode<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewDisplayMode>,
     nullptr,
-    36, // Microsoft.UI.Xaml.Controls.NavigationViewDisplayMode
+    41, // Microsoft.UI.Xaml.Controls.NavigationViewDisplayMode
     -1,
     true,  true,  false,
-    //  47 - Microsoft.UI.Xaml.Controls.NavigationView.FooterMenuItems
+    //  66 - Microsoft.UI.Xaml.Controls.NavigationView.FooterMenuItems
     L"FooterMenuItems",
     &GetReferenceTypeMember_FooterMenuItems<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     nullptr,
-    31, // Windows.Foundation.Collections.IVector`1<Object>
+    34, // Windows.Foundation.Collections.IVector`1<Object>
     -1,
     true,  true,  false,
-    //  48 - Microsoft.UI.Xaml.Controls.NavigationView.SettingsItem
+    //  67 - Microsoft.UI.Xaml.Controls.NavigationView.SettingsItem
     L"SettingsItem",
     &GetReferenceTypeMember_SettingsItem<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     nullptr,
     1, // Object
     -1,
     true,  true,  false,
-    //  49 - Microsoft.UI.Xaml.Controls.NavigationView.ShoulderNavigationEnabled
+    //  68 - Microsoft.UI.Xaml.Controls.NavigationView.ShoulderNavigationEnabled
     L"ShoulderNavigationEnabled",
     &GetValueTypeMember_ShoulderNavigationEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled>,
     &SetEnumMember_ShoulderNavigationEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewShoulderNavigationEnabled>,
-    42, // Microsoft.UI.Xaml.Controls.NavigationViewShoulderNavigationEnabled
+    49, // Microsoft.UI.Xaml.Controls.NavigationViewShoulderNavigationEnabled
     -1,
     false, true,  false,
-    //  50 - Microsoft.UI.Xaml.Controls.NavigationView.SelectionFollowsFocus
+    //  69 - Microsoft.UI.Xaml.Controls.NavigationView.SelectionFollowsFocus
     L"SelectionFollowsFocus",
     &GetValueTypeMember_SelectionFollowsFocus<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus>,
     &SetEnumMember_SelectionFollowsFocus<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewSelectionFollowsFocus>,
-    41, // Microsoft.UI.Xaml.Controls.NavigationViewSelectionFollowsFocus
+    48, // Microsoft.UI.Xaml.Controls.NavigationViewSelectionFollowsFocus
     -1,
     false, true,  false,
-    //  51 - Microsoft.UI.Xaml.Controls.NavigationView.PaneTitle
+    //  70 - Microsoft.UI.Xaml.Controls.NavigationView.PaneTitle
     L"PaneTitle",
     &GetReferenceTypeStringMember_PaneTitle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeStringMember_PaneTitle<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::hstring>,
     3, // String
     -1,
     false, true,  false,
-    //  52 - Microsoft.UI.Xaml.Controls.NavigationView.PaneHeader
+    //  71 - Microsoft.UI.Xaml.Controls.NavigationView.PaneHeader
     L"PaneHeader",
     &GetReferenceTypeMember_PaneHeader<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_PaneHeader<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::UIElement>,
     10, // Microsoft.UI.Xaml.UIElement
     -1,
     false, true,  false,
-    //  53 - Microsoft.UI.Xaml.Controls.NavigationView.PaneCustomContent
+    //  72 - Microsoft.UI.Xaml.Controls.NavigationView.PaneCustomContent
     L"PaneCustomContent",
     &GetReferenceTypeMember_PaneCustomContent<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_PaneCustomContent<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::UIElement>,
     10, // Microsoft.UI.Xaml.UIElement
     -1,
     false, true,  false,
-    //  54 - Microsoft.UI.Xaml.Controls.NavigationView.OverflowLabelMode
+    //  73 - Microsoft.UI.Xaml.Controls.NavigationView.OverflowLabelMode
     L"OverflowLabelMode",
     &GetValueTypeMember_OverflowLabelMode<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode>,
     &SetEnumMember_OverflowLabelMode<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::Controls::NavigationViewOverflowLabelMode>,
-    40, // Microsoft.UI.Xaml.Controls.NavigationViewOverflowLabelMode
+    46, // Microsoft.UI.Xaml.Controls.NavigationViewOverflowLabelMode
     -1,
     false, true,  false,
-    //  55 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneVisible
+    //  74 - Microsoft.UI.Xaml.Controls.NavigationView.IsPaneVisible
     L"IsPaneVisible",
     &GetValueTypeMember_IsPaneVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsPaneVisible<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  56 - Microsoft.UI.Xaml.Controls.NavigationView.IsBackEnabled
+    //  75 - Microsoft.UI.Xaml.Controls.NavigationView.IsBackEnabled
     L"IsBackEnabled",
     &GetValueTypeMember_IsBackEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     &SetValueTypeMember_IsBackEnabled<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  57 - Microsoft.UI.Xaml.Controls.NavigationView.ContentOverlay
+    //  76 - Microsoft.UI.Xaml.Controls.NavigationView.ContentOverlay
     L"ContentOverlay",
     &GetReferenceTypeMember_ContentOverlay<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     &SetReferenceTypeMember_ContentOverlay<::winrt::Microsoft::UI::Xaml::Controls::NavigationView, ::winrt::Microsoft::UI::Xaml::UIElement>,
     10, // Microsoft.UI.Xaml.UIElement
     -1,
     false, true,  false,
-    //  58 - Microsoft.UI.Xaml.Controls.NavigationView.TemplateSettings
+    //  77 - Microsoft.UI.Xaml.Controls.NavigationView.TemplateSettings
     L"TemplateSettings",
     &GetReferenceTypeMember_TemplateSettings<::winrt::Microsoft::UI::Xaml::Controls::NavigationView>,
     nullptr,
-    38, // Microsoft.UI.Xaml.Controls.NavigationViewTemplateSettings
+    44, // Microsoft.UI.Xaml.Controls.NavigationViewTemplateSettings
     -1,
     true,  true,  false,
-    //  59 - Microsoft.UI.Xaml.Controls.NavigationViewItem.Icon
+    //  78 - Microsoft.UI.Xaml.Controls.NavigationViewItem.Icon
     L"Icon",
     &GetReferenceTypeMember_Icon<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>,
     &SetReferenceTypeMember_Icon<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, ::winrt::Microsoft::UI::Xaml::Controls::IconElement>,
-    21, // Microsoft.UI.Xaml.Controls.IconElement
+    23, // Microsoft.UI.Xaml.Controls.IconElement
     -1,
     false, true,  false,
-    //  60 - Microsoft.UI.Xaml.Controls.NavigationViewItem.CompactPaneLength
+    //  79 - Microsoft.UI.Xaml.Controls.NavigationViewItem.CompactPaneLength
     L"CompactPaneLength",
     &GetValueTypeMember_CompactPaneLength<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, double>,
     nullptr,
     2, // Double
     -1,
     true,  true,  false,
-    //  61 - Microsoft.UI.Xaml.Controls.NavigationViewItem.SelectsOnInvoked
+    //  80 - Microsoft.UI.Xaml.Controls.NavigationViewItem.SelectsOnInvoked
     L"SelectsOnInvoked",
     &GetValueTypeMember_SelectsOnInvoked<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     &SetValueTypeMember_SelectsOnInvoked<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  62 - Microsoft.UI.Xaml.Controls.NavigationViewItem.MenuItemsSource
+    //  81 - Microsoft.UI.Xaml.Controls.NavigationViewItem.MenuItemsSource
     L"MenuItemsSource",
     &GetReferenceTypeMember_MenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>,
     &SetReferenceTypeMember_MenuItemsSource<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, ::winrt::Windows::Foundation::IInspectable>,
     1, // Object
     -1,
     false, true,  false,
-    //  63 - Microsoft.UI.Xaml.Controls.NavigationViewItem.IsExpanded
+    //  82 - Microsoft.UI.Xaml.Controls.NavigationViewItem.IsExpanded
     L"IsExpanded",
     &GetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     &SetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  64 - Microsoft.UI.Xaml.Controls.NavigationViewItem.IsChildSelected
+    //  83 - Microsoft.UI.Xaml.Controls.NavigationViewItem.IsChildSelected
     L"IsChildSelected",
     &GetValueTypeMember_IsChildSelected<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     &SetValueTypeMember_IsChildSelected<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  65 - Microsoft.UI.Xaml.Controls.NavigationViewItem.HasUnrealizedChildren
+    //  84 - Microsoft.UI.Xaml.Controls.NavigationViewItem.HasUnrealizedChildren
     L"HasUnrealizedChildren",
     &GetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     &SetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  66 - Microsoft.UI.Xaml.Controls.NavigationViewItem.MenuItems
+    //  85 - Microsoft.UI.Xaml.Controls.NavigationViewItem.MenuItems
     L"MenuItems",
     &GetReferenceTypeMember_MenuItems<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>,
     nullptr,
-    31, // Windows.Foundation.Collections.IVector`1<Object>
+    34, // Windows.Foundation.Collections.IVector`1<Object>
     -1,
     true,  true,  false,
-    //  67 - Microsoft.UI.Xaml.Controls.NavigationViewItem.InfoBadge
+    //  86 - Microsoft.UI.Xaml.Controls.NavigationViewItem.InfoBadge
     L"InfoBadge",
     &GetReferenceTypeMember_InfoBadge<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem>,
     &SetReferenceTypeMember_InfoBadge<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItem, ::winrt::Microsoft::UI::Xaml::Controls::InfoBadge>,
-    18, // Microsoft.UI.Xaml.Controls.InfoBadge
+    19, // Microsoft.UI.Xaml.Controls.InfoBadge
     -1,
     false, true,  false,
-    //  68 - Microsoft.UI.Xaml.Controls.XamlControlsResources.UseCompactResources
+    //  87 - Microsoft.UI.Xaml.Controls.XamlControlsResources.UseCompactResources
     L"UseCompactResources",
     &GetValueTypeMember_UseCompactResources<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources, bool>,
     &SetValueTypeMember_UseCompactResources<::winrt::Microsoft::UI::Xaml::Controls::XamlControlsResources, bool>,
     4, // Boolean
     -1,
     false, true,  false,
-    //  69 - Microsoft.UI.Xaml.Controls.NavigationViewItemBase.IsSelected
+    //  88 - Microsoft.UI.Xaml.Controls.NavigationViewItemBase.IsSelected
     L"IsSelected",
     &GetValueTypeMember_IsSelected<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItemBase, bool>,
     &SetValueTypeMember_IsSelected<::winrt::Microsoft::UI::Xaml::Controls::NavigationViewItemBase, bool>,

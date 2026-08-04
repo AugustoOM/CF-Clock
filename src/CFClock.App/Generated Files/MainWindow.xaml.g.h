@@ -85,6 +85,42 @@ namespace winrt::CFClock::implementation
             _CalendarPage = value;
         }
 
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer InteractionsPage()
+        {
+            return _InteractionsPage;
+        }
+        void InteractionsPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _InteractionsPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer AlarmsPage()
+        {
+            return _AlarmsPage;
+        }
+        void AlarmsPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _AlarmsPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer TimersPage()
+        {
+            return _TimersPage;
+        }
+        void TimersPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _TimersPage = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer SettingsPage()
+        {
+            return _SettingsPage;
+        }
+        void SettingsPage(::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer value)
+        {
+            _SettingsPage = value;
+        }
+
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer PlaceholderPage()
         {
             return _PlaceholderPage;
@@ -101,6 +137,150 @@ namespace winrt::CFClock::implementation
         void PlaceholderTitle(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
         {
             _PlaceholderTitle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar DataManagementStatus()
+        {
+            return _DataManagementStatus;
+        }
+        void DataManagementStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _DataManagementStatus = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock CountdownText()
+        {
+            return _CountdownText;
+        }
+        void CountdownText(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _CountdownText = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::Button CountdownStartButton()
+        {
+            return _CountdownStartButton;
+        }
+        void CountdownStartButton(::winrt::Microsoft::UI::Xaml::Controls::Button value)
+        {
+            _CountdownStartButton = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::NumberBox CountdownMinutesBox()
+        {
+            return _CountdownMinutesBox;
+        }
+        void CountdownMinutesBox(::winrt::Microsoft::UI::Xaml::Controls::NumberBox value)
+        {
+            _CountdownMinutesBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::NumberBox CountdownSecondsBox()
+        {
+            return _CountdownSecondsBox;
+        }
+        void CountdownSecondsBox(::winrt::Microsoft::UI::Xaml::Controls::NumberBox value)
+        {
+            _CountdownSecondsBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock StopwatchText()
+        {
+            return _StopwatchText;
+        }
+        void StopwatchText(::winrt::Microsoft::UI::Xaml::Controls::TextBlock value)
+        {
+            _StopwatchText = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::Button StopwatchStartButton()
+        {
+            return _StopwatchStartButton;
+        }
+        void StopwatchStartButton(::winrt::Microsoft::UI::Xaml::Controls::Button value)
+        {
+            _StopwatchStartButton = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TimePicker AlarmTimePicker()
+        {
+            return _AlarmTimePicker;
+        }
+        void AlarmTimePicker(::winrt::Microsoft::UI::Xaml::Controls::TimePicker value)
+        {
+            _AlarmTimePicker = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox AlarmLabelTextBox()
+        {
+            return _AlarmLabelTextBox;
+        }
+        void AlarmLabelTextBox(::winrt::Microsoft::UI::Xaml::Controls::TextBox value)
+        {
+            _AlarmLabelTextBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch AlarmEnabledToggle()
+        {
+            return _AlarmEnabledToggle;
+        }
+        void AlarmEnabledToggle(::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch value)
+        {
+            _AlarmEnabledToggle = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar AlarmStatus()
+        {
+            return _AlarmStatus;
+        }
+        void AlarmStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _AlarmStatus = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox InteractionTargetTextBox()
+        {
+            return _InteractionTargetTextBox;
+        }
+        void InteractionTargetTextBox(::winrt::Microsoft::UI::Xaml::Controls::TextBox value)
+        {
+            _InteractionTargetTextBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox InteractionArgumentsTextBox()
+        {
+            return _InteractionArgumentsTextBox;
+        }
+        void InteractionArgumentsTextBox(::winrt::Microsoft::UI::Xaml::Controls::TextBox value)
+        {
+            _InteractionArgumentsTextBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar InteractionStatus()
+        {
+            return _InteractionStatus;
+        }
+        void InteractionStatus(::winrt::Microsoft::UI::Xaml::Controls::InfoBar value)
+        {
+            _InteractionStatus = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox InteractionTriggerComboBox()
+        {
+            return _InteractionTriggerComboBox;
+        }
+        void InteractionTriggerComboBox(::winrt::Microsoft::UI::Xaml::Controls::ComboBox value)
+        {
+            _InteractionTriggerComboBox = value;
+        }
+
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox InteractionActionComboBox()
+        {
+            return _InteractionActionComboBox;
+        }
+        void InteractionActionComboBox(::winrt::Microsoft::UI::Xaml::Controls::ComboBox value)
+        {
+            _InteractionActionComboBox = value;
         }
 
         ::winrt::Microsoft::UI::Xaml::Controls::CalendarView ProductivityCalendar()
@@ -239,8 +419,28 @@ namespace winrt::CFClock::implementation
         ::winrt::Microsoft::UI::Xaml::Controls::NavigationView _NavigationRoot{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _ClockPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _CalendarPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _InteractionsPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _AlarmsPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _TimersPage{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _SettingsPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ScrollViewer _PlaceholderPage{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _PlaceholderTitle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _DataManagementStatus{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _CountdownText{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::Button _CountdownStartButton{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::NumberBox _CountdownMinutesBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::NumberBox _CountdownSecondsBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBlock _StopwatchText{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::Button _StopwatchStartButton{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TimePicker _AlarmTimePicker{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox _AlarmLabelTextBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch _AlarmEnabledToggle{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _AlarmStatus{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox _InteractionTargetTextBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::TextBox _InteractionArgumentsTextBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _InteractionStatus{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _InteractionTriggerComboBox{nullptr};
+        ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _InteractionActionComboBox{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::CalendarView _ProductivityCalendar{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::InfoBar _CalendarSelectionStatus{nullptr};
         ::winrt::Microsoft::UI::Xaml::Controls::ComboBox _ThemeComboBox{nullptr};

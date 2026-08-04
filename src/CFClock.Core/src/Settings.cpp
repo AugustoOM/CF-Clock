@@ -45,6 +45,14 @@ std::wstring_view theme_name(const ThemePreference theme) {
     return L"system";
 }
 
+std::wstring_view trigger_name(const InteractionTrigger trigger) {
+    return trigger == InteractionTrigger::middle_click ? L"middleClick" : L"doubleClick";
+}
+
+std::wstring_view action_name(const InteractionAction action) {
+    return action == InteractionAction::launch_application ? L"launchApplication" : L"openUri";
+}
+
 class JsonReader final {
 public:
     explicit JsonReader(const std::wstring_view input) : input_(input) {}
@@ -53,6 +61,7 @@ public:
         AppSettings settings;
         bool has_schema = false;
         bool has_clock = false;
+        bool has_interactions = false;
         std::uint32_t source_schema = AppSettings::current_schema_version;
         std::optional<std::wstring> legacy_format;
         std::optional<bool> legacy_show_seconds;
@@ -99,6 +108,12 @@ public:
                     if (!read_clock(settings.clock)) {
                         return result_;
                     }
+                } else if (*key == L"interactions") {
+                    if (has_interactions) {
+                        return failure_at(SettingsDiagnosticCode::duplicate_property, key_position, L"$.interactions", L"The property appears more than once.");
+                    }
+                    has_interactions = true;
+                    if (!read_interactions(settings.interactions)) return result_;
                 } else if (*key == L"format") {
                     if (legacy_format) {
                         return failure_at(SettingsDiagnosticCode::duplicate_property, key_position, L"$.format", L"The property appears more than once.");
@@ -155,10 +170,21 @@ public:
                 SettingsDiagnosticCode::migrated_schema,
                 0,
                 L"$.schemaVersion",
-                L"Settings schema 0 was migrated to schema 1.",
+                L"Settings schema 0 was migrated to schema 2.",
             });
         } else if (!has_clock) {
             return failure_at(SettingsDiagnosticCode::missing_property, 0, L"$.clock", L"A clock object is required.");
+        }
+        if (source_schema == 1) {
+            result_.diagnostics.push_back({
+                SettingsDiagnosticSeverity::warning,
+                SettingsDiagnosticCode::migrated_schema,
+                0,
+                L"$.schemaVersion",
+                L"Settings schema 1 was migrated to schema 2.",
+            });
+        } else if (source_schema >= 2 && !has_interactions) {
+            return failure_at(SettingsDiagnosticCode::missing_property, 0, L"$.interactions", L"An interactions object is required.");
         }
 
         result_.settings = std::move(settings);
@@ -166,6 +192,74 @@ public:
     }
 
 private:
+    [[nodiscard]] bool read_interactions(InteractionSettings& interactions) {
+        if (!consume(L'{')) {
+            set_failure(SettingsDiagnosticCode::invalid_type, L"$.interactions", L"interactions must be an object.");
+            return false;
+        }
+        bool has_trigger = false;
+        bool has_action = false;
+        bool has_target = false;
+        bool has_arguments = false;
+        skip_space();
+        while (!consume(L'}')) {
+            const auto key_position = position_;
+            const auto key = read_string();
+            if (!key) {
+                set_failure(SettingsDiagnosticCode::invalid_json, L"$.interactions", L"Expected a quoted interaction property name.");
+                return false;
+            }
+            skip_space();
+            if (!consume(L':')) {
+                set_failure(SettingsDiagnosticCode::invalid_json, L"$.interactions", L"Expected ':' after the interaction property name.");
+                return false;
+            }
+            skip_space();
+
+            if (*key == L"trigger") {
+                if (has_trigger) { set_failure_at(SettingsDiagnosticCode::duplicate_property, key_position, L"$.interactions.trigger", L"The property appears more than once."); return false; }
+                has_trigger = true;
+                const auto value = read_string();
+                if (!value) { set_failure(SettingsDiagnosticCode::invalid_type, L"$.interactions.trigger", L"trigger must be a string."); return false; }
+                if (*value == L"doubleClick") interactions.trigger = InteractionTrigger::double_click;
+                else if (*value == L"middleClick") interactions.trigger = InteractionTrigger::middle_click;
+                else { set_failure(SettingsDiagnosticCode::invalid_value, L"$.interactions.trigger", L"trigger must be doubleClick or middleClick."); return false; }
+            } else if (*key == L"action") {
+                if (has_action) { set_failure_at(SettingsDiagnosticCode::duplicate_property, key_position, L"$.interactions.action", L"The property appears more than once."); return false; }
+                has_action = true;
+                const auto value = read_string();
+                if (!value) { set_failure(SettingsDiagnosticCode::invalid_type, L"$.interactions.action", L"action must be a string."); return false; }
+                if (*value == L"openUri") interactions.action = InteractionAction::open_uri;
+                else if (*value == L"launchApplication") interactions.action = InteractionAction::launch_application;
+                else { set_failure(SettingsDiagnosticCode::invalid_value, L"$.interactions.action", L"action must be openUri or launchApplication."); return false; }
+            } else if (*key == L"target" || *key == L"arguments") {
+                bool& seen = *key == L"target" ? has_target : has_arguments;
+                if (seen) { set_failure_at(SettingsDiagnosticCode::duplicate_property, key_position, L"$.interactions." + *key, L"The property appears more than once."); return false; }
+                seen = true;
+                const auto value = read_string();
+                if (!value) { set_failure(SettingsDiagnosticCode::invalid_type, L"$.interactions." + *key, *key + L" must be a string."); return false; }
+                if (value->size() > 2048 || (*key == L"target" && value->empty())) {
+                    set_failure(SettingsDiagnosticCode::invalid_value, L"$.interactions." + *key, *key + L" has an invalid length.");
+                    return false;
+                }
+                if (*key == L"target") interactions.target = *value;
+                else interactions.arguments = *value;
+            } else if (!skip_value(0)) {
+                set_failure(SettingsDiagnosticCode::invalid_json, L"$.interactions", L"The unknown property contains invalid JSON.");
+                return false;
+            }
+            skip_space();
+            if (consume(L'}')) break;
+            if (!consume(L',')) { set_failure(SettingsDiagnosticCode::invalid_json, L"$.interactions", L"Expected ',' or '}' after an interaction property."); return false; }
+            skip_space();
+        }
+        if (!has_trigger || !has_action || !has_target || !has_arguments) {
+            set_failure_at(SettingsDiagnosticCode::missing_property, 0, L"$.interactions", L"trigger, action, target, and arguments are required.");
+            return false;
+        }
+        return true;
+    }
+
     [[nodiscard]] bool read_clock(ClockSettings& clock) {
         if (!consume(L'{')) {
             set_failure(SettingsDiagnosticCode::invalid_type, L"$.clock", L"clock must be an object.");
@@ -422,7 +516,7 @@ private:
 
 std::wstring SettingsJson::encode(const AppSettings& settings) {
     std::wstring output;
-    output.reserve(settings.clock.format.size() + 128);
+    output.reserve(settings.clock.format.size() + settings.interactions.target.size() + settings.interactions.arguments.size() + 256);
     output.append(L"{\n  \"schemaVersion\": ");
     output.append(std::to_wstring(settings.schema_version));
     output.append(L",\n  \"clock\": {\n    \"format\": ");
@@ -431,6 +525,14 @@ std::wstring SettingsJson::encode(const AppSettings& settings) {
     output.append(settings.clock.show_seconds ? L"true" : L"false");
     output.append(L",\n    \"theme\": ");
     append_escaped(output, theme_name(settings.clock.theme));
+    output.append(L"\n  },\n  \"interactions\": {\n    \"trigger\": ");
+    append_escaped(output, trigger_name(settings.interactions.trigger));
+    output.append(L",\n    \"action\": ");
+    append_escaped(output, action_name(settings.interactions.action));
+    output.append(L",\n    \"target\": ");
+    append_escaped(output, settings.interactions.target);
+    output.append(L",\n    \"arguments\": ");
+    append_escaped(output, settings.interactions.arguments);
     output.append(L"\n  }\n}\n");
     return output;
 }

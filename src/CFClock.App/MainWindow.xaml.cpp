@@ -16,6 +16,7 @@
 #include <cwchar>
 #include <filesystem>
 #include <string>
+#include <optional>
 
 using namespace winrt;
 using namespace Microsoft::UI::Xaml;
@@ -106,6 +107,37 @@ std::filesystem::path settings_path() {
     return std::filesystem::path(local_app_data) / L"CF-Clock" / L"settings.json";
 }
 
+std::wstring duration_text(const std::int64_t total_seconds) {
+    const auto safe = (std::max)(std::int64_t{0}, total_seconds);
+    const auto hours = safe / 3600;
+    const auto minutes = (safe / 60) % 60;
+    const auto seconds = safe % 60;
+    wchar_t buffer[32]{};
+    swprintf_s(buffer, L"%02lld:%02lld:%02lld", hours, minutes, seconds);
+    return buffer;
+}
+
+std::optional<std::filesystem::path> choose_settings_file(const bool save) {
+    com_ptr<IFileDialog> dialog;
+    const CLSID dialog_class = save ? CLSID_FileSaveDialog : CLSID_FileOpenDialog;
+    check_hresult(CoCreateInstance(dialog_class, nullptr, CLSCTX_INPROC_SERVER,
+                                   __uuidof(IFileDialog), dialog.put_void()));
+    constexpr COMDLG_FILTERSPEC filters[]{{L"CF-Clock settings", L"*.json"}, {L"All files", L"*.*"}};
+    check_hresult(dialog->SetFileTypes(static_cast<UINT>(std::size(filters)), filters));
+    check_hresult(dialog->SetDefaultExtension(L"json"));
+    if (save) check_hresult(dialog->SetFileName(L"CF-Clock-settings.json"));
+    const HRESULT shown = dialog->Show(nullptr);
+    if (shown == HRESULT_FROM_WIN32(ERROR_CANCELLED)) return std::nullopt;
+    check_hresult(shown);
+    com_ptr<IShellItem> item;
+    check_hresult(dialog->GetResult(item.put()));
+    wchar_t* raw_path{};
+    check_hresult(item->GetDisplayName(SIGDN_FILESYSPATH, &raw_path));
+    std::filesystem::path path(raw_path);
+    CoTaskMemFree(raw_path);
+    return path;
+}
+
 } // namespace
 
 MainWindow::MainWindow() {
@@ -126,6 +158,12 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
         case cfclock::core::ThemePreference::dark: ThemeComboBox().SelectedIndex(2); break;
         default: ThemeComboBox().SelectedIndex(0); break;
         }
+        InteractionTriggerComboBox().SelectedIndex(
+            loaded.settings.interactions.trigger == cfclock::core::InteractionTrigger::middle_click ? 1 : 0);
+        InteractionActionComboBox().SelectedIndex(
+            loaded.settings.interactions.action == cfclock::core::InteractionAction::launch_application ? 1 : 0);
+        InteractionTargetTextBox().Text(loaded.settings.interactions.target);
+        InteractionArgumentsTextBox().Text(loaded.settings.interactions.arguments);
     }
     loading_settings_ = false;
 
@@ -146,7 +184,10 @@ void MainWindow::RootGrid_Loaded(IInspectable const&, RoutedEventArgs const&) {
 
     timer_ = DispatcherTimer();
     timer_.Interval(std::chrono::seconds(1));
-    timer_.Tick([this](auto&&, auto&&) { UpdatePreview(); });
+    timer_.Tick([this](auto&&, auto&&) {
+        UpdatePreview();
+        UpdateProductivityState();
+    });
     timer_.Start();
     ApplyAccessibilitySettings();
     UpdatePreview();
@@ -202,17 +243,31 @@ void MainWindow::PreviewDpiComboBox_SelectionChanged(IInspectable const&, Select
 
 void MainWindow::NavigationRoot_SelectionChanged(
     NavigationView const&, NavigationViewSelectionChangedEventArgs const& args) {
-    if (!loaded_ || !ClockPage() || !CalendarPage() || !PlaceholderPage()) return;
+    if (!loaded_ || !ClockPage() || !CalendarPage() || !InteractionsPage() || !AlarmsPage() ||
+        !TimersPage() || !SettingsPage() || !PlaceholderPage()) return;
     const auto item = args.SelectedItemContainer();
     const auto tag = item ? unbox_value_or<hstring>(item.Tag(), L"") : hstring{};
     const bool show_clock = tag == L"clock";
     const bool show_calendar = tag == L"calendar";
+    const bool show_interactions = tag == L"interactions";
+    const bool show_alarms = tag == L"alarms";
+    const bool show_timers = tag == L"timers";
+    const bool show_settings = args.IsSettingsSelected();
     ClockPage().Visibility(show_clock ? Visibility::Visible : Visibility::Collapsed);
     CalendarPage().Visibility(show_calendar ? Visibility::Visible : Visibility::Collapsed);
-    PlaceholderPage().Visibility(!show_clock && !show_calendar ? Visibility::Visible : Visibility::Collapsed);
+    InteractionsPage().Visibility(show_interactions ? Visibility::Visible : Visibility::Collapsed);
+    AlarmsPage().Visibility(show_alarms ? Visibility::Visible : Visibility::Collapsed);
+    TimersPage().Visibility(show_timers ? Visibility::Visible : Visibility::Collapsed);
+    SettingsPage().Visibility(show_settings ? Visibility::Visible : Visibility::Collapsed);
+    PlaceholderPage().Visibility(!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings
+        ? Visibility::Visible : Visibility::Collapsed);
 
     hstring title = show_calendar ? L"Calendar" : L"Clock";
-    if (!show_clock && !show_calendar) {
+    if (show_interactions) title = L"Interactions";
+    if (show_alarms) title = L"Alarms";
+    if (show_timers) title = L"Timers";
+    if (show_settings) title = L"Settings";
+    if (!show_clock && !show_calendar && !show_interactions && !show_alarms && !show_timers && !show_settings) {
         title = args.IsSettingsSelected() ? L"Settings" : L"Coming next";
         if (const auto navigation_item = item.try_as<NavigationViewItem>()) {
             title = unbox_value_or<hstring>(navigation_item.Content(), title);
@@ -220,6 +275,191 @@ void MainWindow::NavigationRoot_SelectionChanged(
         PlaceholderTitle().Text(title);
     }
     NavigationRoot().Header(box_value(title));
+}
+
+void MainWindow::ExportSettings_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!storage_ || !DataManagementStatus()) return;
+    SaveSettings();
+    try {
+        const auto destination = choose_settings_file(true);
+        if (!destination) return;
+        const auto source = storage_->read_primary();
+        if (!source.document) throw hresult_error(E_FAIL, source.error.empty() ? L"No settings are available to export." : source.error);
+        cfclock::platform::windows::AtomicSettingsStorage export_storage(*destination);
+        const auto result = export_storage.write_atomically(*source.document);
+        if (!result.succeeded) throw hresult_error(E_FAIL, result.error);
+        DataManagementStatus().Severity(InfoBarSeverity::Success);
+        DataManagementStatus().Title(L"Settings exported");
+        DataManagementStatus().Message(destination->wstring());
+    } catch (hresult_error const& error) {
+        DataManagementStatus().Severity(InfoBarSeverity::Error);
+        DataManagementStatus().Title(L"Export failed");
+        DataManagementStatus().Message(error.message());
+    }
+}
+
+void MainWindow::ImportSettings_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!settings_repository_ || !DataManagementStatus()) return;
+    try {
+        const auto source_path = choose_settings_file(false);
+        if (!source_path) return;
+        cfclock::platform::windows::AtomicSettingsStorage import_storage(*source_path);
+        const auto source = import_storage.read_primary();
+        if (!source.document) throw hresult_error(E_FAIL, source.error.empty() ? L"The selected file could not be read." : source.error);
+        const auto decoded = cfclock::core::SettingsJson::decode(*source.document);
+        if (!decoded.settings) throw hresult_error(E_INVALIDARG, decoded.diagnostics.front().message);
+        const auto diagnostics = settings_repository_->save(*decoded.settings);
+        if (!diagnostics.empty()) throw hresult_error(E_FAIL, diagnostics.front().message);
+        DataManagementStatus().Severity(InfoBarSeverity::Success);
+        DataManagementStatus().Title(L"Settings imported");
+        DataManagementStatus().Message(L"The import was validated and saved. Restart CF-Clock to apply every setting.");
+    } catch (hresult_error const& error) {
+        DataManagementStatus().Severity(InfoBarSeverity::Error);
+        DataManagementStatus().Title(L"Import failed");
+        DataManagementStatus().Message(error.message());
+    }
+}
+
+void MainWindow::ResetSettings_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!settings_repository_ || !DataManagementStatus()) return;
+    const auto diagnostics = settings_repository_->save(cfclock::core::AppSettings{});
+    DataManagementStatus().Severity(diagnostics.empty() ? InfoBarSeverity::Success : InfoBarSeverity::Error);
+    DataManagementStatus().Title(diagnostics.empty() ? L"Settings reset" : L"Reset failed");
+    DataManagementStatus().Message(diagnostics.empty()
+        ? L"Defaults were saved and the previous configuration was retained as a backup. Restart CF-Clock to apply every setting."
+        : diagnostics.front().message);
+}
+
+void MainWindow::AlarmSave_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!AlarmTimePicker() || !AlarmLabelTextBox() || !AlarmStatus()) return;
+    const auto selected = AlarmTimePicker().Time();
+    const auto total_minutes = std::chrono::duration_cast<std::chrono::minutes>(selected).count();
+    alarm_hour_ = static_cast<int>((total_minutes / 60) % 24);
+    alarm_minute_ = static_cast<int>(total_minutes % 60);
+    alarm_label_ = AlarmLabelTextBox().Text().empty() ? L"Alarm" : std::wstring(AlarmLabelTextBox().Text());
+    alarm_saved_ = true;
+    last_alarm_day_ = -1;
+    wchar_t time[16]{};
+    swprintf_s(time, L"%02d:%02d", alarm_hour_, alarm_minute_);
+    AlarmStatus().Severity(InfoBarSeverity::Success);
+    AlarmStatus().Title(L"Alarm saved");
+    AlarmStatus().Message(alarm_label_ + L" · " + time + L" · checked while CF-Clock is running");
+}
+
+void MainWindow::StopwatchStartPause_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (stopwatch_running_) {
+        stopwatch_elapsed_seconds_ += std::chrono::duration_cast<std::chrono::seconds>(
+            std::chrono::steady_clock::now() - stopwatch_started_).count();
+        stopwatch_running_ = false;
+        StopwatchStartButton().Content(box_value(L"Resume"));
+    } else {
+        stopwatch_started_ = std::chrono::steady_clock::now();
+        stopwatch_running_ = true;
+        StopwatchStartButton().Content(box_value(L"Pause"));
+    }
+    UpdateProductivityState();
+}
+
+void MainWindow::StopwatchReset_Click(IInspectable const&, RoutedEventArgs const&) {
+    stopwatch_running_ = false;
+    stopwatch_elapsed_seconds_ = 0;
+    StopwatchStartButton().Content(box_value(L"Start"));
+    UpdateProductivityState();
+}
+
+void MainWindow::CountdownStartPause_Click(IInspectable const&, RoutedEventArgs const&) {
+    const auto now = std::chrono::steady_clock::now();
+    if (countdown_running_) {
+        countdown_remaining_seconds_ = (std::max)(std::int64_t{0},
+            std::chrono::duration_cast<std::chrono::seconds>(countdown_ends_ - now).count());
+        countdown_running_ = false;
+        CountdownStartButton().Content(box_value(L"Resume"));
+    } else {
+        const auto button_label = unbox_value_or<hstring>(CountdownStartButton().Content(), L"Start");
+        if (button_label == L"Start") {
+            const double minutes = CountdownMinutesBox().Value();
+            const double seconds = CountdownSecondsBox().Value();
+            if (!std::isfinite(minutes) || !std::isfinite(seconds)) return;
+            countdown_remaining_seconds_ = static_cast<std::int64_t>(minutes * 60.0 + seconds);
+        }
+        if (countdown_remaining_seconds_ <= 0) return;
+        countdown_ends_ = now + std::chrono::seconds(countdown_remaining_seconds_);
+        countdown_running_ = true;
+        CountdownStartButton().Content(box_value(L"Pause"));
+    }
+    UpdateProductivityState();
+}
+
+void MainWindow::CountdownReset_Click(IInspectable const&, RoutedEventArgs const&) {
+    countdown_running_ = false;
+    const double minutes = CountdownMinutesBox().Value();
+    const double seconds = CountdownSecondsBox().Value();
+    if (!std::isfinite(minutes) || !std::isfinite(seconds)) return;
+    countdown_remaining_seconds_ = static_cast<std::int64_t>(minutes * 60.0 + seconds);
+    CountdownStartButton().Content(box_value(L"Start"));
+    UpdateProductivityState();
+}
+
+void MainWindow::UpdateProductivityState() {
+    const auto now = std::chrono::steady_clock::now();
+    auto stopwatch_seconds = stopwatch_elapsed_seconds_;
+    if (stopwatch_running_) {
+        stopwatch_seconds += std::chrono::duration_cast<std::chrono::seconds>(now - stopwatch_started_).count();
+    }
+    if (StopwatchText()) StopwatchText().Text(duration_text(stopwatch_seconds));
+
+    if (countdown_running_) {
+        countdown_remaining_seconds_ = (std::max)(std::int64_t{0},
+            std::chrono::duration_cast<std::chrono::seconds>(countdown_ends_ - now).count());
+        if (countdown_remaining_seconds_ == 0) {
+            countdown_running_ = false;
+            CountdownStartButton().Content(box_value(L"Start"));
+            MessageBeep(MB_ICONINFORMATION);
+        }
+    }
+    if (CountdownText()) CountdownText().Text(duration_text(countdown_remaining_seconds_));
+
+    if (!alarm_saved_ || !AlarmEnabledToggle() || !AlarmEnabledToggle().IsOn()) return;
+    const auto timestamp = std::time(nullptr);
+    std::tm local{};
+    localtime_s(&local, &timestamp);
+    const int day_key = (local.tm_year + 1900) * 366 + local.tm_yday;
+    if (local.tm_hour == alarm_hour_ && local.tm_min == alarm_minute_ && day_key != last_alarm_day_) {
+        last_alarm_day_ = day_key;
+        MessageBeep(MB_ICONINFORMATION);
+        AlarmStatus().Severity(InfoBarSeverity::Warning);
+        AlarmStatus().Title(alarm_label_);
+        AlarmStatus().Message(L"Alarm time reached. Disable the alarm or leave it enabled for tomorrow.");
+    }
+}
+
+void MainWindow::InteractionActionComboBox_SelectionChanged(IInspectable const&, SelectionChangedEventArgs const&) {
+    if (!InteractionActionComboBox() || !InteractionArgumentsTextBox()) return;
+    InteractionArgumentsTextBox().IsEnabled(InteractionActionComboBox().SelectedIndex() == 1);
+}
+
+void MainWindow::InteractionSave_Click(IInspectable const&, RoutedEventArgs const&) {
+    if (!InteractionTargetTextBox() || !InteractionArgumentsTextBox() || !InteractionActionComboBox() ||
+        !InteractionStatus()) return;
+    const std::wstring target(InteractionTargetTextBox().Text());
+    const std::wstring arguments(InteractionArgumentsTextBox().Text());
+    if (target.empty() || target.size() > 2048 || arguments.size() > 2048) {
+        InteractionStatus().Severity(InfoBarSeverity::Error);
+        InteractionStatus().Title(L"Interaction needs attention");
+        InteractionStatus().Message(L"A target is required and each field is limited to 2048 characters.");
+        return;
+    }
+    if (InteractionActionComboBox().SelectedIndex() == 0 &&
+        !(target.starts_with(L"https://") || target.starts_with(L"http://") || target.starts_with(L"mailto:"))) {
+        InteractionStatus().Severity(InfoBarSeverity::Error);
+        InteractionStatus().Title(L"Use a supported URI");
+        InteractionStatus().Message(L"URI actions must begin with https://, http://, or mailto:.");
+        return;
+    }
+    SaveSettings();
+    InteractionStatus().Severity(InfoBarSeverity::Success);
+    InteractionStatus().Title(L"Interaction saved");
+    InteractionStatus().Message(L"The command definition is ready for the version-gated native broker.");
 }
 
 void MainWindow::ProductivityCalendar_SelectedDatesChanged(
@@ -274,7 +514,9 @@ void MainWindow::ApplyAccessibilitySettings() {
 }
 
 void MainWindow::SaveSettings() {
-    if (loading_settings_ || !settings_repository_ || !FormatTextBox() || !ShowSecondsToggle() || !ThemeComboBox()) return;
+    if (loading_settings_ || !settings_repository_ || !FormatTextBox() || !ShowSecondsToggle() || !ThemeComboBox() ||
+        !InteractionTriggerComboBox() || !InteractionActionComboBox() || !InteractionTargetTextBox() ||
+        !InteractionArgumentsTextBox()) return;
     const std::wstring format(FormatTextBox().Text());
     if (!cfclock::core::FormatTemplate::parse(format).succeeded()) return;
 
@@ -286,6 +528,16 @@ void MainWindow::SaveSettings() {
     case 2: settings.clock.theme = cfclock::core::ThemePreference::dark; break;
     default: settings.clock.theme = cfclock::core::ThemePreference::system; break;
     }
+    settings.interactions.trigger = InteractionTriggerComboBox().SelectedIndex() == 1
+        ? cfclock::core::InteractionTrigger::middle_click
+        : cfclock::core::InteractionTrigger::double_click;
+    settings.interactions.action = InteractionActionComboBox().SelectedIndex() == 1
+        ? cfclock::core::InteractionAction::launch_application
+        : cfclock::core::InteractionAction::open_uri;
+    settings.interactions.target = InteractionTargetTextBox().Text();
+    settings.interactions.arguments = InteractionArgumentsTextBox().Text();
+    if (settings.interactions.target.empty() || settings.interactions.target.size() > 2048 ||
+        settings.interactions.arguments.size() > 2048) return;
     const auto diagnostics = settings_repository_->save(settings);
     if (!diagnostics.empty() && FormatStatus()) {
         FormatStatus().Severity(InfoBarSeverity::Error);

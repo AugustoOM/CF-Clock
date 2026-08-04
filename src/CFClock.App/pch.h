@@ -6,6 +6,7 @@
 #endif
 
 #include <windows.h>
+#include <shobjidl.h>
 #include <unknwn.h>
 #include <restrictederrorinfo.h>
 #include <hstring.h>

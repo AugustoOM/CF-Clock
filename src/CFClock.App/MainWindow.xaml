@@ -167,6 +167,122 @@
           </Border>
         </StackPanel>
       </ScrollViewer>
+      <ScrollViewer x:Name="InteractionsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Interactions" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Define what the taskbar clock should request when you interact with it. Execution will be isolated behind the native broker in Phase 6."
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Command editor" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="InteractionTriggerComboBox" Header="Trigger" SelectedIndex="0">
+                  <ComboBoxItem Content="Double-click" />
+                  <ComboBoxItem Content="Middle-click" />
+                </ComboBox>
+                <ComboBox x:Name="InteractionActionComboBox" Grid.Column="1" Header="Action" SelectedIndex="0"
+                          SelectionChanged="InteractionActionComboBox_SelectionChanged">
+                  <ComboBoxItem Content="Open a URI" />
+                  <ComboBoxItem Content="Launch an application" />
+                </ComboBox>
+              </Grid>
+              <TextBox x:Name="InteractionTargetTextBox" Header="Target" MaxLength="2048"
+                       PlaceholderText="https://example.com or C:\Windows\System32\notepad.exe" />
+              <TextBox x:Name="InteractionArgumentsTextBox" Header="Arguments (application actions only)" MaxLength="2048"
+                       IsEnabled="False" PlaceholderText="Optional command-line arguments" />
+              <InfoBar x:Name="InteractionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Broker-ready definition" Message="CF-Clock stores the definition but does not execute it from the settings process." />
+              <Button Content="Save interaction" HorizontalAlignment="Left" Click="InteractionSave_Click" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="AlarmsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Alarms" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="Create a foreground alarm with an audible and visible notification while CF-Clock is running."
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Daily alarm" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TimePicker x:Name="AlarmTimePicker" Header="Time" ClockIdentifier="24HourClock" />
+              <TextBox x:Name="AlarmLabelTextBox" Header="Label" MaxLength="80" Text="Alarm" />
+              <ToggleSwitch x:Name="AlarmEnabledToggle" Header="Status" OffContent="Disabled" OnContent="Enabled" IsOn="True" />
+              <Button Content="Save alarm" HorizontalAlignment="Left" Click="AlarmSave_Click" />
+              <InfoBar x:Name="AlarmStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="No alarm saved" Message="Foreground alarms are checked once per second." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="TimersPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <TextBlock Text="Timers and stopwatch" Style="{StaticResource TitleTextBlockStyle}" />
+          <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+              <StackPanel Spacing="14">
+                <TextBlock Text="Stopwatch" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Name="StopwatchText" Text="00:00:00" FontFamily="Consolas" FontSize="32" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="StopwatchStartButton" Content="Start" Click="StopwatchStartPause_Click" />
+                  <Button Content="Reset" Click="StopwatchReset_Click" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+              <StackPanel Spacing="14">
+                <TextBlock Text="Countdown" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Name="CountdownText" Text="00:05:00" FontFamily="Consolas" FontSize="32" />
+                <Grid ColumnSpacing="8">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                  <NumberBox x:Name="CountdownMinutesBox" Header="Minutes" Value="5" Minimum="0" Maximum="1440" SpinButtonPlacementMode="Compact" />
+                  <NumberBox x:Name="CountdownSecondsBox" Grid.Column="1" Header="Seconds" Value="0" Minimum="0" Maximum="59" SpinButtonPlacementMode="Compact" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="CountdownStartButton" Content="Start" Click="CountdownStartPause_Click" />
+                  <Button Content="Reset" Click="CountdownReset_Click" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
+          <TextBlock Text="Settings and backup" Style="{StaticResource TitleTextBlockStyle}" />
+          <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Configuration data" Style="{StaticResource SubtitleTextBlockStyle}" />
+              <TextBlock Text="Exports contain the versioned JSON configuration. Imports are validated before replacing the current settings, and the previous file remains available as a backup."
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Export…" Click="ExportSettings_Click" />
+                <Button Content="Import…" Click="ImportSettings_Click" />
+                <Button Content="Reset" Click="ResetSettings_Click" />
+              </StackPanel>
+              <InfoBar x:Name="DataManagementStatus" IsOpen="True" IsClosable="False" Severity="Informational"
+                       Title="Atomic settings" Message="Imports and resets retain the previous settings as settings.json.bak." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
       <ScrollViewer x:Name="PlaceholderPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="820" Margin="32,16,32,40" Spacing="16" HorizontalAlignment="Stretch">
           <TextBlock x:Name="PlaceholderTitle" Text="Coming next" Style="{StaticResource TitleTextBlockStyle}" />

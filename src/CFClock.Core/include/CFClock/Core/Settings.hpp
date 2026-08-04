@@ -16,6 +16,16 @@ enum class ThemePreference {
     dark,
 };
 
+enum class InteractionTrigger {
+    double_click,
+    middle_click,
+};
+
+enum class InteractionAction {
+    open_uri,
+    launch_application,
+};
+
 struct ClockSettings final {
     std::wstring format{L"{time}\n{date}"};
     bool show_seconds{false};
@@ -24,11 +34,21 @@ struct ClockSettings final {
     [[nodiscard]] bool operator==(const ClockSettings&) const = default;
 };
 
+struct InteractionSettings final {
+    InteractionTrigger trigger{InteractionTrigger::double_click};
+    InteractionAction action{InteractionAction::open_uri};
+    std::wstring target{L"https://www.timeanddate.com/calendar/"};
+    std::wstring arguments{};
+
+    [[nodiscard]] bool operator==(const InteractionSettings&) const = default;
+};
+
 struct AppSettings final {
-    static constexpr std::uint32_t current_schema_version = 1;
+    static constexpr std::uint32_t current_schema_version = 2;
 
     std::uint32_t schema_version{current_schema_version};
     ClockSettings clock{};
+    InteractionSettings interactions{};
 
     [[nodiscard]] bool operator==(const AppSettings&) const = default;
 };

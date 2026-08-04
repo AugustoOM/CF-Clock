@@ -7,6 +7,8 @@
 #include "CFClock/Platform/Windows/AtomicSettingsStorage.hpp"
 
 #include <memory>
+#include <chrono>
+#include <string>
 
 namespace winrt::CFClock::implementation {
 
@@ -44,11 +46,26 @@ struct MainWindow : MainWindowT<MainWindow> {
     void CalendarToday_Click(
         Windows::Foundation::IInspectable const&,
         Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void InteractionActionComboBox_SelectionChanged(
+        Windows::Foundation::IInspectable const&,
+        Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const&);
+    void InteractionSave_Click(
+        Windows::Foundation::IInspectable const&,
+        Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void AlarmSave_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void StopwatchStartPause_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void StopwatchReset_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void CountdownStartPause_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void CountdownReset_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void ExportSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void ImportSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+    void ResetSettings_Click(Windows::Foundation::IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
 
 private:
     void UpdatePreview();
     void UpdatePreviewLayout();
     void ApplyAccessibilitySettings();
+    void UpdateProductivityState();
     void SaveSettings();
     Microsoft::UI::Xaml::DispatcherTimer timer_;
     std::unique_ptr<cfclock::platform::windows::AtomicSettingsStorage> storage_;
@@ -60,6 +77,17 @@ private:
     bool accessibility_state_initialized_{false};
     bool last_high_contrast_{false};
     bool last_animations_enabled_{true};
+    bool alarm_saved_{false};
+    int alarm_hour_{0};
+    int alarm_minute_{0};
+    int last_alarm_day_{-1};
+    std::wstring alarm_label_{L"Alarm"};
+    bool stopwatch_running_{false};
+    std::chrono::steady_clock::time_point stopwatch_started_{};
+    std::int64_t stopwatch_elapsed_seconds_{0};
+    bool countdown_running_{false};
+    std::chrono::steady_clock::time_point countdown_ends_{};
+    std::int64_t countdown_remaining_seconds_{300};
     bool loading_settings_{true};
     bool loaded_{false};
 };
