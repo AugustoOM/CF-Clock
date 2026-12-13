@@ -21,14 +21,14 @@ See [docs/LEGACY_BOUNDARY.md](docs/LEGACY_BOUNDARY.md).
 - `src/CFClock.App`: WinUI 3 settings, preview, calendar, alarms, timers, and startup controls
 - `src/CFClock.Core`: settings, formatting, diagnostics, and deterministic contracts
 - `src/CFClock.Platform.Windows`: atomic Windows settings-file adapter
-- `src/CFClock.Broker`: isolated notification-area companion
+- `src/CFClock.Broker`: isolated taskbar clock overlay and notification-area companion
 - `tests/CFClock.Core.Tests`: native unit, recovery, property, and mutation-fuzz tests
 - `docs`: architecture, clean-room boundary, roadmap, and contribution policy
 
 The WinUI app includes five presets, a token-based format builder, advanced
 diagnostics, a locale-aware live clock, English and Spanish resources, alarms,
 timers, theme and accessibility integration, atomic settings recovery, and a
-version-gated native notification-area companion.
+version-gated native taskbar clock overlay and notification-area companion.
 
 ## Prerequisites
 

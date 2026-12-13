@@ -113,25 +113,25 @@
   <data name="DataManagementStatus.Title" xml:space="preserve"><value>Configuración atómica</value></data>
   <data name="DataManagementStatus.Message" xml:space="preserve"><value>Las importaciones y los restablecimientos conservan la configuración anterior como settings.json.bak.</value></data>
   <data name="NativeIntegrationTitle.Text" xml:space="preserve"><value>Integración nativa</value></data>
-  <data name="NativeIntegrationDescription.Text" xml:space="preserve"><value>Ejecuta el complemento nativo aislado del área de notificación. Usa API documentadas del Shell y nunca se inyecta en Explorer.</value></data>
-  <data name="NativeCompanionToggle.Header" xml:space="preserve"><value>Complemento del área de notificación</value></data>
+  <data name="NativeIntegrationDescription.Text" xml:space="preserve"><value>Ejecuta la superposición de reloj aislada y el complemento del área de notificación. Sustituye visualmente el reloj de Windows sin inyectarse en Explorer.</value></data>
+  <data name="NativeCompanionToggle.Header" xml:space="preserve"><value>Reemplazar el reloj de la barra de tareas</value></data>
   <data name="NativeCompanionToggle.OffContent" xml:space="preserve"><value>Detenido</value></data>
   <data name="NativeCompanionToggle.OnContent" xml:space="preserve"><value>En ejecución</value></data>
   <data name="NativeCompanionStatus.Title" xml:space="preserve"><value>Intermediario detenido</value></data>
-  <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock en el área de notificación.</value></data>
+  <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock sobre el reloj y la fecha de Windows.</value></data>
   <data name="StartupRegistrationToggle.Header" xml:space="preserve"><value>Iniciar el complemento al iniciar sesión</value></data>
   <data name="StartupRegistrationToggle.OffContent" xml:space="preserve"><value>Desactivado</value></data>
   <data name="StartupRegistrationToggle.OnContent" xml:space="preserve"><value>Activado</value></data>
   <data name="StartupRegistrationStatus.Title" xml:space="preserve"><value>El inicio es opcional</value></data>
   <data name="StartupRegistrationStatus.Message" xml:space="preserve"><value>Las versiones empaquetadas usan el permiso de tareas de inicio de Windows.</value></data>
-  <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>Windows decide si los iconos aparecen directamente en la barra de tareas o en el menú de desbordamiento.</value></data>
+  <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>El reloj de Windows permanece debajo y reaparece cuando CF-Clock se detiene. Los formatos anchos de una línea se extienden sobre iconos cercanos; usa un formato compacto o apilado para permanecer dentro del espacio original.</value></data>
   <data name="PlaceholderTitle.Text" xml:space="preserve"><value>Próximamente</value></data>
   <data name="PlaceholderInfo.Title" xml:space="preserve"><value>Función planificada</value></data>
   <data name="PlaceholderInfo.Message" xml:space="preserve"><value>Esta área está programada para las fases restantes de implementación.</value></data>
   <data name="RuntimeBrokerHealthy" xml:space="preserve"><value>Intermediario en buen estado</value></data>
   <data name="RuntimeBrokerStopped" xml:space="preserve"><value>Intermediario detenido</value></data>
-  <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>El complemento nativo se ejecuta fuera del proceso y recreará su icono después de que Explorer se reinicie.</value></data>
-  <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock en el área de notificación.</value></data>
+  <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>CF-Clock cubre el reloj de Windows y se recuperará después de que Explorer se reinicie.</value></data>
+  <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Activa el complemento para mostrar CF-Clock sobre el reloj y la fecha de Windows.</value></data>
   <data name="RuntimeStartupEnabled" xml:space="preserve"><value>Inicio activado</value></data>
   <data name="RuntimeStartupEnabledMessage" xml:space="preserve"><value>El complemento del área de notificación se iniciará después de iniciar sesión.</value></data>
   <data name="RuntimeStartupDisabled" xml:space="preserve"><value>Inicio desactivado</value></data>

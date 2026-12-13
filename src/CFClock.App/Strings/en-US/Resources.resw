@@ -113,25 +113,25 @@
   <data name="DataManagementStatus.Title" xml:space="preserve"><value>Atomic settings</value></data>
   <data name="DataManagementStatus.Message" xml:space="preserve"><value>Imports and resets retain the previous settings as settings.json.bak.</value></data>
   <data name="NativeIntegrationTitle.Text" xml:space="preserve"><value>Native integration</value></data>
-  <data name="NativeIntegrationDescription.Text" xml:space="preserve"><value>Run the isolated native notification-area companion. It uses documented Shell APIs and never injects into Explorer.</value></data>
-  <data name="NativeCompanionToggle.Header" xml:space="preserve"><value>Notification-area companion</value></data>
+  <data name="NativeIntegrationDescription.Text" xml:space="preserve"><value>Run the isolated clock overlay and notification-area companion. It visually replaces the Windows clock without injecting into Explorer.</value></data>
+  <data name="NativeCompanionToggle.Header" xml:space="preserve"><value>Replace the Windows taskbar clock</value></data>
   <data name="NativeCompanionToggle.OffContent" xml:space="preserve"><value>Stopped</value></data>
   <data name="NativeCompanionToggle.OnContent" xml:space="preserve"><value>Running</value></data>
   <data name="NativeCompanionStatus.Title" xml:space="preserve"><value>Broker stopped</value></data>
-  <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="NativeCompanionStatus.Message" xml:space="preserve"><value>Enable the companion to display CF-Clock over the Windows clock and date.</value></data>
   <data name="StartupRegistrationToggle.Header" xml:space="preserve"><value>Start companion when I sign in</value></data>
   <data name="StartupRegistrationToggle.OffContent" xml:space="preserve"><value>Disabled</value></data>
   <data name="StartupRegistrationToggle.OnContent" xml:space="preserve"><value>Enabled</value></data>
   <data name="StartupRegistrationStatus.Title" xml:space="preserve"><value>Startup is opt-in</value></data>
   <data name="StartupRegistrationStatus.Message" xml:space="preserve"><value>Packaged builds use the Windows startup-task permission.</value></data>
-  <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu.</value></data>
+  <data name="NativeIntegrationNote.Text" xml:space="preserve"><value>The Windows clock remains underneath and returns when CF-Clock stops. Wide one-line formats extend left over nearby tray icons; use a compact or stacked format to remain inside the original clock slot.</value></data>
   <data name="PlaceholderTitle.Text" xml:space="preserve"><value>Coming next</value></data>
   <data name="PlaceholderInfo.Title" xml:space="preserve"><value>Planned feature</value></data>
   <data name="PlaceholderInfo.Message" xml:space="preserve"><value>This area is scheduled in the remaining implementation phases.</value></data>
   <data name="RuntimeBrokerHealthy" xml:space="preserve"><value>Broker healthy</value></data>
   <data name="RuntimeBrokerStopped" xml:space="preserve"><value>Broker stopped</value></data>
-  <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>The native companion is running out of process and will recreate its icon after Explorer restarts.</value></data>
-  <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Enable the companion to expose CF-Clock in the notification area.</value></data>
+  <data name="RuntimeBrokerHealthyMessage" xml:space="preserve"><value>CF-Clock is covering the Windows clock and will recover after Explorer restarts.</value></data>
+  <data name="RuntimeBrokerStoppedMessage" xml:space="preserve"><value>Enable the companion to display CF-Clock over the Windows clock and date.</value></data>
   <data name="RuntimeStartupEnabled" xml:space="preserve"><value>Startup enabled</value></data>
   <data name="RuntimeStartupEnabledMessage" xml:space="preserve"><value>The notification-area companion will start after you sign in.</value></data>
   <data name="RuntimeStartupDisabled" xml:space="preserve"><value>Startup disabled</value></data>

@@ -4,7 +4,7 @@
 
 CF-Clock uses native WinUI controls and default focus visuals. All commands remain reachable by Tab and activatable with Space or Enter. Localized access keys are available for primary page commands. NavigationView provides arrow-key navigation, and page titles are exposed as level-one UI Automation headings.
 
-The live clock preview has a localized automation name but is not an assertive live region, preventing a screen reader announcement every second. High contrast replaces the intentional taskbar-preview colors with system foreground and background colors. Text scaling remains enabled, long descriptions wrap, the token editor wraps commands onto additional lines, and no decorative animation is present. The runtime also reports whether high contrast and reduced motion are active.
+The live clock preview has a localized automation name but is not an assertive live region, preventing a screen reader announcement every second. High contrast replaces the intentional preview and native clock-surface colors with system foreground and background colors. The clock overlay never activates or takes keyboard focus; its accessible interaction paths remain the notification-area icon and WinUI settings application, while a single click invokes the underlying Windows clock through UI Automation. Text scaling remains enabled, long descriptions wrap, the token editor wraps commands onto additional lines, and no decorative animation is present. The runtime also reports whether high contrast and reduced motion are active.
 
 Automated structural check:
 

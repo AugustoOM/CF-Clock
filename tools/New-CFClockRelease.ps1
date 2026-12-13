@@ -230,7 +230,9 @@ New-Item -ItemType Directory -Path $buildRoot, $portableRoot, $msixRoot, $distRo
 $commonBuildArguments = @(
     '/restore', '/m:1', '/p:Configuration=Release', "/p:Platform=$msbuildPlatform",
     '/p:WindowsAppSDKSelfContained=true', "/p:RuntimeIdentifier=$runtimeIdentifier",
-    "/p:OutDir=$buildRoot\", '/v:minimal'
+    "/p:OutDir=$buildRoot\",
+    "/p:CFClockReleaseIntermediateRoot=$workRoot\obj",
+    '/v:minimal'
 )
 if ($Architecture -eq 'x64') {
     $testArguments = @('/restore', '/m:1', '/p:Configuration=Release', '/p:Platform=x64', '/v:minimal')

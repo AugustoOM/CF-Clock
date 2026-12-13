@@ -301,21 +301,21 @@
           <StackPanel Spacing="4">
             <TextBlock x:Uid="NativeIntegrationTitle" Text="Native integration" Style="{StaticResource TitleTextBlockStyle}"
                        AutomationProperties.HeadingLevel="Level1" />
-            <TextBlock x:Uid="NativeIntegrationDescription" Text="Run the isolated native notification-area companion. It uses documented Shell APIs and never injects into Explorer."
+            <TextBlock x:Uid="NativeIntegrationDescription" Text="Run the isolated clock overlay and notification-area companion. It visually replaces the Windows clock without injecting into Explorer."
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
           </StackPanel>
           <Border Padding="20" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                   BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <StackPanel Spacing="14">
-              <ToggleSwitch x:ConnectionId='13' x:Uid="NativeCompanionToggle" x:Name="NativeCompanionToggle" Header="Notification-area companion"
+              <ToggleSwitch x:ConnectionId='13' x:Uid="NativeCompanionToggle" x:Name="NativeCompanionToggle" Header="Replace the Windows taskbar clock"
                             OffContent="Stopped" OnContent="Running"                                         />
               <InfoBar x:ConnectionId='14' x:Uid="NativeCompanionStatus" x:Name="NativeCompanionStatus" IsOpen="True" IsClosable="False" Severity="Informational"
-                       Title="Broker stopped" Message="Enable the companion to expose CF-Clock in the notification area." />
+                       Title="Broker stopped" Message="Enable the companion to display CF-Clock over the Windows clock and date." />
               <ToggleSwitch x:ConnectionId='15' x:Uid="StartupRegistrationToggle" x:Name="StartupRegistrationToggle" Header="Start companion when I sign in"
                             OffContent="Disabled" OnContent="Enabled"                                             />
               <InfoBar x:ConnectionId='16' x:Uid="StartupRegistrationStatus" x:Name="StartupRegistrationStatus" IsOpen="True" IsClosable="False" Severity="Informational"
                        Title="Startup is opt-in" Message="Packaged builds use the Windows startup-task permission." />
-              <TextBlock x:Uid="NativeIntegrationNote" Text="Windows decides whether notification icons appear directly on the taskbar or inside the overflow menu."
+              <TextBlock x:Uid="NativeIntegrationNote" Text="The Windows clock remains underneath and returns when CF-Clock stops. Wide one-line formats extend left over nearby tray icons; use a compact or stacked format to remain inside the original clock slot."
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </Border>

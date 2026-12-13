@@ -48,6 +48,7 @@
 - [x] Research and document supported taskbar approaches
 - [x] Broker protocol and health model
 - [x] Version-gated x64 native integration
+- [x] Borderless, non-activating overlay for the Windows clock rectangle
 - [x] Explorer restart and failure-loop tests
 - [x] ARM64 feasibility and implementation
 

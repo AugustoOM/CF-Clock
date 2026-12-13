@@ -341,8 +341,8 @@ void MainWindow::UpdateNativeCompanionStatus() {
         ? localized(L"RuntimeBrokerHealthy", L"Broker healthy")
         : localized(L"RuntimeBrokerStopped", L"Broker stopped"));
     NativeCompanionStatus().Message(running
-        ? localized(L"RuntimeBrokerHealthyMessage", L"The native companion is running out of process and will recreate its icon after Explorer restarts.")
-        : localized(L"RuntimeBrokerStoppedMessage", L"Enable the companion to expose CF-Clock in the notification area."));
+        ? localized(L"RuntimeBrokerHealthyMessage", L"CF-Clock is covering the Windows clock and will recover after Explorer restarts.")
+        : localized(L"RuntimeBrokerStoppedMessage", L"Enable the companion to display CF-Clock over the Windows clock and date."));
 }
 
 void MainWindow::StartupRegistrationToggle_Toggled(IInspectable const&, RoutedEventArgs const&) {
